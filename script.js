@@ -1,6 +1,6 @@
 const pages=[["home","Home"],["about","About"],["project","Project"],["sertificate","Sertificate"],["contact","Contact"]];
 const current=(location.pathname.split("/").pop()||"home.html").replace(".html","");
-const NAME="Raka Pratama"; // ganti dengan nama Anda
+const NAME="M.Fais Maulana"; // ganti dengan nama Anda
 
 // Header & footer
 document.body.insertAdjacentHTML("afterbegin",`<header><div class="wrap"><a class="logo" href="home.html">${NAME}</a>
