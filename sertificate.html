@@ -1,7 +1,5 @@
+
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -60,7 +58,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin: 17px 0;
+            margin: 17px 0 25px;
         }
 
         .certificate-tags span {
@@ -71,10 +69,50 @@
             font-size: 12px;
         }
 
-        .certificate-note {
-            margin-top: 25px;
-            font-size: 13px;
-            color: var(--muted, #64748b);
+        .certificate-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .certificate-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #15803d;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .certificate-button:hover {
+            background: #166534;
+            transform: translateY(-2px);
+        }
+
+        .certificate-button.secondary {
+            background: transparent;
+            color: #15803d;
+            border: 1px solid #15803d;
+        }
+
+        .certificate-button.secondary:hover {
+            background: #e8f3eb;
+        }
+
+        @media (max-width: 600px) {
+            .certificate-section {
+                padding: 40px 0;
+            }
+
+            .certificate-preview {
+                padding: 25px 15px;
+            }
+
+            .certificate-content {
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -134,10 +172,22 @@
                 <span>AI Literacy</span>
             </div>
 
-            <p class="certificate-note">
-                Catatan: Ganti bagian ini dengan nama resmi sertifikat
-                setelah dokumen sertifikat dimasukkan.
-            </p>
+            <div class="certificate-actions">
+                <a
+                    href="sertifikat-google-gemini.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="certificate-button">
+                    Lihat Sertifikat
+                </a>
+
+                <a
+                    href="sertifikat-google-gemini.pdf"
+                    download
+                    class="certificate-button secondary">
+                    Download Sertifikat
+                </a>
+            </div>
 
         </div>
 
@@ -155,4 +205,3 @@
 
 </body>
 </html>
-```
