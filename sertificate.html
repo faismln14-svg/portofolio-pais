@@ -10,96 +10,139 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         .certificate-section {
-            padding: 65px 0;
+            padding: 75px 0;
         }
 
         .certificate-intro {
-            max-width: 700px;
-            margin-bottom: 40px;
+            max-width: 750px;
+            margin: 0 auto 45px;
+            text-align: center;
         }
 
-        .certificate-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
+        .certificate-intro .eyebrow {
+            color: #15803d;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .certificate-intro h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 12px 0;
+        }
+
+        .certificate-intro .lead {
+            line-height: 1.8;
+            color: var(--muted, #64748b);
+        }
+
+        .certificate-wrapper {
+            max-width: 1000px;
+            margin: auto;
         }
 
         .certificate-card {
             background: var(--card, #ffffff);
             border: 1px solid #dce8df;
-            border-radius: 18px;
+            border-radius: 22px;
             overflow: hidden;
-            max-width: 850px;
-            box-shadow: 0 8px 25px rgba(21, 128, 61, 0.06);
+            box-shadow: 0 15px 45px rgba(21, 128, 61, 0.09);
         }
 
-        .certificate-header {
-            background: #e8f3eb;
-            padding: 30px;
+        .certificate-top {
+            padding: 32px;
             text-align: center;
+            background: linear-gradient(
+                135deg,
+                #e8f7ec,
+                #f5fff7
+            );
+            border-bottom: 1px solid #dce8df;
         }
 
-        .certificate-icon {
-            font-size: 48px;
-            margin-bottom: 12px;
+        .google-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 15px;
+            border-radius: 16px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
 
-        .certificate-header h2 {
+        .certificate-top h2 {
             color: #176b3a;
-            font-size: 24px;
+            font-size: 25px;
             margin-bottom: 8px;
         }
 
-        .certificate-header p {
+        .certificate-top p {
             color: #52745d;
             font-size: 14px;
         }
 
-        .certificate-body {
-            padding: 28px;
+        .certificate-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 25px 30px;
+            background: var(--card, #ffffff);
         }
 
-        .certificate-label {
+        .detail-item {
+            text-align: center;
+            padding: 15px 10px;
+            background: #f0fdf4;
+            border-radius: 12px;
+        }
+
+        .detail-item span {
+            display: block;
+            color: #647568;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #176b3a;
+            font-size: 14px;
+        }
+
+        .certificate-viewer-title {
+            padding: 25px 30px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .certificate-viewer-title h3 {
+            font-size: 18px;
+        }
+
+        .verified-label {
             color: #15803d;
             font-size: 12px;
             font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-bottom: 10px;
-        }
-
-        .certificate-body h3 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .certificate-description {
-            color: var(--muted, #64748b);
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-
-        .certificate-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin-bottom: 25px;
-        }
-
-        .certificate-tags span {
-            background: #e4f2e8;
-            color: #176b3a;
-            padding: 8px 13px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
         }
 
         .certificate-document {
-            width: 100%;
-            height: 580px;
+            width: calc(100% - 60px);
+            height: 650px;
+            margin: 0 30px;
+            border: 1px solid #dce8df;
+            border-radius: 12px;
+            overflow: hidden;
             background: #f0fdf4;
-            border-top: 1px solid #dce8df;
         }
 
         .certificate-document iframe {
@@ -107,6 +150,37 @@
             height: 100%;
             border: none;
             display: block;
+        }
+
+        .certificate-content {
+            padding: 30px;
+        }
+
+        .certificate-content h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .certificate-description {
+            color: var(--muted, #64748b);
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .certificate-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .certificate-tags span {
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: #e8f7ec;
+            color: #176b3a;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         .certificate-actions {
@@ -117,53 +191,66 @@
 
         .certificate-button {
             display: inline-block;
-            padding: 12px 22px;
-            border-radius: 9px;
+            padding: 13px 22px;
             background: #15803d;
             color: #ffffff;
             text-decoration: none;
-            font-size: 14px;
+            border-radius: 9px;
             font-weight: 600;
-            transition: 0.2s;
+            font-size: 14px;
+            transition: 0.25s;
         }
 
         .certificate-button:hover {
             background: #166534;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
         .certificate-button.secondary {
             background: transparent;
-            color: #15803d;
             border: 1px solid #15803d;
+            color: #15803d;
         }
 
         .certificate-button.secondary:hover {
-            background: #e8f3eb;
+            background: #e8f7ec;
         }
 
-        .certificate-note {
+        .certificate-footer-note {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #dce8df;
             color: var(--muted, #64748b);
             font-size: 12px;
-            margin-top: 18px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
             .certificate-section {
-                padding: 40px 0;
+                padding: 45px 0;
             }
 
-            .certificate-header {
+            .certificate-top {
                 padding: 25px 15px;
             }
 
-            .certificate-body {
+            .certificate-details {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .certificate-viewer-title {
                 padding: 20px;
             }
 
             .certificate-document {
-                height: 420px;
+                width: calc(100% - 30px);
+                height: 430px;
+                margin: 0 15px;
+            }
+
+            .certificate-content {
+                padding: 22px;
             }
 
             .certificate-actions {
@@ -200,35 +287,68 @@
     <div class="certificate-intro">
         <p class="eyebrow">MY ACHIEVEMENTS</p>
 
-        <h1>Certificates</h1>
+        <h1>Certificates & Achievements</h1>
 
         <p class="lead">
-            Sertifikat pelatihan dan pembelajaran sebagai bagian
-            dari perjalanan pengembangan kemampuan teknologi
-            informasi dan kecerdasan buatan.
+            Dokumentasi perjalanan pembelajaran, pengembangan
+            keterampilan, dan pencapaian saya dalam bidang
+            teknologi informasi.
         </p>
     </div>
 
-    <div class="certificate-grid">
+    <div class="certificate-wrapper">
 
         <section class="certificate-card">
 
-            <div class="certificate-header">
-                <div class="certificate-icon">🏅</div>
+            <div class="certificate-top">
+
+                <div class="google-icon">🏅</div>
 
                 <h2>Google Gemini</h2>
 
-                <p>Artificial Intelligence Learning Certificate</p>
+                <p>Google for Education</p>
+
+            </div>
+
+            <div class="certificate-details">
+
+                <div class="detail-item">
+                    <span>Certificate Holder</span>
+                    <strong>Muhammad Fais Maulana</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Issue Date</span>
+                    <strong>27 November 2026</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Valid Until</span>
+                    <strong>27 November 2029</strong>
+                </div>
+
+            </div>
+
+            <div class="certificate-viewer-title">
+
+                <h3>Certificate Preview</h3>
+
+                <span class="verified-label">
+                    ● PDF Document
+                </span>
+
             </div>
 
             <div class="certificate-document">
+
                 <iframe
                     src="sertifikat-google-gemini.pdf#toolbar=1&navpanes=0"
-                    title="Preview Sertifikat Google Gemini">
+                    title="Google Gemini Certificate">
                 </iframe>
+
             </div>
 
-            <div class="certificate-body">
+            <div class="certificate-content">
 
                 <p class="certificate-label">
                     AI & TECHNOLOGY
@@ -237,19 +357,21 @@
                 <h3>Google Gemini Certificate</h3>
 
                 <p class="certificate-description">
-                    Sertifikat pembelajaran terkait pemanfaatan
-                    kecerdasan buatan (Artificial Intelligence)
-                    menggunakan Google Gemini. Pembelajaran ini
-                    menjadi bagian dari upaya saya untuk memahami
-                    perkembangan teknologi AI dan penerapannya
-                    dalam aktivitas produktif.
+                    Sertifikat Siswa Tersertifikasi Gemini yang
+                    diberikan oleh Google for Education kepada
+                    Muhammad Fais Maulana atas pengetahuan,
+                    keterampilan, dan kompetensi dasar yang
+                    diperlukan untuk menggunakan AI Google
+                    di lingkungan pendidikan.
                 </p>
 
                 <div class="certificate-tags">
-                    <span>Artificial Intelligence</span>
+
                     <span>Google Gemini</span>
+                    <span>Artificial Intelligence</span>
                     <span>AI Literacy</span>
-                    <span>Technology</span>
+                    <span>Google for Education</span>
+
                 </div>
 
                 <div class="certificate-actions">
@@ -271,10 +393,10 @@
 
                 </div>
 
-                <p class="certificate-note">
-                    Dokumen sertifikat dapat dilihat langsung
-                    melalui preview atau diunduh melalui tombol
-                    yang tersedia.
+                <p class="certificate-footer-note">
+                    Sertifikat ini merupakan bagian dari perjalanan
+                    pengembangan kompetensi digital dan pemahaman
+                    teknologi Artificial Intelligence.
                 </p>
 
             </div>
