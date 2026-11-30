@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tentang M. Fais Maulana, Warehouse Administrator, pengguna SAP ERP, mahasiswa Teknik Informatika, dan aspiring IT Support.">
+
+    <meta name="description" content="Profil M. Fais Maulana, Warehouse Administrator, pengguna SAP ERP, mahasiswa Teknik Informatika, dan calon profesional IT Support.">
 
     <title>About Me | M. Fais Maulana</title>
 
@@ -13,11 +14,26 @@
     <style>
         :root {
             --about-green: #15803d;
-            --about-dark: #166534;
-            --about-light: #e8f7ec;
+            --about-dark: #14532d;
+            --about-light: #dcfce7;
             --about-soft: #f0fdf4;
+            --about-text: #183b27;
             --about-muted: #647568;
             --about-border: #dce8df;
+            --about-card: #ffffff;
+            --about-bg: #f7faf7;
+        }
+
+        :root[data-theme="dark"] {
+            --about-green: #86efac;
+            --about-dark: #bbf7d0;
+            --about-light: #1a3b29;
+            --about-soft: #102016;
+            --about-text: #ecfdf0;
+            --about-muted: #a3b8a8;
+            --about-border: #304a37;
+            --about-card: #1a3022;
+            --about-bg: #102016;
         }
 
         * {
@@ -30,8 +46,10 @@
 
         body {
             margin: 0;
-            background: var(--bg, #f8fcf9);
-            color: var(--ink, #14251a);
+            background: var(--about-bg);
+            color: var(--about-text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.7;
         }
 
         a {
@@ -43,19 +61,18 @@
             margin: auto;
         }
 
-        /* HEADER */
+        /* NAVIGATION */
 
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255,255,255,.96);
-            backdrop-filter: blur(12px);
+            background: var(--about-card);
             border-bottom: 1px solid var(--about-border);
         }
 
         header .wrap {
-            min-height: 76px;
+            min-height: 75px;
             width: min(1160px, 90%);
             margin: auto;
             display: flex;
@@ -72,49 +89,81 @@
         }
 
         .logo span {
-            color: #86efac;
+            color: var(--about-green);
         }
 
         header nav {
             display: flex;
             align-items: center;
-            gap: 27px;
+            gap: 15px;
         }
 
         header nav a {
-            color: #526356;
+            color: var(--about-muted);
             font-size: 14px;
             font-weight: 600;
+            padding: 9px 13px;
+            border-radius: 25px;
         }
 
         header nav a:hover,
         header nav a.active {
             color: var(--about-green);
+            background: var(--about-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
         }
 
         .icon-btn {
             border: 1px solid var(--about-border);
-            background: white;
-            color: var(--about-dark);
+            background: var(--about-card);
+            color: var(--about-text);
             border-radius: 9px;
-            width: 38px;
-            height: 38px;
+            width: 39px;
+            height: 39px;
             cursor: pointer;
+            font-size: 16px;
         }
 
-        /* PAGE INTRO */
-
-        .about-hero {
-            padding: 90px 0 65px;
-            text-align: center;
+        #menuBtn {
+            display: none;
         }
+
+        /* GENERAL */
 
         .eyebrow {
             color: var(--about-green);
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 2px;
-            margin-bottom: 14px;
+            margin-bottom: 13px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            line-height: 1.2;
+            margin: 0 0 12px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading > p:last-child {
+            color: var(--about-muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* HERO */
+
+        .about-hero {
+            padding: 90px 0 65px;
+            text-align: center;
         }
 
         .about-hero h1 {
@@ -129,14 +178,14 @@
         }
 
         .about-hero > p:last-child {
-            max-width: 650px;
+            max-width: 680px;
             margin: auto;
             color: var(--about-muted);
             font-size: 15px;
             line-height: 1.9;
         }
 
-        /* PROFILE INTRO */
+        /* PROFILE */
 
         .profile-section {
             display: grid;
@@ -147,7 +196,7 @@
         }
 
         .profile-photo {
-            background: white;
+            background: var(--about-card);
             border: 1px solid var(--about-border);
             border-radius: 22px;
             padding: 15px;
@@ -161,7 +210,7 @@
             object-fit: contain;
             object-position: center;
             border-radius: 14px;
-            background: #f4f7f4;
+            background: var(--about-soft);
         }
 
         .profile-description h2 {
@@ -199,32 +248,27 @@
             margin-top: 25px;
         }
 
-        .btn {
+        .about-buttons .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             padding: 13px 21px;
             border-radius: 10px;
             background: var(--about-green);
-            color: white;
+            color: #ffffff;
             font-size: 13px;
             font-weight: 700;
             transition: .2s;
         }
 
-        .btn:hover {
-            background: var(--about-dark);
+        .about-buttons .btn:hover {
             transform: translateY(-3px);
         }
 
-        .btn.ghost {
+        .about-buttons .btn.ghost {
             background: transparent;
             color: var(--about-dark);
             border: 1px solid var(--about-border);
-        }
-
-        .btn.ghost:hover {
-            background: var(--about-light);
         }
 
         /* PERSONAL INFORMATION */
@@ -232,22 +276,6 @@
         .information-section {
             padding: 75px 0;
             background: var(--about-soft);
-        }
-
-        .section-heading {
-            margin-bottom: 35px;
-        }
-
-        .section-heading h2 {
-            font-size: clamp(27px, 4vw, 38px);
-            margin: 0 0 12px;
-            letter-spacing: -1px;
-        }
-
-        .section-heading > p:last-child {
-            color: var(--about-muted);
-            line-height: 1.8;
-            font-size: 14px;
         }
 
         .information-grid {
@@ -258,7 +286,7 @@
 
         .information-card {
             padding: 23px;
-            background: white;
+            background: var(--about-card);
             border: 1px solid var(--about-border);
             border-radius: 14px;
         }
@@ -276,7 +304,7 @@
             font-size: 16px;
         }
 
-        /* JOURNEY */
+        /* EXPERIENCE */
 
         .journey-section {
             padding: 85px 0;
@@ -294,7 +322,7 @@
             padding: 25px;
             border: 1px solid var(--about-border);
             border-radius: 15px;
-            background: var(--card, white);
+            background: var(--about-card);
         }
 
         .journey-number {
@@ -322,11 +350,72 @@
             margin: 0;
         }
 
-        /* CAREER DIRECTION */
+        .journey-date {
+            display: inline-block;
+            color: var(--about-green);
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        /* SKILLS */
+
+        .skills-section {
+            padding: 80px 0;
+            background: var(--about-soft);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--about-card);
+            border: 1px solid var(--about-border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: .25s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(21,128,61,.08);
+        }
+
+        .skill-card h3 {
+            font-size: 18px;
+            margin: 0 0 12px;
+            color: var(--about-dark);
+        }
+
+        .skill-card p {
+            color: var(--about-muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tags span {
+            background: var(--about-light);
+            color: var(--about-dark);
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* CAREER GOAL */
 
         .career-section {
             padding: 75px 0;
-            background: var(--about-soft);
         }
 
         .career-box {
@@ -334,7 +423,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 35px;
             align-items: center;
-            background: white;
+            background: var(--about-card);
             padding: 35px;
             border: 1px solid var(--about-border);
             border-radius: 20px;
@@ -385,11 +474,11 @@
         .value-card {
             padding: 25px;
             border: 1px solid var(--about-border);
-            background: var(--card, white);
+            background: var(--about-card);
             border-radius: 15px;
         }
 
-        .value-card .value-icon {
+        .value-icon {
             font-size: 29px;
             margin-bottom: 15px;
         }
@@ -435,9 +524,15 @@
         }
 
         .contact-cta .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 10px;
             background: white;
-            color: var(--about-dark);
+            color: #14532d;
+            font-weight: 800;
         }
+
+        /* FOOTER */
 
         footer {
             border-top: 1px solid var(--about-border);
@@ -461,33 +556,45 @@
                 margin: auto;
             }
 
-            .profile-description {
-                max-width: 650px;
+            .career-box {
+                grid-template-columns: 1fr;
             }
 
-            .career-box {
+            .values-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 720px) {
             header .wrap {
-                flex-wrap: wrap;
-                padding: 15px 0;
+                min-height: 65px;
+                position: relative;
+            }
+
+            #menuBtn {
+                display: inline-block;
             }
 
             header nav {
-                order: 3;
-                width: 100%;
-                justify-content: space-between;
-                gap: 8px;
-                overflow-x: auto;
-                padding: 8px 0;
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: -5.5%;
+                right: -5.5%;
+                background: var(--about-card);
+                border-bottom: 1px solid var(--about-border);
+                padding: 15px 5%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+            }
+
+            header nav.open {
+                display: flex;
             }
 
             header nav a {
-                font-size: 11px;
-                white-space: nowrap;
+                padding: 11px 13px;
             }
 
             .about-hero {
@@ -498,7 +605,8 @@
                 height: 340px;
             }
 
-            .information-grid {
+            .information-grid,
+            .skills-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -511,10 +619,6 @@
             .journey-number {
                 width: 40px;
                 height: 40px;
-            }
-
-            .values-grid {
-                grid-template-columns: 1fr;
             }
 
             .career-box {
@@ -530,6 +634,8 @@
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
     <div class="wrap">
 
@@ -539,13 +645,13 @@
             <a href="home.html">Home</a>
             <a href="about.html" class="active">About</a>
             <a href="project.html">Projects</a>
-            <a href="sertificate.html">Certificates</a>
+            <a href="certificate.html">Certificates</a>
             <a href="contact.html">Contact</a>
         </nav>
 
-        <div>
+        <div class="nav-actions">
             <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button>
-            <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+            <button class="icon-btn" id="menuBtn" aria-label="Buka menu">☰</button>
         </div>
 
     </div>
@@ -559,14 +665,13 @@
 
         <p class="eyebrow">GET TO KNOW ME</p>
 
-        <h1>
-            About <span>Me.</span>
-        </h1>
+        <h1>About <span>Me.</span></h1>
 
         <p>
             Mengenal lebih dekat perjalanan profesional,
             latar belakang pendidikan, pengalaman, dan
-            tujuan saya dalam mengembangkan karier di bidang teknologi informasi.
+            tujuan saya dalam mengembangkan karier di bidang
+            teknologi informasi.
         </p>
 
     </section>
@@ -594,15 +699,24 @@
 
             <p>
                 Saya merupakan seorang Warehouse Administrator
-                yang memiliki pengalaman dalam kegiatan administrasi
+                di PT. Mulia Industrindo Tbk yang memiliki
+                pengalaman dalam kegiatan administrasi
                 pergudangan dan penggunaan sistem SAP ERP.
             </p>
 
             <p>
+                Sebelumnya, saya juga memiliki pengalaman
+                sebagai Operator Warehouse dan Operator Forklift.
+                Pengalaman tersebut membantu saya memahami
+                proses operasional dan pengelolaan barang di gudang.
+            </p>
+
+            <p>
                 Saat ini saya sedang menempuh pendidikan S1
-                Teknik Informatika. Melalui pendidikan tersebut,
-                saya terus mengembangkan pengetahuan mengenai
-                pemrograman, sistem komputer, dan teknologi informasi.
+                Teknik Informatika di Universitas Muhammadiyah
+                Prof. Dr. Hamka (UHAMKA). Saya terus mengembangkan
+                pengetahuan mengenai pemrograman, sistem komputer,
+                dan teknologi informasi.
             </p>
 
             <p>
@@ -613,6 +727,7 @@
             </p>
 
             <div class="about-buttons">
+
                 <a href="project.html" class="btn">
                     Explore My Projects ↗
                 </a>
@@ -620,6 +735,7 @@
                 <a href="contact.html" class="btn ghost">
                     Get In Touch
                 </a>
+
             </div>
 
         </div>
@@ -655,18 +771,18 @@
                 </article>
 
                 <article class="information-card">
+                    <span>COMPANY</span>
+                    <strong>PT. Mulia Industrindo Tbk</strong>
+                </article>
+
+                <article class="information-card">
                     <span>WORK SYSTEM</span>
                     <strong>SAP ERP</strong>
                 </article>
 
                 <article class="information-card">
                     <span>EDUCATION</span>
-                    <strong>S1 Teknik Informatika</strong>
-                </article>
-
-                <article class="information-card">
-                    <span>FIELD OF INTEREST</span>
-                    <strong>Information Technology</strong>
+                    <strong>S1 Teknik Informatika - UHAMKA</strong>
                 </article>
 
                 <article class="information-card">
@@ -681,82 +797,64 @@
     </section>
 
 
-    <!-- MY JOURNEY -->
+    <!-- EXPERIENCE -->
 
     <section class="about-wrap journey-section">
 
         <div class="section-heading">
             <p class="eyebrow">MY JOURNEY</p>
-            <h2>Experience & Learning</h2>
+            <h2>Professional Experience</h2>
             <p>
-                Perjalanan saya dalam menghubungkan
-                pengalaman pekerjaan dengan pembelajaran teknologi.
+                Perjalanan pekerjaan dan pengembangan kemampuan
+                saya di bidang pergudangan.
             </p>
         </div>
 
         <div class="journey-list">
 
             <article class="journey-item">
-
                 <div class="journey-number">01</div>
 
                 <div>
-                    <h3>Warehouse Administration</h3>
+                    <span class="journey-date">2024 - SEKARANG</span>
+                    <h3>Warehouse Administrator</h3>
                     <p>
                         Menjalankan kegiatan administrasi gudang,
                         mendukung pengelolaan inventaris,
+                        melakukan pencatatan dan pemantauan stok,
                         serta menggunakan sistem SAP ERP
                         dalam aktivitas pekerjaan.
                     </p>
                 </div>
-
             </article>
 
             <article class="journey-item">
-
                 <div class="journey-number">02</div>
 
                 <div>
-                    <h3>Informatics Engineering Education</h3>
+                    <span class="journey-date">2023 - 2024</span>
+                    <h3>Operator Forklift</h3>
                     <p>
-                        Menempuh pendidikan S1 Teknik Informatika
-                        untuk mengembangkan pemahaman mengenai
-                        komputer, pemrograman, dan teknologi informasi.
+                        Melaksanakan aktivitas pemindahan dan
+                        penataan barang menggunakan forklift
+                        sesuai prosedur operasional dan
+                        memperhatikan keselamatan kerja.
                     </p>
                 </div>
-
             </article>
 
             <article class="journey-item">
-
                 <div class="journey-number">03</div>
 
                 <div>
-                    <h3>Developing Personal Projects</h3>
+                    <span class="journey-date">2023</span>
+                    <h3>Operator Warehouse</h3>
                     <p>
-                        Mengembangkan proyek SIM Pergudangan
-                        sebagai simulasi penerapan teknologi informasi
-                        untuk pengelolaan barang, transaksi,
-                        stok, dan laporan gudang.
+                        Mendukung kegiatan operasional gudang,
+                        penanganan barang, dan proses
+                        pergudangan sehari-hari.
                     </p>
                 </div>
-
-            </article>
-
-            <article class="journey-item">
-
-                <div class="journey-number">04</div>
-
-                <div>
-                    <h3>Continuous Learning</h3>
-                    <p>
-                        Terus memperluas pengetahuan melalui
-                        pembelajaran mandiri, eksplorasi teknologi,
-                        serta pelatihan terkait kecerdasan buatan
-                        dan teknologi informasi.
-                    </p>
-                </div>
-
             </article>
 
         </div>
@@ -764,7 +862,160 @@
     </section>
 
 
-    <!-- CAREER DIRECTION -->
+    <!-- EDUCATION AND PROJECT JOURNEY -->
+
+    <section class="information-section">
+
+        <div class="about-wrap">
+
+            <div class="section-heading">
+                <p class="eyebrow">EDUCATION & DEVELOPMENT</p>
+                <h2>Learning Journey</h2>
+                <p>
+                    Perjalanan pendidikan dan pengembangan
+                    kemampuan teknologi informasi saya.
+                </p>
+            </div>
+
+            <div class="journey-list">
+
+                <article class="journey-item">
+                    <div class="journey-number">01</div>
+
+                    <div>
+                        <h3>S1 Teknik Informatika</h3>
+                        <p>
+                            Universitas Muhammadiyah Prof. Dr. Hamka
+                            (UHAMKA). Saat ini sedang menempuh
+                            pendidikan untuk memperluas pengetahuan
+                            di bidang teknologi informasi.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="journey-item">
+                    <div class="journey-number">02</div>
+
+                    <div>
+                        <h3>Google Gemini Certification</h3>
+                        <p>
+                            Mengikuti pembelajaran dan memperoleh
+                            sertifikat terkait pemanfaatan
+                            kecerdasan buatan melalui Google Gemini.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="journey-item">
+                    <div class="journey-number">03</div>
+
+                    <div>
+                        <h3>SIM Pergudangan Project</h3>
+                        <p>
+                            Mengembangkan proyek simulasi Sistem
+                            Informasi Manajemen Pergudangan untuk
+                            pengelolaan data barang, transaksi masuk,
+                            transaksi keluar, stok, lokasi gudang,
+                            dan laporan.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="skills-section">
+
+        <div class="about-wrap">
+
+            <div class="section-heading">
+                <p class="eyebrow">MY SKILLS</p>
+                <h2>Skills & Competencies</h2>
+                <p>
+                    Kemampuan yang saya peroleh melalui pengalaman
+                    kerja, pengembangan proyek pribadi,
+                    dan pembelajaran mandiri.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+
+                <article class="skill-card">
+                    <h3>📦 Warehouse & Inventory</h3>
+                    <p>
+                        Pengalaman dalam aktivitas operasional
+                        dan administrasi pergudangan serta
+                        pengelolaan persediaan.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>Warehouse Administration</span>
+                        <span>Inventory Control</span>
+                        <span>Stock Monitoring</span>
+                        <span>Warehouse Reporting</span>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <h3>⚙️ Enterprise System</h3>
+                    <p>
+                        Pengalaman menggunakan sistem ERP untuk
+                        mendukung aktivitas administrasi
+                        pergudangan.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>SAP ERP</span>
+                        <span>Business Process</span>
+                        <span>Data Administration</span>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <h3>💻 Web Development</h3>
+                    <p>
+                        Pengetahuan dan pengalaman praktik melalui
+                        pengembangan proyek SIM Pergudangan.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>LocalStorage</span>
+                    </div>
+                </article>
+
+                <article class="skill-card">
+                    <h3>🚀 Currently Developing</h3>
+                    <p>
+                        Bidang yang sedang saya pelajari untuk
+                        mempersiapkan pengembangan karier
+                        menuju IT Support.
+                    </p>
+
+                    <div class="skill-tags">
+                        <span>Computer Hardware</span>
+                        <span>Operating Systems</span>
+                        <span>Computer Networking</span>
+                        <span>Troubleshooting</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAREER GOAL -->
 
     <section class="career-section">
 
@@ -773,6 +1024,7 @@
             <div class="career-box">
 
                 <div>
+
                     <p class="eyebrow">MY CAREER GOAL</p>
 
                     <h2>
@@ -795,6 +1047,7 @@
                     <a href="contact.html" class="btn">
                         Let's Connect ↗
                     </a>
+
                 </div>
 
                 <div class="career-skills">
@@ -896,6 +1149,9 @@
     </section>
 
 </main>
+
+
+<!-- FOOTER -->
 
 <footer>
     <div class="about-wrap">
