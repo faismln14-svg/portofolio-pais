@@ -22,68 +22,57 @@ body {
 header {
   background: #166534;
   color: white;
-  padding: 22px 6%;
+  padding: 20px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
 }
 
-header h2 {
-  font-size: 23px;
+header h2 { font-size: 23px; }
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-weight: bold;
 }
 
-header button {
-  padding: 10px 18px;
-  border: 1px solid white;
+.logout {
   background: transparent;
   color: white;
-  border-radius: 8px;
-  cursor: pointer;
+  border: 1px solid white;
 }
 
 .container {
-  max-width: 1150px;
+  max-width: 1100px;
   margin: 35px auto;
   padding: 0 20px;
 }
 
-.welcome {
-  margin-bottom: 28px;
-}
-
-.welcome h1 {
-  font-size: 28px;
-  margin-bottom: 9px;
-}
-
-.welcome p {
-  color: #718076;
-  line-height: 1.6;
-}
+.welcome { margin-bottom: 25px; }
+.welcome h1 { margin-bottom: 8px; }
+.welcome p { color: #718076; line-height: 1.6; }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: 18px;
 }
 
 .card {
   background: white;
-  padding: 25px;
-  border-radius: 15px;
+  padding: 23px;
+  border-radius: 14px;
   border: 1px solid #d5e5d9;
-  box-shadow: 0 5px 15px rgba(20,80,40,0.05);
 }
 
 .card .icon {
   font-size: 30px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
-.card h3 {
-  margin-bottom: 8px;
-}
+.card h3 { margin-bottom: 8px; }
 
 .card p {
   color: #718076;
@@ -91,45 +80,111 @@ header button {
   line-height: 1.5;
 }
 
-.card button {
-  margin-top: 18px;
+.primary {
+  margin-top: 16px;
   background: #15803d;
   color: white;
-  border: none;
-  padding: 11px 16px;
-  border-radius: 8px;
-  cursor: pointer;
 }
 
-.card button:hover {
-  background: #166534;
-}
+.primary:hover { background: #166534; }
 
-.notice {
+.panel {
+  display: none;
+  margin-top: 25px;
+  padding: 25px;
   background: white;
   border: 1px solid #d5e5d9;
-  padding: 22px;
   border-radius: 14px;
-  margin-top: 28px;
-  line-height: 1.7;
+}
+
+.panel.active { display: block; }
+
+.panel h2 { margin-bottom: 10px; }
+
+.help {
+  color: #718076;
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field { margin-bottom: 15px; }
+
+.field.full { grid-column: 1 / -1; }
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5e5d9;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #183b27;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #86efac;
+  border-color: #15803d;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.back {
+  background: #e5f8e9;
+  color: #166534;
+}
+
+.status {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.success { color: #15803d; }
+.error { color: #b91c1c; }
+
+.profile-preview {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 5px 0 15px;
+  display: none;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 30px;
   color: #718076;
   font-size: 12px;
 }
 
 @media(max-width:600px) {
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .welcome h1 {
-    font-size: 23px;
-  }
+  header { padding: 18px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
 }
 </style>
 </head>
@@ -138,17 +193,14 @@ footer {
 
 <header>
   <h2>FAIS. Admin</h2>
-  <button id="logoutButton">Keluar</button>
+  <button class="logout" id="logoutButton">Keluar</button>
 </header>
 
 <main class="container">
 
   <section class="welcome">
     <h1>Selamat Datang, Fais! 👋</h1>
-    <p>
-      Ini adalah pusat pengelolaan website portofolio
-      M. Fais Maulana.
-    </p>
+    <p>Pusat pengelolaan website portfolio M. Fais Maulana.</p>
   </section>
 
   <section class="cards">
@@ -156,53 +208,136 @@ footer {
     <div class="card">
       <div class="icon">👤</div>
       <h3>Profil Saya</h3>
-      <p>Kelola foto profil, nama, biodata, dan informasi pribadi.</p>
-      <button onclick="showNotice('Profil Saya')">Kelola Profil</button>
+      <p>Kelola nama, biodata, foto, dan informasi pribadi.</p>
+      <button class="primary" onclick="openProfile()">Kelola Profil</button>
     </div>
 
     <div class="card">
       <div class="icon">🏆</div>
       <h3>Sertifikat</h3>
-      <p>Kelola sertifikat pelatihan dan lisensi yang kamu miliki.</p>
-      <button onclick="showNotice('Sertifikat')">Kelola Sertifikat</button>
+      <p>Kelola sertifikat pelatihan dan lisensi.</p>
+      <button class="primary" onclick="comingSoon('Sertifikat')">Kelola Sertifikat</button>
     </div>
 
     <div class="card">
       <div class="icon">💻</div>
       <h3>Projects</h3>
-      <p>Tambah dan perbarui proyek portofolio kamu.</p>
-      <button onclick="showNotice('Projects')">Kelola Projects</button>
+      <p>Kelola proyek portfolio kamu.</p>
+      <button class="primary" onclick="comingSoon('Projects')">Kelola Projects</button>
     </div>
 
     <div class="card">
       <div class="icon">💼</div>
       <h3>Pengalaman</h3>
-      <p>Kelola riwayat pekerjaan dan pendidikan.</p>
-      <button onclick="showNotice('Pengalaman')">Kelola Pengalaman</button>
+      <p>Kelola pengalaman kerja dan pendidikan.</p>
+      <button class="primary" onclick="comingSoon('Pengalaman')">Kelola Pengalaman</button>
     </div>
 
     <div class="card">
       <div class="icon">⚙️</div>
       <h3>Skills</h3>
-      <p>Perbarui daftar kemampuan dan keahlian.</p>
-      <button onclick="showNotice('Skills')">Kelola Skills</button>
+      <p>Kelola kemampuan dan keahlian.</p>
+      <button class="primary" onclick="comingSoon('Skills')">Kelola Skills</button>
     </div>
 
     <div class="card">
       <div class="icon">📩</div>
       <h3>Kontak</h3>
-      <p>Perbarui email, LinkedIn, dan GitHub.</p>
-      <button onclick="showNotice('Kontak')">Kelola Kontak</button>
+      <p>Kelola email, LinkedIn, dan GitHub.</p>
+      <button class="primary" onclick="openProfile()">Kelola Kontak</button>
     </div>
 
   </section>
 
-  <section class="notice" id="notice">
+  <section class="panel" id="profilePanel">
+
+    <h2>Kelola Profil Saya</h2>
+    <p class="help">
+      Isi informasi berikut. Data akan disimpan ke tabel profiles di Supabase.
+      Kolom yang tidak diperlukan boleh dikosongkan.
+    </p>
+
+    <form id="profileForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Nama Lengkap</label>
+          <input id="full_name" value="M. Fais Maulana" required>
+        </div>
+
+        <div class="field">
+          <label>Jabatan / Profesi</label>
+          <input id="headline"
+            value="Warehouse Administrator & Aspiring IT Support">
+        </div>
+
+        <div class="field">
+          <label>Domisili</label>
+          <input id="location" value="Bandung, Indonesia">
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email"
+            value="faismln14@gmail.com">
+        </div>
+
+        <div class="field">
+          <label>Nomor Telepon</label>
+          <input id="phone" value="085716271774">
+        </div>
+
+        <div class="field">
+          <label>Link LinkedIn</label>
+          <input id="linkedin_url"
+            value="https://www.linkedin.com/in/muhammad-fais-maulana">
+        </div>
+
+        <div class="field full">
+          <label>Link GitHub</label>
+          <input id="github_url"
+            value="https://github.com/faismln14-svg">
+        </div>
+
+        <div class="field full">
+          <label>Link Portfolio</label>
+          <input id="portfolio_url"
+            value="https://portofolio-pais.vercel.app/">
+        </div>
+
+        <div class="field full">
+          <label>Deskripsi Diri</label>
+          <textarea id="bio">Saya bekerja sebagai Warehouse Administrator dengan pengalaman menggunakan sistem SAP ERP. Saat ini saya sedang menempuh pendidikan S1 Teknik Informatika di Universitas Muhammadiyah Prof. Dr. Hamka (UHAMKA) dan mengembangkan kemampuan untuk berkarier di bidang IT Support.</textarea>
+        </div>
+
+        <div class="field full">
+          <label>Alamat Foto Profil</label>
+          <input id="photo_path" placeholder="Masukkan URL foto jika tersedia">
+          <p class="help">Boleh dikosongkan jika tidak ingin mengubah foto.</p>
+          <img id="photoPreview" class="profile-preview" alt="Preview foto profil">
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="saveButton">
+          Simpan Profil
+        </button>
+        <button type="button" class="back" onclick="closeProfile()">
+          Tutup
+        </button>
+      </div>
+
+      <p class="status" id="profileStatus" role="status"></p>
+
+    </form>
+  </section>
+
+  <section class="panel active" id="infoPanel">
     <strong>Informasi Dashboard</strong>
-    <p>
-      Dashboard awal berhasil dibuat. Fitur pengelolaan
-      akan kita hubungkan dengan database Supabase secara
-      bertahap.
+    <p class="help" style="margin-top:8px">
+      Pilih menu Profil Saya untuk mulai mengelola informasi portfolio.
     </p>
   </section>
 
@@ -221,26 +356,165 @@ const client = window.supabase.createClient(
   window.SUPABASE_ANON_KEY
 );
 
+const ADMIN_ID = "229cf001-7609-4788-8f38-958e7180fd57";
+
+let profileId = null;
+
 async function checkLogin() {
   const { data, error } = await client.auth.getUser();
 
-  if (error || !data.user ||
-      data.user.id !== "229cf001-7609-4788-8f38-958e7180fd57") {
+  if (error || !data.user || data.user.id !== ADMIN_ID) {
     await client.auth.signOut();
     window.location.href = "admin.html";
+    return false;
+  }
+
+  return true;
+}
+
+async function openProfile() {
+  document.getElementById("profilePanel").classList.add("active");
+  document.getElementById("infoPanel").classList.remove("active");
+
+  document.getElementById("profileStatus").textContent =
+    "Sedang mengambil data profil...";
+
+  await loadProfile();
+
+  document.getElementById("profilePanel").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeProfile() {
+  document.getElementById("profilePanel").classList.remove("active");
+  document.getElementById("infoPanel").classList.add("active");
+}
+
+function comingSoon(name) {
+  alert("Fitur " + name + " akan kita aktifkan pada tahap berikutnya.");
+}
+
+async function loadProfile() {
+  const { data, error } = await client
+    .from("profiles")
+    .select("*")
+    .order("updated_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    document.getElementById("profileStatus").textContent =
+      "Gagal mengambil data: " + error.message;
+    document.getElementById("profileStatus").className = "status error";
+    return;
+  }
+
+  if (!data) {
+    profileId = null;
+    document.getElementById("profileStatus").textContent =
+      "Belum ada data profil tersimpan. Silakan isi formulir lalu tekan Simpan Profil.";
+    document.getElementById("profileStatus").className = "status";
+    return;
+  }
+
+  profileId = data.id;
+
+  const fields = [
+    "full_name", "headline", "bio", "location", "email",
+    "phone", "linkedin_url", "github_url", "portfolio_url", "photo_path"
+  ];
+
+  fields.forEach(function(field) {
+    document.getElementById(field).value = data[field] || "";
+  });
+
+  updatePhotoPreview();
+
+  document.getElementById("profileStatus").textContent =
+    "Data profil berhasil dimuat.";
+  document.getElementById("profileStatus").className = "status success";
+}
+
+async function saveProfile(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("saveButton");
+  const status = document.getElementById("profileStatus");
+
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+  status.textContent = "";
+
+  const profileData = {
+    full_name: document.getElementById("full_name").value.trim(),
+    headline: document.getElementById("headline").value.trim(),
+    bio: document.getElementById("bio").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    linkedin_url: document.getElementById("linkedin_url").value.trim(),
+    github_url: document.getElementById("github_url").value.trim(),
+    portfolio_url: document.getElementById("portfolio_url").value.trim(),
+    photo_path: document.getElementById("photo_path").value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  let result;
+
+  if (profileId) {
+    result = await client
+      .from("profiles")
+      .update(profileData)
+      .eq("id", profileId);
+  } else {
+    result = await client
+      .from("profiles")
+      .insert(profileData)
+      .select()
+      .single();
+  }
+
+  if (result.error) {
+    status.textContent = "Gagal menyimpan: " + result.error.message;
+    status.className = "status error";
+  } else {
+    if (!profileId && result.data) {
+      profileId = result.data.id;
+    }
+
+    status.textContent = "Profil berhasil disimpan ke Supabase!";
+    status.className = "status success";
+  }
+
+  button.disabled = false;
+  button.textContent = "Simpan Profil";
+}
+
+function updatePhotoPreview() {
+  const url = document.getElementById("photo_path").value.trim();
+  const preview = document.getElementById("photoPreview");
+
+  if (url) {
+    preview.src = url;
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+    preview.removeAttribute("src");
   }
 }
 
-function showNotice(name) {
-  document.getElementById("notice").innerHTML =
-    "<strong>" + name + "</strong><p>Fitur ini akan kita aktifkan pada tahap berikutnya.</p>";
-}
+document.getElementById("profileForm")
+  .addEventListener("submit", saveProfile);
+
+document.getElementById("photo_path")
+  .addEventListener("input", updatePhotoPreview);
 
 document.getElementById("logoutButton")
-.addEventListener("click", async function() {
-  await client.auth.signOut();
-  window.location.href = "admin.html";
-});
+  .addEventListener("click", async function() {
+    await client.auth.signOut();
+    window.location.href = "admin.html";
+  });
 
 checkLogin();
 </script>
