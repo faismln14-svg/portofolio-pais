@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Certificates | FAIS.</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -14,20 +16,27 @@
 
         .certificate-intro {
             max-width: 700px;
-            margin-bottom: 35px;
+            margin-bottom: 40px;
+        }
+
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
         }
 
         .certificate-card {
-            max-width: 750px;
-            background: var(--card, #fff);
+            background: var(--card, #ffffff);
             border: 1px solid #dce8df;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
+            max-width: 850px;
+            box-shadow: 0 8px 25px rgba(21, 128, 61, 0.06);
         }
 
-        .certificate-preview {
+        .certificate-header {
             background: #e8f3eb;
-            padding: 35px;
+            padding: 30px;
             text-align: center;
         }
 
@@ -36,37 +45,68 @@
             margin-bottom: 12px;
         }
 
-        .certificate-preview h2 {
+        .certificate-header h2 {
             color: #176b3a;
-            font-size: 22px;
+            font-size: 24px;
+            margin-bottom: 8px;
         }
 
-        .certificate-content {
-            padding: 25px;
+        .certificate-header p {
+            color: #52745d;
+            font-size: 14px;
         }
 
-        .certificate-content h3 {
+        .certificate-body {
+            padding: 28px;
+        }
+
+        .certificate-label {
+            color: #15803d;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
             margin-bottom: 10px;
         }
 
-        .certificate-content p {
-            line-height: 1.7;
+        .certificate-body h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .certificate-description {
             color: var(--muted, #64748b);
+            line-height: 1.8;
+            margin-bottom: 20px;
         }
 
         .certificate-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin: 17px 0 25px;
+            gap: 9px;
+            margin-bottom: 25px;
         }
 
         .certificate-tags span {
             background: #e4f2e8;
             color: #176b3a;
-            padding: 7px 12px;
+            padding: 8px 13px;
             border-radius: 20px;
             font-size: 12px;
+            font-weight: 600;
+        }
+
+        .certificate-document {
+            width: 100%;
+            height: 580px;
+            background: #f0fdf4;
+            border-top: 1px solid #dce8df;
+        }
+
+        .certificate-document iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
         }
 
         .certificate-actions {
@@ -77,11 +117,12 @@
 
         .certificate-button {
             display: inline-block;
-            padding: 12px 20px;
-            border-radius: 8px;
+            padding: 12px 22px;
+            border-radius: 9px;
             background: #15803d;
-            color: white;
+            color: #ffffff;
             text-decoration: none;
+            font-size: 14px;
             font-weight: 600;
             transition: 0.2s;
         }
@@ -101,17 +142,36 @@
             background: #e8f3eb;
         }
 
+        .certificate-note {
+            color: var(--muted, #64748b);
+            font-size: 12px;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
         @media (max-width: 600px) {
             .certificate-section {
                 padding: 40px 0;
             }
 
-            .certificate-preview {
+            .certificate-header {
                 padding: 25px 15px;
             }
 
-            .certificate-content {
+            .certificate-body {
                 padding: 20px;
+            }
+
+            .certificate-document {
+                height: 420px;
+            }
+
+            .certificate-actions {
+                flex-direction: column;
+            }
+
+            .certificate-button {
+                text-align: center;
             }
         }
     </style>
@@ -139,59 +199,89 @@
 
     <div class="certificate-intro">
         <p class="eyebrow">MY ACHIEVEMENTS</p>
+
         <h1>Certificates</h1>
+
         <p class="lead">
             Sertifikat pelatihan dan pembelajaran sebagai bagian
-            dari pengembangan kemampuan teknologi informasi.
+            dari perjalanan pengembangan kemampuan teknologi
+            informasi dan kecerdasan buatan.
         </p>
     </div>
 
-    <section class="certificate-card">
+    <div class="certificate-grid">
 
-        <div class="certificate-preview">
-            <div class="certificate-icon">🏅</div>
-            <h2>Google Gemini</h2>
-            <p>Sertifikat Pembelajaran AI</p>
-        </div>
+        <section class="certificate-card">
 
-        <div class="certificate-content">
+            <div class="certificate-header">
+                <div class="certificate-icon">🏅</div>
 
-            <p class="eyebrow">AI & TECHNOLOGY</p>
+                <h2>Google Gemini</h2>
 
-            <h3>Google Gemini Certificate</h3>
-
-            <p>
-                Sertifikat pembelajaran terkait pemanfaatan
-                kecerdasan buatan (Artificial Intelligence)
-                menggunakan Google Gemini.
-            </p>
-
-            <div class="certificate-tags">
-                <span>Artificial Intelligence</span>
-                <span>Google Gemini</span>
-                <span>AI Literacy</span>
+                <p>Artificial Intelligence Learning Certificate</p>
             </div>
 
-            <div class="certificate-actions">
-                <a
-                    href="sertifikat-google-gemini.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="certificate-button">
-                    Lihat Sertifikat
-                </a>
-
-                <a
-                    href="sertifikat-google-gemini.pdf"
-                    download
-                    class="certificate-button secondary">
-                    Download Sertifikat
-                </a>
+            <div class="certificate-document">
+                <iframe
+                    src="sertifikat-google-gemini.pdf#toolbar=1&navpanes=0"
+                    title="Preview Sertifikat Google Gemini">
+                </iframe>
             </div>
 
-        </div>
+            <div class="certificate-body">
 
-    </section>
+                <p class="certificate-label">
+                    AI & TECHNOLOGY
+                </p>
+
+                <h3>Google Gemini Certificate</h3>
+
+                <p class="certificate-description">
+                    Sertifikat pembelajaran terkait pemanfaatan
+                    kecerdasan buatan (Artificial Intelligence)
+                    menggunakan Google Gemini. Pembelajaran ini
+                    menjadi bagian dari upaya saya untuk memahami
+                    perkembangan teknologi AI dan penerapannya
+                    dalam aktivitas produktif.
+                </p>
+
+                <div class="certificate-tags">
+                    <span>Artificial Intelligence</span>
+                    <span>Google Gemini</span>
+                    <span>AI Literacy</span>
+                    <span>Technology</span>
+                </div>
+
+                <div class="certificate-actions">
+
+                    <a
+                        href="sertifikat-google-gemini.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="certificate-button">
+                        ↗ Lihat Sertifikat
+                    </a>
+
+                    <a
+                        href="sertifikat-google-gemini.pdf"
+                        download
+                        class="certificate-button secondary">
+                        ↓ Download Sertifikat
+                    </a>
+
+                </div>
+
+                <p class="certificate-note">
+                    Dokumen sertifikat dapat dilihat langsung
+                    melalui preview atau diunduh melalui tombol
+                    yang tersedia.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
 
 </main>
 
