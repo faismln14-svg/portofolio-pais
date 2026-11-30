@@ -1,23 +1,74 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sertificate | Portofolio</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sertifikat pembelajaran M. Fais Maulana, termasuk Siswa Tersertifikasi Gemini dari Google for Education.">
+    <meta name="theme-color" content="#f7faf7">
+    <title>Certificates | FAIS.</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><div class="wrap">
-<h2>Sertifikat</h2>
-<p class="sub">Klik kartu untuk melihat detail sertifikat.</p>
-<div class="grid">
-<button class="card cert" data-title="Responsive Web Design" data-desc="freeCodeCamp, 2024. Dasar layout responsif, Flexbox, dan Grid."><div class="thumb"></div><h3>Responsive Web Design</h3><p>freeCodeCamp · 2024</p></button>
-<button class="card cert" data-title="JavaScript Algorithms" data-desc="freeCodeCamp, 2024. Struktur data dan algoritma dasar dengan JavaScript."><div class="thumb"></div><h3>JavaScript Algorithms</h3><p>freeCodeCamp · 2024</p></button>
-<button class="card cert" data-title="Belajar Dasar Pemrograman Web" data-desc="Dicoding, 2023. Membuat website statis dari nol."><div class="thumb"></div><h3>Dasar Pemrograman Web</h3><p>Dicoding · 2023</p></button>
-<button class="card cert" data-title="UI/UX Design Fundamentals" data-desc="Coursera, 2025. Riset pengguna, wireframe, dan prototipe."><div class="thumb"></div><h3>UI/UX Design Fundamentals</h3><p>Coursera · 2025</p></button>
-</div>
-<dialog id="dlg"><h3></h3><p></p><form method="dialog"><button class="btn">Tutup</button></form></dialog>
-</div></main>
+<header>
+    <div class="wrap">
+        <a href="home.html" class="logo" aria-label="FAIS - Home">FAIS<span>.</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html">Projects</a>
+            <a href="sertificate.html" class="active" aria-current="page">Certificates</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
+            <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+        </div>
+    </div>
+</header>
+<main class="wrap page-section">
+    <section class="page-intro">
+        <p class="eyebrow">MY ACHIEVEMENTS</p>
+        <h1>Certificates</h1>
+        <p class="lead">Sertifikat pelatihan dan pembelajaran sebagai bagian dari pengembangan kemampuan teknologi informasi.</p>
+    </section>
+
+    <section class="certificate-card">
+        <div class="certificate-banner">
+            <div class="certificate-icon">🏅</div>
+            <h2>Siswa Tersertifikasi Gemini</h2>
+            <p>Google for Education</p>
+        </div>
+        <div class="certificate-content">
+            <p class="eyebrow">AI &amp; EDUCATION</p>
+            <h2>Gemini Certified Student</h2>
+            <p style="margin-top:10px">Kualifikasi ini diberikan kepada M. Fais Maulana karena telah menunjukkan pengetahuan, keterampilan, dan kompetensi dasar yang diperlukan untuk menggunakan AI Google di lingkungan pendidikan.</p>
+
+            <div class="certificate-meta">
+                <div class="meta-item"><small>Sertifikat diterbitkan pada</small><strong>27 November 2026</strong></div>
+                <div class="meta-item"><small>Berlaku sampai</small><strong>27 November 2029</strong></div>
+            </div>
+
+            <div class="certificate-tags">
+                <span>Google for Education</span>
+                <span>Gemini</span>
+                <span>Artificial Intelligence</span>
+                <span>AI Literacy</span>
+            </div>
+
+            <a class="btn" href="sertifikat-google-gemini.pdf" target="_blank" rel="noopener noreferrer">Lihat Sertifikat (PDF) ↗</a>
+
+            <object class="certificate-document" data="sertifikat-google-gemini.pdf#view=FitH" type="application/pdf" aria-label="Dokumen sertifikat Siswa Tersertifikasi Gemini">
+                <p>Pratinjau PDF tidak didukung browser ini. <a href="sertifikat-google-gemini.pdf" target="_blank" rel="noopener noreferrer">Buka sertifikat di tab baru</a>.</p>
+            </object>
+            <p style="font-size:.8rem;margin-top:10px">Dokumen ditampilkan sesuai file sertifikat yang disertakan dalam portofolio.</p>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="wrap">
+        <p>© <span id="currentYear">2026</span> M. Fais Maulana. Built with passion and purpose.</p>
+    </div>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>

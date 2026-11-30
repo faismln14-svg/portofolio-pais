@@ -1,30 +1,80 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | Portofolio</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hubungi M. Fais Maulana melalui email, LinkedIn, atau GitHub. Warehouse Administrator dan aspiring IT Support.">
+    <meta name="theme-color" content="#f7faf7">
+    <title>Contact | FAIS.</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><div class="wrap">
-<div class="two">
-<div class="info">
-<h2>Hubungi saya</h2>
-<p class="sub">Punya ide atau pekerjaan? Kirim pesan, biasanya saya balas dalam 1–2 hari kerja.</p>
-<div><b>Email</b><br><a href="mailto:faismln14@gmail.com">faismln@gmail.com</a></div>
-<div><b>GitHub</b><br><a href="https://github.com/">github.com/M.Fais Maulana</a></div>
-<div><b>LinkedIn</b><br><a href="https://linkedin.com/">linkedin.com/in/www.linkedin.com/in/muhammad-fais-maulana
-</a></div>
-</div>
-<form id="contactForm" novalidate>
-<label>Nama<input name="nama" autocomplete="name"><span class="err"></span></label>
-<label>Email<input name="email" type="email" autocomplete="email"><span class="err"></span></label>
-<label>Pesan<textarea name="pesan" rows="5"></textarea><span class="err"></span></label>
-<button class="btn" type="submit">Kirim pesan</button>
-<p id="status" role="status"></p>
-</form></div>
-</div></main>
+<header>
+    <div class="wrap">
+        <a href="home.html" class="logo" aria-label="FAIS - Home">FAIS<span>.</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html">Projects</a>
+            <a href="sertificate.html">Certificates</a>
+            <a href="contact.html" class="active" aria-current="page">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
+            <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+        </div>
+    </div>
+</header>
+<main class="wrap page-section">
+    <section class="page-intro">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h1>Let's Start a <span class="accent-text">Conversation.</span></h1>
+        <p class="lead">Terima kasih telah mengunjungi portofolio saya. Silakan hubungi saya untuk berdiskusi, berbagi pengalaman, maupun membangun koneksi profesional.</p>
+    </section>
+
+    <section class="contact-grid">
+        <div>
+            <h2>Contact Information</h2>
+            <p class="lead" style="font-size:.95rem;margin-top:8px">Kamu dapat menghubungi saya melalui platform berikut.</p>
+            <div class="contact-list">
+                <article class="contact-item">
+                    <h3>✉️ Email</h3>
+                    <p>Untuk komunikasi dan pertanyaan profesional.</p>
+                    <a href="mailto:faismln14@gmail.com">faismln14@gmail.com ↗</a>
+                </article>
+                <article class="contact-item">
+                    <h3>💼 LinkedIn</h3>
+                    <p>Terhubung dengan saya secara profesional.</p>
+                    <a href="https://www.linkedin.com/in/muhammad-fais-maulana" target="_blank" rel="noopener noreferrer">Visit My LinkedIn ↗</a>
+                </article>
+                <article class="contact-item">
+                    <h3>💻 GitHub</h3>
+                    <p>Lihat repository dan perkembangan proyek saya.</p>
+                    <a href="https://github.com/faismln14-svg/portofolio-pais" target="_blank" rel="noopener noreferrer">Visit My GitHub ↗</a>
+                </article>
+            </div>
+        </div>
+
+        <aside class="contact-profile card">
+            <p class="eyebrow">ABOUT ME</p>
+            <h2>M. Fais Maulana</h2>
+            <p><strong>Warehouse Administrator &amp; Aspiring IT Support</strong></p>
+            <div class="profile-divider"></div>
+            <h3>Professional Background</h3>
+            <p>Memiliki pengalaman dalam administrasi pergudangan dan penggunaan SAP ERP untuk mendukung kegiatan operasional.</p>
+            <h3 style="margin-top:20px">Education</h3>
+            <p>Mahasiswa S1 Teknik Informatika yang terus mengembangkan pengetahuan di bidang teknologi informasi.</p>
+            <h3 style="margin-top:20px">Career Interest</h3>
+            <p>Sedang mempersiapkan diri untuk berkarier di bidang IT Support melalui pembelajaran hardware, software, troubleshooting, dan computer networking.</p>
+            <div style="margin-top:22px"><a href="mailto:faismln14@gmail.com" class="btn">Send Me an Email ↗</a></div>
+        </aside>
+    </section>
+</main>
+<footer>
+    <div class="wrap">
+        <p>© <span id="currentYear">2026</span> M. Fais Maulana. Built with passion and purpose.</p>
+    </div>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>

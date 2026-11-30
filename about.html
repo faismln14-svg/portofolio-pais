@@ -1,29 +1,89 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | Portofolio</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Profil M. Fais Maulana, Warehouse Administrator, pengguna SAP ERP, mahasiswa S1 Teknik Informatika, dan aspiring IT Support.">
+    <meta name="theme-color" content="#f7faf7">
+    <title>About Me | FAIS.</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><div class="wrap">
-<div class="two">
-<div class="avatar" aria-hidden="true">RP</div>
-<div>
-<h2>Tentang saya</h2>
-<p class="sub">Saya web developer yang suka merapikan hal rumit menjadi antarmuka sederhana. Saya bekerja dengan HTML, CSS, JavaScript, dan terus belajar framework modern.</p>
-<h3>Keahlian</h3>
-<div class="skill"><div><span>HTML & CSS</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
-<div class="skill"><div><span>JavaScript</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
-<div class="skill"><div><span>React</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
-<div class="skill"><div><span>UI Design</span><span>65%</span></div><div class="bar"><i data-w="65"></i></div></div>
-<div class="timeline">
-<div><small>2026 – now</small><h3>S1 Teknik Informatika</h3></div>
-<div><small>2024 – now</small><h3>Warehouse Admin, PT Mulia Industrindo</h3></div>
-<div><small>2017 – 2020</small><h3>SMAN 4 TAMBUN SELATAN</h3></div>
-</div></div></div>
-</div></main>
+<header>
+    <div class="wrap">
+        <a href="home.html" class="logo" aria-label="FAIS - Home">FAIS<span>.</span></a>
+        <nav aria-label="Navigasi utama">
+            <a href="home.html">Home</a>
+            <a href="about.html" class="active" aria-current="page">About</a>
+            <a href="project.html">Projects</a>
+            <a href="sertificate.html">Certificates</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
+            <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+        </div>
+    </div>
+</header>
+<main class="wrap page-section">
+    <section class="page-intro">
+        <p class="eyebrow">GET TO KNOW ME</p>
+        <h1>About <span class="accent-text">Me.</span></h1>
+        <p class="lead">Mengenal latar belakang, pengalaman, dan arah pengembangan karier saya.</p>
+    </section>
+
+    <section class="two">
+        <div class="about-profile card">
+            <div class="avatar">FM</div>
+            <h2>M. Fais Maulana</h2>
+            <p class="lead">Warehouse Administrator<br>&amp; Aspiring IT Support</p>
+            <div class="profile-divider"></div>
+            <p><strong>Current focus</strong><br>Warehouse Administration · SAP ERP · Information Technology</p>
+        </div>
+
+        <div class="about-copy">
+            <p class="eyebrow">MY BACKGROUND</p>
+            <h2>Tentang Saya</h2>
+            <p>Saya bekerja sebagai Warehouse Administrator dengan pengalaman dalam kegiatan administrasi gudang, pengelolaan inventaris, dan penggunaan sistem SAP ERP untuk mendukung operasional.</p>
+            <p>Saat ini saya sedang menempuh pendidikan S1 Teknik Informatika. Saya tertarik memperluas pemahaman di bidang teknologi informasi dan menghubungkan pengalaman operasional dengan pengetahuan yang saya pelajari.</p>
+            <p>Tujuan karier saya adalah berkembang ke bidang IT Support. Untuk mempersiapkannya, saya sedang memperdalam pengetahuan mengenai perangkat keras dan lunak komputer, sistem operasi, troubleshooting, serta jaringan komputer.</p>
+
+            <div class="section-block">
+                <h2>Keahlian &amp; Area Pengembangan</h2>
+                <div class="skill-groups">
+                    <div class="skill-group">
+                        <h3>Pengalaman dan penggunaan</h3>
+                        <p>SAP ERP · Warehouse Administration · Inventory Administration</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Sedang dipelajari</h3>
+                        <p>Computer Hardware · Computer Software · Networking · Troubleshooting</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Pengembangan proyek</h3>
+                        <p>HTML · CSS · JavaScript · SIM Pergudangan</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Pendidikan</h3>
+                        <p>S1 Teknik Informatika</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block" style="margin-top:48px">
+        <p class="eyebrow">MY CAREER DIRECTION</p>
+        <h2>Building My Future in IT.</h2>
+        <p class="lead" style="margin-top:10px">Terus belajar, membangun pengalaman praktik, dan mempersiapkan diri untuk berkarier di bidang Information Technology.</p>
+        <div style="margin-top:22px"><a href="project.html" class="btn">View My Project ↗</a></div>
+    </section>
+</main>
+<footer>
+    <div class="wrap">
+        <p>© <span id="currentYear">2026</span> M. Fais Maulana. Built with passion and purpose.</p>
+    </div>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
