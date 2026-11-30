@@ -4,10 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Portfolio M. Fais Maulana - Warehouse Administrator, SAP ERP, Informatics Engineering Student, and Aspiring IT Support.">
-
-    <meta name="theme-color" content="#15803d">
 
     <title>M. Fais Maulana | FAIS. Portfolio</title>
 
@@ -19,10 +16,8 @@
             --green-dark: #166534;
             --green-light: #e8f7ec;
             --green-soft: #f0fdf4;
-            --text-main: #14251a;
             --text-muted: #647568;
             --border-soft: #dce8df;
-            --white: #ffffff;
         }
 
         * {
@@ -36,7 +31,7 @@
         body {
             margin: 0;
             background: var(--bg, #f8fcf9);
-            color: var(--ink, var(--text-main));
+            color: var(--ink, #14251a);
         }
 
         a {
@@ -54,7 +49,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(255,255,255,.94);
+            background: rgba(255,255,255,.95);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-soft);
         }
@@ -141,7 +136,6 @@
             height: 8px;
             border-radius: 50%;
             background: #22c55e;
-            box-shadow: 0 0 0 4px #bbf7d0;
         }
 
         .eyebrow {
@@ -187,7 +181,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
             padding: 14px 22px;
             border-radius: 10px;
             background: var(--green);
@@ -270,20 +263,26 @@
             border-radius: 50%;
         }
 
+        /* FOTO PROFIL */
+
         .profile-avatar {
             position: relative;
-            width: 115px;
-            height: 115px;
-            margin: 35px auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: linear-gradient(135deg,#15803d,#86efac);
-            color: white;
-            font-size: 38px;
-            font-weight: 800;
-            border: 7px solid #e8f7ec;
+            width: 190px;
+            height: 225px;
+            margin: 30px auto 20px;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 5px solid #e8f7ec;
+            background: #e8f7ec;
+            box-shadow: 0 10px 25px rgba(21,128,61,.15);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: 25% 65%;
         }
 
         .profile-card h2 {
@@ -354,11 +353,10 @@
             color: var(--green-dark);
         }
 
-        /* GENERAL SECTIONS */
+        /* EXPERIENCE */
 
-        .section-block {
-            padding-top: 75px;
-            padding-bottom: 75px;
+        .career-section {
+            padding: 75px 0;
         }
 
         .section-heading {
@@ -377,12 +375,6 @@
         .section-heading > p:last-child {
             color: var(--text-muted);
             line-height: 1.8;
-        }
-
-        /* CAREER */
-
-        .career-section {
-            padding: 75px 0;
         }
 
         .career-grid {
@@ -474,7 +466,7 @@
             text-align: center;
         }
 
-        .skill-card .skill-icon {
+        .skill-icon {
             font-size: 27px;
             margin-bottom: 12px;
         }
@@ -527,7 +519,7 @@
             font-weight: 800;
         }
 
-        /* FEATURED PROJECT */
+        /* PROJECT */
 
         .featured-section {
             padding: 75px 0;
@@ -557,7 +549,7 @@
             padding: 25px;
         }
 
-        .project-visual .project-symbol {
+        .project-symbol {
             font-size: 65px;
         }
 
@@ -569,10 +561,6 @@
         .project-visual p {
             font-size: 12px;
             opacity: .85;
-        }
-
-        .project-content .eyebrow {
-            margin-bottom: 12px;
         }
 
         .project-content h2 {
@@ -621,14 +609,14 @@
             margin: 0;
         }
 
-        .certificate-mini-icon {
-            font-size: 35px;
-            margin-right: 15px;
-        }
-
         .certificate-mini-info {
             display: flex;
             align-items: center;
+        }
+
+        .certificate-mini-icon {
+            font-size: 35px;
+            margin-right: 15px;
         }
 
         /* CONTACT */
@@ -667,8 +655,6 @@
         .contact-cta .btn:hover {
             background: #dcfce7;
         }
-
-        /* FOOTER */
 
         footer {
             border-top: 1px solid var(--border-soft);
@@ -849,6 +835,8 @@
 
         </div>
 
+        <!-- PROFILE CARD -->
+
         <div class="hero-visual">
 
             <div class="profile-card">
@@ -859,7 +847,9 @@
                 </div>
 
                 <div class="profile-avatar">
-                    FM
+                    <img
+                        src="foto-fais.jpg"
+                        alt="Foto profil M. Fais Maulana">
                 </div>
 
                 <h2>M. Fais Maulana</h2>
@@ -926,69 +916,49 @@
         <div class="career-grid">
 
             <article class="career-card">
-
                 <div class="career-icon">📦</div>
-
-                <p class="card-label">
-                    PROFESSIONAL EXPERIENCE
-                </p>
-
+                <p class="card-label">PROFESSIONAL EXPERIENCE</p>
                 <h3>Warehouse Administrator</h3>
-
                 <p>
                     Mendukung kegiatan administrasi gudang,
                     pengelolaan inventaris, pencatatan transaksi,
                     dan operasional menggunakan sistem SAP ERP.
                 </p>
-
                 <div class="tags">
                     <span>SAP ERP</span>
                     <span>Inventory</span>
                     <span>Administration</span>
                 </div>
-
             </article>
 
             <article class="career-card">
-
                 <div class="career-icon">🎓</div>
-
                 <p class="card-label">EDUCATION</p>
-
                 <h3>Informatics Engineering</h3>
-
                 <p>
                     Mahasiswa S1 Teknik Informatika yang
                     mempelajari pemrograman, sistem komputer,
                     dan teknologi informasi.
                 </p>
-
                 <div class="tags">
                     <span>Programming</span>
                     <span>Computer Science</span>
                 </div>
-
             </article>
 
             <article class="career-card">
-
                 <div class="career-icon">💻</div>
-
                 <p class="card-label">CAREER GOAL</p>
-
                 <h3>Future IT Support</h3>
-
                 <p>
                     Mengembangkan kemampuan troubleshooting,
                     hardware, software, dan jaringan komputer
                     untuk mempersiapkan karier IT Support.
                 </p>
-
                 <div class="tags">
                     <span>IT Support</span>
                     <span>Networking</span>
                 </div>
-
             </article>
 
         </div>
@@ -1058,7 +1028,7 @@
                 <article class="skill-card">
                     <div class="skill-icon">🤖</div>
                     <h3>Artificial Intelligence</h3>
-                    <p>Eksplorasi pemanfaatan AI melalui Google Gemini dan Hermes AI Agent.</p>
+                    <p>Eksplorasi AI melalui Google Gemini dan Hermes AI Agent.</p>
                 </article>
 
             </div>
@@ -1073,11 +1043,8 @@
     <section class="wrap focus-section">
 
         <div>
-
             <p class="eyebrow">WHAT I'M DEVELOPING</p>
-
             <h2>My Areas of Interest</h2>
-
             <p>
                 Saya terus mengembangkan pengetahuan dan
                 keterampilan untuk menghubungkan pengalaman
@@ -1089,17 +1056,14 @@
             <a href="about.html" class="btn">
                 Discover More ↗
             </a>
-
         </div>
 
         <div class="focus-list">
-
             <div><span>01</span> Warehouse & SAP System</div>
             <div><span>02</span> Computer Hardware & Software</div>
             <div><span>03</span> IT Support & Troubleshooting</div>
             <div><span>04</span> Computer Networking</div>
             <div><span>05</span> Web Development</div>
-
         </div>
 
     </section>
@@ -1110,30 +1074,22 @@
     <section class="wrap featured-section">
 
         <div class="section-heading">
-
             <p class="eyebrow">MY WORK</p>
-
             <h2>Featured Project</h2>
-
             <p>
                 Salah satu proyek yang saya kembangkan
                 sebagai penerapan pembelajaran teknologi informasi.
             </p>
-
         </div>
 
         <article class="featured-card">
 
             <div class="project-visual">
-
                 <div>
                     <div class="project-symbol">📦</div>
-
                     <h3>SIM PERGUDANGAN</h3>
-
                     <p>Warehouse Management Information System</p>
                 </div>
-
             </div>
 
             <div class="project-content">
@@ -1197,16 +1153,12 @@
         <div class="wrap">
 
             <div class="section-heading">
-
                 <p class="eyebrow">LEARNING ACHIEVEMENTS</p>
-
                 <h2>My Certificate</h2>
-
                 <p>
                     Dokumentasi pembelajaran dan pengembangan
                     kompetensi di bidang teknologi.
                 </p>
-
             </div>
 
             <div class="certificate-mini">
