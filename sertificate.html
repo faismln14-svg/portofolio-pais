@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Sertifikat dan lisensi profesional M. Fais Maulana.">
+    <meta name="description" content="Certificates and Professional Licenses of M. Fais Maulana">
 
     <title>Certificates | M. Fais Maulana</title>
 
@@ -13,25 +13,25 @@
 
     <style>
         :root {
-            --cert-green: #15803d;
-            --cert-dark: #14532d;
-            --cert-light: #dcfce7;
-            --cert-bg: #f0fdf4;
-            --cert-card: #ffffff;
-            --cert-text: #183b27;
-            --cert-muted: #647568;
-            --cert-border: #dce8df;
+            --green: #15803d;
+            --dark-green: #14532d;
+            --light-green: #dcfce7;
+            --background: #f0fdf4;
+            --card: #ffffff;
+            --text: #183b27;
+            --muted: #647568;
+            --border: #dce8df;
         }
 
         :root[data-theme="dark"] {
-            --cert-green: #86efac;
-            --cert-dark: #bbf7d0;
-            --cert-light: #1a3b29;
-            --cert-bg: #102016;
-            --cert-card: #1a3022;
-            --cert-text: #ecfdf0;
-            --cert-muted: #a3b8a8;
-            --cert-border: #304a37;
+            --green: #86efac;
+            --dark-green: #bbf7d0;
+            --light-green: #1a3b29;
+            --background: #102016;
+            --card: #1a3022;
+            --text: #ecfdf0;
+            --muted: #a3b8a8;
+            --border: #304a37;
         }
 
         * {
@@ -44,8 +44,8 @@
 
         body {
             margin: 0;
-            background: var(--cert-bg);
-            color: var(--cert-text);
+            background: var(--background);
+            color: var(--text);
             font-family: "Segoe UI", Arial, sans-serif;
             line-height: 1.7;
         }
@@ -65,8 +65,8 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--cert-card);
-            border-bottom: 1px solid var(--cert-border);
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
         }
 
         .nav-wrap {
@@ -83,11 +83,11 @@
         .logo {
             font-size: 27px;
             font-weight: 850;
-            color: var(--cert-dark);
+            color: var(--dark-green);
         }
 
         .logo span {
-            color: var(--cert-green);
+            color: var(--green);
         }
 
         .nav-menu {
@@ -97,7 +97,7 @@
         }
 
         .nav-menu a {
-            color: var(--cert-muted);
+            color: var(--muted);
             font-size: 14px;
             font-weight: 600;
             padding: 9px 12px;
@@ -106,8 +106,8 @@
 
         .nav-menu a:hover,
         .nav-menu a.active {
-            color: var(--cert-green);
-            background: var(--cert-light);
+            color: var(--green);
+            background: var(--light-green);
         }
 
         .nav-actions {
@@ -118,10 +118,10 @@
         .icon-btn {
             width: 39px;
             height: 39px;
-            border: 1px solid var(--cert-border);
+            border: 1px solid var(--border);
             border-radius: 9px;
-            background: var(--cert-card);
-            color: var(--cert-text);
+            background: var(--card);
+            color: var(--text);
             font-size: 17px;
             cursor: pointer;
         }
@@ -138,7 +138,7 @@
         }
 
         .eyebrow {
-            color: var(--cert-green);
+            color: var(--green);
             font-size: 12px;
             font-weight: 800;
             letter-spacing: 2px;
@@ -153,13 +153,13 @@
         }
 
         .hero h1 span {
-            color: var(--cert-green);
+            color: var(--green);
         }
 
         .hero p {
             max-width: 680px;
             margin: auto;
-            color: var(--cert-muted);
+            color: var(--muted);
             font-size: 15px;
             line-height: 1.9;
         }
@@ -176,23 +176,27 @@
         .summary-card {
             padding: 22px;
             text-align: center;
-            background: var(--cert-card);
-            border: 1px solid var(--cert-border);
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 15px;
         }
 
         .summary-card strong {
             display: block;
-            color: var(--cert-green);
+            color: var(--green);
             font-size: 29px;
         }
 
         .summary-card span {
-            color: var(--cert-muted);
+            color: var(--muted);
             font-size: 12px;
         }
 
-        /* SECTION */
+        /* CERTIFICATE SECTION */
+
+        .certificates {
+            padding-bottom: 85px;
+        }
 
         .section-heading {
             margin-bottom: 30px;
@@ -205,14 +209,8 @@
         }
 
         .section-heading p {
-            color: var(--cert-muted);
+            color: var(--muted);
             font-size: 14px;
-        }
-
-        /* CERTIFICATE GRID */
-
-        .certificates {
-            padding-bottom: 85px;
         }
 
         .cert-grid {
@@ -223,8 +221,8 @@
 
         .cert-card {
             overflow: hidden;
-            background: var(--cert-card);
-            border: 1px solid var(--cert-border);
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 17px;
             transition: .25s;
         }
@@ -241,8 +239,8 @@
             justify-content: center;
             flex-direction: column;
             gap: 12px;
-            background: var(--cert-light);
-            color: var(--cert-dark);
+            background: var(--light-green);
+            color: var(--dark-green);
             text-align: center;
             padding: 25px;
         }
@@ -261,8 +259,8 @@
 
         .cert-category {
             display: inline-block;
-            background: var(--cert-light);
-            color: var(--cert-dark);
+            background: var(--light-green);
+            color: var(--dark-green);
             padding: 5px 10px;
             border-radius: 20px;
             font-size: 10px;
@@ -277,14 +275,14 @@
         }
 
         .cert-body p {
-            color: var(--cert-muted);
+            color: var(--muted);
             font-size: 13px;
             line-height: 1.8;
             margin: 0 0 12px;
         }
 
         .cert-info {
-            border-top: 1px solid var(--cert-border);
+            border-top: 1px solid var(--border);
             padding-top: 12px;
             margin-top: 12px;
         }
@@ -307,7 +305,7 @@
             align-items: center;
             padding: 10px 15px;
             border-radius: 8px;
-            background: var(--cert-green);
+            background: var(--green);
             color: #ffffff;
             font-size: 12px;
             font-weight: 700;
@@ -321,8 +319,8 @@
 
         .cert-btn.secondary {
             background: transparent;
-            border: 1px solid var(--cert-border);
-            color: var(--cert-dark);
+            border: 1px solid var(--border);
+            color: var(--dark-green);
         }
 
         /* CAREER VALUE */
@@ -334,6 +332,10 @@
             color: white;
             border-radius: 20px;
             text-align: center;
+        }
+
+        .career-box .eyebrow {
+            color: #bbf7d0;
         }
 
         .career-box h2 {
@@ -353,13 +355,13 @@
 
         footer {
             padding: 24px 0;
-            border-top: 1px solid var(--cert-border);
+            border-top: 1px solid var(--border);
             text-align: center;
-            color: var(--cert-muted);
+            color: var(--muted);
             font-size: 12px;
         }
 
-        /* RESPONSIVE */
+        /* MOBILE */
 
         @media (max-width: 800px) {
             .cert-grid {
@@ -383,8 +385,8 @@
                 left: -5.5%;
                 right: -5.5%;
                 padding: 15px 5%;
-                background: var(--cert-card);
-                border-bottom: 1px solid var(--cert-border);
+                background: var(--card);
+                border-bottom: 1px solid var(--border);
                 flex-direction: column;
                 align-items: stretch;
             }
@@ -443,7 +445,7 @@
             <a href="home.html">Home</a>
             <a href="about.html">About</a>
             <a href="project.html">Projects</a>
-            <a href="certificate.html" class="active">Certificates</a>
+            <a href="sertificate.html" class="active">Certificates</a>
             <a href="contact.html">Contact</a>
         </nav>
 
@@ -489,12 +491,12 @@
 
         <div class="summary-card">
             <strong>2</strong>
-            <span>K3 & Forklift Qualifications</span>
+            <span>K3 & Forklift Documents</span>
         </div>
 
         <div class="summary-card">
-            <strong>1</strong>
-            <span>Educational Certificate</span>
+            <strong>2</strong>
+            <span>Technology & Education</span>
         </div>
 
     </section>
@@ -564,7 +566,7 @@
             </article>
 
 
-            <!-- K3 TRAINING CERTIFICATE -->
+            <!-- K3 TRAINING -->
 
             <article class="cert-card">
 
