@@ -1,239 +1,655 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | FAIS.</title>
+    <meta name="description" content="Proyek M. Fais Maulana di bidang Warehouse Management System, Web Development, dan teknologi informasi.">
+    <meta name="theme-color" content="#15803d">
+
+    <title>Projects | M. Fais Maulana</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .project-section {
-            padding: 65px 0;
+        :root {
+            --project-green: #15803d;
+            --project-dark: #166534;
+            --project-light: #e8f7ec;
+            --project-soft: #f0fdf4;
+            --project-muted: #647568;
+            --project-border: #dce8df;
         }
 
-        .project-intro {
-            max-width: 700px;
-            margin-bottom: 35px;
+        * {
+            box-sizing: border-box;
         }
 
-        /* Dashboard Preview */
-        .dashboard-preview {
-            background: #f1f6f2;
-            border: 1px solid #c9ddce;
-            border-radius: 16px;
-            overflow: hidden;
-            margin: 25px 0 35px;
-            color: #183b28;
+        html {
+            scroll-behavior: smooth;
         }
 
-        .dashboard-top {
-            background: #174d31;
-            color: white;
-            padding: 20px 24px;
+        body {
+            margin: 0;
+            background: var(--bg, #f8fcf9);
+            color: var(--ink, #14251a);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .project-wrap {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--project-border);
+        }
+
+        header .wrap {
+            min-height: 76px;
+            width: min(1160px, 90%);
+            margin: auto;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        .dashboard-top h3 {
-            font-size: 19px;
+        .logo {
+            color: var(--project-dark);
+            font-size: 27px;
+            font-weight: 850;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #86efac;
+        }
+
+        header nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        header nav a {
+            color: #526356;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        header nav a:hover,
+        header nav a.active {
+            color: var(--project-green);
+        }
+
+        .icon-btn {
+            border: 1px solid var(--project-border);
+            background: white;
+            color: var(--project-dark);
+            border-radius: 9px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+        }
+
+        /* INTRO */
+
+        .page-intro {
+            padding: 90px 0 55px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--project-green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .page-intro h1 {
+            font-size: clamp(40px, 6vw, 64px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin: 0 0 18px;
+        }
+
+        .page-intro h1 span {
+            color: var(--project-green);
+        }
+
+        .page-intro > p:last-child {
+            max-width: 650px;
+            margin: auto;
+            color: var(--project-muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* FEATURED PROJECT */
+
+        .featured-section {
+            padding: 30px 0 75px;
+        }
+
+        .featured-card {
+            background: var(--card, white);
+            border: 1px solid var(--project-border);
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(21,128,61,.07);
+        }
+
+        .featured-banner {
+            position: relative;
+            min-height: 310px;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(187,247,208,.2), transparent 30%),
+                linear-gradient(135deg, #14532d, #15803d 60%, #22c55e);
+            color: white;
+        }
+
+        .featured-banner::before,
+        .featured-banner::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+        }
+
+        .featured-banner::before {
+            width: 350px;
+            height: 350px;
+            right: -100px;
+            top: -180px;
+        }
+
+        .featured-banner::after {
+            width: 250px;
+            height: 250px;
+            left: -100px;
+            bottom: -150px;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-label {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        .banner-icon {
+            font-size: 65px;
+            margin-bottom: 10px;
+        }
+
+        .featured-banner h2 {
+            font-size: clamp(27px, 4vw, 42px);
+            letter-spacing: -1px;
+            margin: 0 0 10px;
+        }
+
+        .featured-banner p {
+            font-size: 13px;
+            color: #dcfce7;
             margin: 0;
         }
 
-        .dashboard-top p {
-            color: #cce4d3;
-            font-size: 12px;
-            margin-top: 5px;
+        .featured-body {
+            padding: 35px;
         }
 
-        .demo-label {
-            background: #d6f5df;
-            color: #176b3a;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .dashboard-body {
-            padding: 22px;
-        }
-
-        .dashboard-heading {
-            font-size: 19px;
-            margin-bottom: 16px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 13px;
-        }
-
-        .stat-card {
-            background: white;
-            border: 1px solid #e0e9e2;
-            border-radius: 11px;
-            padding: 16px;
-        }
-
-        .stat-card p {
-            color: #6b7c70;
-            font-size: 12px;
-            margin-bottom: 8px;
-        }
-
-        .stat-card h3 {
-            font-size: 25px;
-            color: #176b3a;
-        }
-
-        .dashboard-lower {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 17px;
-        }
-
-        .dashboard-box {
-            background: white;
-            border: 1px solid #e0e9e2;
-            border-radius: 11px;
-            padding: 17px;
-        }
-
-        .dashboard-box h4 {
-            margin-bottom: 16px;
-            font-size: 14px;
-        }
-
-        .stock-row {
+        .featured-heading {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
-            margin: 12px 0 7px;
-            gap: 10px;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
         }
 
-        .stock-bar {
-            height: 7px;
-            background: #e2ece4;
-            border-radius: 20px;
-            overflow: hidden;
+        .featured-heading h2 {
+            font-size: 25px;
+            margin: 0;
         }
 
-        .stock-fill {
-            height: 100%;
-            background: #25834b;
-            border-radius: 20px;
+        .status-label {
+            padding: 8px 13px;
+            background: var(--project-light);
+            color: var(--project-dark);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
         }
 
-        .demo-caption {
-            text-align: center;
-            font-size: 11px;
-            color: #6c7d70;
-            margin-top: 16px;
-        }
-
-        /* Project Content */
-        .project-featured {
-            border: 1px solid #dce8df;
-            border-radius: 16px;
-            overflow: hidden;
-            background: var(--card, #fff);
-        }
-
-        .project-content {
-            padding: 28px;
-        }
-
-        .project-content h2 {
-            margin-bottom: 12px;
+        .featured-description {
+            color: var(--project-muted);
+            font-size: 14px;
+            line-height: 1.95;
+            margin-bottom: 25px;
         }
 
         .project-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 9px;
-            margin: 20px 0 28px;
+            margin-bottom: 28px;
         }
 
         .project-tags span {
-            background: #e4f2e8;
-            color: #176b3a;
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 12px;
+            padding: 8px 13px;
+            background: var(--project-light);
+            color: var(--project-dark);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
         }
 
-        .feature-grid {
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 21px;
+            border-radius: 10px;
+            background: var(--project-green);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: var(--project-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--project-dark);
+            border: 1px solid var(--project-border);
+        }
+
+        .btn.ghost:hover {
+            background: var(--project-light);
+        }
+
+        .project-disclaimer {
+            margin-top: 22px;
+            padding: 15px;
+            border-left: 3px solid var(--project-green);
+            background: var(--project-soft);
+            color: var(--project-muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* PROJECT OVERVIEW */
+
+        .overview-section {
+            padding: 75px 0;
+            background: var(--project-soft);
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 38px);
+            letter-spacing: -1px;
+            margin: 0 0 12px;
+        }
+
+        .section-heading > p:last-child {
+            color: var(--project-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .overview-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--project-border);
+            border-radius: 15px;
+            padding: 23px;
+        }
+
+        .overview-icon {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .overview-card h3 {
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .overview-card p {
+            color: var(--project-muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            padding: 85px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 15px;
-            margin-top: 20px;
         }
 
-        .feature-card {
-            border: 1px solid #dce8df;
-            border-radius: 11px;
-            padding: 17px;
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 21px;
+            border: 1px solid var(--project-border);
+            border-radius: 14px;
+            background: var(--card, white);
+            transition: .2s;
         }
 
-        .feature-card h3 {
+        .feature-item:hover {
+            border-color: #86efac;
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--project-light);
+            font-size: 20px;
+        }
+
+        .feature-item h3 {
             font-size: 15px;
-            margin-bottom: 8px;
+            margin: 2px 0 7px;
         }
 
-        .feature-card p {
-            font-size: 13px;
+        .feature-item p {
+            color: var(--project-muted);
+            font-size: 12px;
             line-height: 1.7;
-            color: var(--muted, #64748b);
+            margin: 0;
         }
 
-        .project-note {
-            margin-top: 25px;
-            padding: 16px;
-            background: #fff8e5;
-            border-left: 4px solid #d9a441;
-            border-radius: 7px;
-            color: #765b22;
+        /* TECHNOLOGY */
+
+        .technology-section {
+            padding: 75px 0;
+            background: var(--project-soft);
+        }
+
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .technology-card {
+            padding: 23px 15px;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--project-border);
+            border-radius: 14px;
+        }
+
+        .technology-card div {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .technology-card h3 {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* PROJECT PROCESS */
+
+        .process-section {
+            padding: 85px 0;
+        }
+
+        .process-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .process-item {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            gap: 17px;
+            align-items: start;
+            padding: 20px;
+            border: 1px solid var(--project-border);
+            border-radius: 13px;
+            background: var(--card, white);
+        }
+
+        .process-number {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--project-light);
+            color: var(--project-green);
+            border-radius: 12px;
+            font-weight: 850;
+        }
+
+        .process-item h3 {
+            margin: 2px 0 7px;
+            font-size: 15px;
+        }
+
+        .process-item p {
+            color: var(--project-muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* LEARNING */
+
+        .learning-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            padding: 35px;
+            background: white;
+            border: 1px solid var(--project-border);
+            border-radius: 20px;
+        }
+
+        .learning-box h2 {
+            font-size: 27px;
+            line-height: 1.3;
+            margin: 0 0 14px;
+        }
+
+        .learning-box h2 span {
+            color: var(--project-green);
+        }
+
+        .learning-box p {
+            color: var(--project-muted);
             font-size: 13px;
-            line-height: 1.7;
+            line-height: 1.9;
         }
 
-        .project-links {
-            margin-top: 23px;
+        .learning-points {
+            display: grid;
+            gap: 12px;
         }
+
+        .learning-points div {
+            padding: 15px;
+            background: var(--project-soft);
+            border-radius: 10px;
+            color: var(--project-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .learning-section {
+            padding: 75px 0;
+            background: var(--project-soft);
+        }
+
+        /* CONTACT */
+
+        .contact-cta {
+            margin: 75px auto;
+            padding: 60px 25px;
+            border-radius: 22px;
+            text-align: center;
+            background: linear-gradient(135deg, #14532d, #15803d);
+            color: white;
+        }
+
+        .contact-cta .eyebrow {
+            color: #bbf7d0;
+        }
+
+        .contact-cta h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 0 0 14px;
+        }
+
+        .contact-cta p {
+            max-width: 550px;
+            margin: 0 auto 25px;
+            color: #dcfce7;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .contact-cta .btn {
+            background: white;
+            color: var(--project-dark);
+        }
+
+        footer {
+            border-top: 1px solid var(--project-border);
+            padding: 25px 0;
+            color: var(--project-muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
 
         @media (max-width: 800px) {
-            .stats-grid {
+            .overview-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .feature-grid {
+            .technology-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            .learning-box {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 550px) {
-            .dashboard-lower {
+        @media (max-width: 600px) {
+            header .wrap {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            header nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                overflow-x: auto;
+                padding: 8px 0;
+            }
+
+            header nav a {
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+            .page-intro {
+                padding: 60px 0 35px;
+            }
+
+            .featured-banner {
+                min-height: 260px;
+                padding: 22px;
+            }
+
+            .featured-body {
+                padding: 23px;
+            }
+
+            .overview-grid,
+            .features-grid {
                 grid-template-columns: 1fr;
             }
 
-            .feature-grid {
-                grid-template-columns: 1fr;
+            .technology-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .project-content {
-                padding: 19px;
+            .learning-box {
+                padding: 23px;
             }
 
-            .dashboard-body {
-                padding: 14px;
+            .contact-cta {
+                padding: 45px 20px;
             }
         }
     </style>
@@ -241,46 +657,104 @@
 
 <body>
 
-    <header>
-        <div class="container">
-            <nav>
-                <a href="home.html" class="logo">FAIS.</a>
+<header>
+    <div class="wrap">
 
-                <div class="nav-links">
-                    <a href="home.html">Home</a>
-                    <a href="about.html">About</a>
-                    <a href="project.html" class="active">Projects</a>
-                    <a href="sertificate.html">Certificates</a>
-                    <a href="contact.html">Contact</a>
+        <a href="home.html" class="logo">FAIS<span>.</span></a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html" class="active">Projects</a>
+            <a href="sertificate.html">Certificates</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div>
+            <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button>
+            <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- PAGE INTRO -->
+
+    <section class="project-wrap page-intro">
+
+        <p class="eyebrow">WHAT I'VE BUILT</p>
+
+        <h1>
+            My <span>Projects.</span>
+        </h1>
+
+        <p>
+            Kumpulan proyek dan penerapan pembelajaran saya
+            dalam bidang sistem informasi, pengelolaan data,
+            dan teknologi informasi.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURED PROJECT -->
+
+    <section class="project-wrap featured-section">
+
+        <article class="featured-card">
+
+            <div class="featured-banner">
+
+                <div class="banner-content">
+
+                    <span class="banner-label">
+                        FEATURED PROJECT · 2026
+                    </span>
+
+                    <div class="banner-icon">📦</div>
+
+                    <h2>SIM PERGUDANGAN</h2>
+
+                    <p>
+                        Warehouse Management Information System
+                    </p>
+
                 </div>
-            </nav>
-        </div>
-    </header>
 
-    <main class="container project-section">
+            </div>
 
-        <div class="project-intro">
-            <p class="eyebrow">MY WORK</p>
-            <h1>Projects</h1>
-            <p class="lead">
-                Beberapa proyek yang saya kembangkan untuk meningkatkan
-                kemampuan di bidang teknologi informasi dan manajemen sistem.
-            </p>
-        </div>
+            <div class="featured-body">
 
-        <section class="project-featured">
+                <div class="featured-heading">
 
-            <div class="project-content">
+                    <h2>
+                        Sistem Informasi Manajemen Pergudangan
+                    </h2>
 
-                <p class="eyebrow">FEATURED PROJECT</p>
+                    <span class="status-label">
+                        PERSONAL PROJECT · SIMULATION
+                    </span>
 
-                <h2>Sistem Informasi Manajemen Pergudangan</h2>
+                </div>
 
-                <p>
-                    Mengembangkan simulasi sistem informasi manajemen
-                    pergudangan untuk membantu proses pengelolaan data barang,
-                    pencatatan transaksi persediaan, pemantauan stok, dan
-                    penyusunan laporan operasional gudang.
+                <p class="featured-description">
+                    SIM Pergudangan merupakan proyek simulasi
+                    sistem informasi berbasis web yang saya
+                    kembangkan untuk mendukung proses pengelolaan
+                    data barang, pencatatan transaksi barang masuk
+                    dan keluar, pemantauan stok, pengelolaan lokasi
+                    gudang, serta penyusunan laporan operasional.
+
+                    <br><br>
+
+                    Proyek ini dibuat sebagai penerapan pembelajaran
+                    teknologi informasi dengan menggabungkan
+                    pemahaman proses pergudangan dan pengembangan
+                    aplikasi berbasis web. Dalam proses pengembangannya,
+                    saya juga memanfaatkan Hermes AI Agent sebagai
+                    alat bantu.
                 </p>
 
                 <div class="project-tags">
@@ -292,164 +766,389 @@
                     <span>Hermes AI Agent</span>
                 </div>
 
-                <!-- Dashboard Preview -->
-                <div class="dashboard-preview">
+                <div class="project-actions">
 
-                    <div class="dashboard-top">
-                        <div>
-                            <h3>SIM PERGUDANGAN</h3>
-                            <p>Warehouse Management Dashboard</p>
-                        </div>
-                        <span class="demo-label">DEMO</span>
-                    </div>
+                    <a
+                        href="https://faismln14-svg.github.io/sim-pergudangan/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn">
+                        Live Demo ↗
+                    </a>
 
-                    <div class="dashboard-body">
-
-                        <h3 class="dashboard-heading">Ringkasan Persediaan</h3>
-
-                        <div class="stats-grid">
-
-                            <div class="stat-card">
-                                <p>Jenis Barang</p>
-                                <h3>8</h3>
-                            </div>
-
-                            <div class="stat-card">
-                                <p>Total Stok</p>
-                                <h3>983</h3>
-                            </div>
-
-                            <div class="stat-card">
-                                <p>Transaksi Masuk</p>
-                                <h3>6</h3>
-                            </div>
-
-                            <div class="stat-card">
-                                <p>Transaksi Keluar</p>
-                                <h3>5</h3>
-                            </div>
-
-                        </div>
-
-                        <div class="dashboard-lower">
-
-                            <div class="dashboard-box">
-                                <h4>Ringkasan Produk</h4>
-
-                                <div class="stock-row">
-                                    <span>Mulia Keramik</span>
-                                    <strong>718 unit</strong>
-                                </div>
-
-                                <div class="stock-bar">
-                                    <div class="stock-fill" style="width:73%"></div>
-                                </div>
-
-                                <div class="stock-row">
-                                    <span>Mulia Granite</span>
-                                    <strong>265 unit</strong>
-                                </div>
-
-                                <div class="stock-bar">
-                                    <div class="stock-fill" style="width:27%"></div>
-                                </div>
-                            </div>
-
-                            <div class="dashboard-box">
-                                <h4>Informasi Stok</h4>
-
-                                <div class="stock-row">
-                                    <span>SKU aktif</span>
-                                    <strong>8 barang</strong>
-                                </div>
-
-                                <div class="stock-row">
-                                    <span>Stok minimum</span>
-                                    <strong>2 barang</strong>
-                                </div>
-
-                                <div class="stock-row">
-                                    <span>Status sistem</span>
-                                    <strong>Simulasi</strong>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <p class="demo-caption">
-                            Ilustrasi dashboard berdasarkan data contoh SIM Pergudangan.
-                            Bukan screenshot sistem asli.
-                        </p>
-
-                    </div>
-                </div>
-
-                <h3>Fitur Sistem</h3>
-
-                <div class="feature-grid">
-
-                    <div class="feature-card">
-                        <h3>01. Data Barang</h3>
-                        <p>Mengelola data barang dan informasi produk dalam katalog persediaan.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>02. Barang Masuk</h3>
-                        <p>Mencatat transaksi penerimaan barang beserta jumlah dan asal barang.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>03. Barang Keluar</h3>
-                        <p>Mencatat transaksi pengeluaran barang beserta jumlah dan tujuan pengiriman.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>04. Stok & Opname</h3>
-                        <p>Memantau persediaan dan mendukung proses pemeriksaan stok barang.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>05. Laporan</h3>
-                        <p>Menyediakan informasi laporan terkait persediaan dan transaksi pergudangan.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>06. Lokasi Gudang</h3>
-                        <p>Mengelola informasi lokasi penyimpanan barang di dalam gudang.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>07. Pengguna & Pengaturan</h3>
-                        <p>Menyediakan pengelolaan pengguna dan pengaturan sistem.</p>
-                    </div>
+                    <a
+                        href="https://github.com/faismln14-svg/sim-pergudangan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn ghost">
+                        View Source Code ↗
+                    </a>
 
                 </div>
 
-                <div class="project-note">
+                <div class="project-disclaimer">
                     <strong>Informasi proyek:</strong>
-                    Proyek ini merupakan simulasi pembelajaran yang
-                    dikembangkan dengan bantuan Hermes AI Agent.
-                    Data disimpan secara lokal di browser dan bukan
-                    merupakan sistem internal PT Mulia Industrindo.
-                </div>
-
-                <div class="project-links">
-                    <a href="contact.html" class="btn">Hubungi Saya</a>
+                    Sistem ini merupakan proyek simulasi pribadi
+                    dengan data lokal, bukan sistem internal
+                    perusahaan. Data yang ditampilkan merupakan
+                    data contoh untuk kebutuhan demonstrasi.
                 </div>
 
             </div>
-        </section>
 
-    </main>
+        </article>
 
-    <footer>
-        <div class="container">
-            <p>© 2026 M. Fais Maulana. All Rights Reserved.</p>
+    </section>
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section class="overview-section">
+
+        <div class="project-wrap">
+
+            <div class="section-heading">
+                <p class="eyebrow">PROJECT OVERVIEW</p>
+                <h2>Understanding the Project</h2>
+                <p>
+                    Gambaran mengenai tujuan dan fungsi
+                    sistem informasi pergudangan yang dikembangkan.
+                </p>
+            </div>
+
+            <div class="overview-grid">
+
+                <article class="overview-card">
+                    <div class="overview-icon">🎯</div>
+                    <h3>Project Objective</h3>
+                    <p>
+                        Membuat simulasi sistem berbasis web
+                        untuk membantu menggambarkan proses
+                        administrasi dan pengelolaan aktivitas gudang.
+                    </p>
+                </article>
+
+                <article class="overview-card">
+                    <div class="overview-icon">📊</div>
+                    <h3>Data Management</h3>
+                    <p>
+                        Mengelola informasi barang, transaksi,
+                        persediaan, dan lokasi penyimpanan
+                        dalam satu aplikasi.
+                    </p>
+                </article>
+
+                <article class="overview-card">
+                    <div class="overview-icon">📈</div>
+                    <h3>Operational Monitoring</h3>
+                    <p>
+                        Menyediakan ringkasan informasi dan
+                        laporan untuk membantu pemantauan
+                        aktivitas pergudangan.
+                    </p>
+                </article>
+
+            </div>
+
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+    </section>
+
+
+    <!-- SYSTEM FEATURES -->
+
+    <section class="project-wrap features-section">
+
+        <div class="section-heading">
+            <p class="eyebrow">SYSTEM FEATURES</p>
+            <h2>What Can the System Do?</h2>
+            <p>
+                Fitur utama yang tersedia dalam simulasi
+                Sistem Informasi Manajemen Pergudangan.
+            </p>
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature-item">
+                <div class="feature-icon">📦</div>
+                <div>
+                    <h3>Data Barang</h3>
+                    <p>
+                        Pengelolaan informasi barang dan
+                        data produk yang tersimpan dalam sistem.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">📥</div>
+                <div>
+                    <h3>Barang Masuk</h3>
+                    <p>
+                        Pencatatan transaksi penerimaan barang
+                        dan penambahan jumlah persediaan.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">📤</div>
+                <div>
+                    <h3>Barang Keluar</h3>
+                    <p>
+                        Pencatatan transaksi pengeluaran barang
+                        dan perubahan jumlah stok.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">📍</div>
+                <div>
+                    <h3>Lokasi Gudang</h3>
+                    <p>
+                        Pengelolaan informasi lokasi dan
+                        penempatan barang di area gudang.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">📋</div>
+                <div>
+                    <h3>Stok & Opname</h3>
+                    <p>
+                        Pemantauan jumlah stok dan pencatatan
+                        aktivitas pemeriksaan persediaan.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">📈</div>
+                <div>
+                    <h3>Laporan</h3>
+                    <p>
+                        Penyajian informasi dan ringkasan
+                        aktivitas pergudangan untuk kebutuhan monitoring.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">👥</div>
+                <div>
+                    <h3>Pengguna & Pengaturan</h3>
+                    <p>
+                        Pengaturan pengguna dan pengelolaan
+                        fitur sistem untuk kebutuhan simulasi.
+                    </p>
+                </div>
+            </article>
+
+            <article class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div>
+                    <h3>Dashboard</h3>
+                    <p>
+                        Ringkasan informasi stok dan transaksi
+                        untuk memberikan gambaran kondisi gudang.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNOLOGY -->
+
+    <section class="technology-section">
+
+        <div class="project-wrap">
+
+            <div class="section-heading">
+                <p class="eyebrow">TECHNOLOGY STACK</p>
+                <h2>Tools & Technologies</h2>
+                <p>
+                    Teknologi dan alat bantu yang digunakan
+                    dalam proses pengembangan proyek.
+                </p>
+            </div>
+
+            <div class="technology-grid">
+
+                <article class="technology-card">
+                    <div>🌐</div>
+                    <h3>HTML</h3>
+                </article>
+
+                <article class="technology-card">
+                    <div>🎨</div>
+                    <h3>CSS</h3>
+                </article>
+
+                <article class="technology-card">
+                    <div>⚙️</div>
+                    <h3>JavaScript</h3>
+                </article>
+
+                <article class="technology-card">
+                    <div>🤖</div>
+                    <h3>Hermes AI Agent</h3>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEVELOPMENT PROCESS -->
+
+    <section class="project-wrap process-section">
+
+        <div class="section-heading">
+            <p class="eyebrow">DEVELOPMENT JOURNEY</p>
+            <h2>How I Built This Project</h2>
+            <p>
+                Tahapan pengembangan proyek sebagai
+                bagian dari proses pembelajaran saya.
+            </p>
+        </div>
+
+        <div class="process-list">
+
+            <article class="process-item">
+                <div class="process-number">01</div>
+                <div>
+                    <h3>Understanding Warehouse Processes</h3>
+                    <p>
+                        Mengidentifikasi kebutuhan dasar
+                        pengelolaan barang, transaksi, persediaan,
+                        dan pelaporan aktivitas gudang.
+                    </p>
+                </div>
+            </article>
+
+            <article class="process-item">
+                <div class="process-number">02</div>
+                <div>
+                    <h3>Designing the System</h3>
+                    <p>
+                        Menyusun struktur halaman dan fitur
+                        yang menggambarkan proses kerja
+                        sistem informasi pergudangan.
+                    </p>
+                </div>
+            </article>
+
+            <article class="process-item">
+                <div class="process-number">03</div>
+                <div>
+                    <h3>Application Development</h3>
+                    <p>
+                        Mengembangkan antarmuka dan fungsi
+                        aplikasi menggunakan HTML, CSS,
+                        dan JavaScript dengan bantuan Hermes AI Agent.
+                    </p>
+                </div>
+            </article>
+
+            <article class="process-item">
+                <div class="process-number">04</div>
+                <div>
+                    <h3>Testing & Improvement</h3>
+                    <p>
+                        Mencoba fitur aplikasi dan melakukan
+                        penyempurnaan untuk meningkatkan
+                        pengalaman penggunaan sistem simulasi.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHAT I LEARNED -->
+
+    <section class="learning-section">
+
+        <div class="project-wrap">
+
+            <div class="learning-box">
+
+                <div>
+                    <p class="eyebrow">MY LEARNING EXPERIENCE</p>
+
+                    <h2>
+                        More Than Just a <span>Project.</span>
+                    </h2>
+
+                    <p>
+                        Melalui proyek ini, saya belajar memahami
+                        bagaimana proses operasional gudang dapat
+                        direpresentasikan ke dalam sebuah sistem
+                        informasi berbasis web.
+                    </p>
+
+                    <p>
+                        Saya juga mendapatkan pengalaman dalam
+                        menyusun fitur aplikasi, mengembangkan
+                        antarmuka, mencoba fungsi sistem, dan
+                        memanfaatkan AI sebagai alat bantu pengembangan.
+                    </p>
+                </div>
+
+                <div class="learning-points">
+                    <div>✓ Understanding Business Processes</div>
+                    <div>✓ Web Application Development</div>
+                    <div>✓ Inventory Management Concepts</div>
+                    <div>✓ Problem Solving & Testing</div>
+                    <div>✓ AI-Assisted Development</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT CTA -->
+
+    <section class="project-wrap contact-cta">
+
+        <p class="eyebrow">LET'S CONNECT</p>
+
+        <h2>Interested in My Work?</h2>
+
+        <p>
+            Saya terbuka untuk berdiskusi, berbagi pengalaman,
+            dan terus belajar mengenai pengembangan sistem
+            informasi serta teknologi.
+        </p>
+
+        <a href="contact.html" class="btn">
+            Contact Me ↗
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="project-wrap">
+        © 2026 M. Fais Maulana. Built with passion and purpose.
+    </div>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
-```
