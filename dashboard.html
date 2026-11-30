@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAIS Admin Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f0fdf4;
+  color: #183b27;
+}
+
+header {
+  background: #166534;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+header h2 {
+  font-size: 23px;
+}
+
+header button {
+  padding: 10px 18px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  margin-bottom: 9px;
+}
+
+.welcome p {
+  color: #718076;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #d5e5d9;
+  box-shadow: 0 5px 15px rgba(20,80,40,0.05);
+}
+
+.card .icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #718076;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card button {
+  margin-top: 18px;
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #166534;
+}
+
+.notice {
+  background: white;
+  border: 1px solid #d5e5d9;
+  padding: 22px;
+  border-radius: 14px;
+  margin-top: 28px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718076;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>FAIS. Admin</h2>
+  <button id="logoutButton">Keluar</button>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>Selamat Datang, Fais! 👋</h1>
+    <p>
+      Ini adalah pusat pengelolaan website portofolio
+      M. Fais Maulana.
+    </p>
+  </section>
+
+  <section class="cards">
+
+    <div class="card">
+      <div class="icon">👤</div>
+      <h3>Profil Saya</h3>
+      <p>Kelola foto profil, nama, biodata, dan informasi pribadi.</p>
+      <button onclick="showNotice('Profil Saya')">Kelola Profil</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Sertifikat</h3>
+      <p>Kelola sertifikat pelatihan dan lisensi yang kamu miliki.</p>
+      <button onclick="showNotice('Sertifikat')">Kelola Sertifikat</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Projects</h3>
+      <p>Tambah dan perbarui proyek portofolio kamu.</p>
+      <button onclick="showNotice('Projects')">Kelola Projects</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">💼</div>
+      <h3>Pengalaman</h3>
+      <p>Kelola riwayat pekerjaan dan pendidikan.</p>
+      <button onclick="showNotice('Pengalaman')">Kelola Pengalaman</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>Skills</h3>
+      <p>Perbarui daftar kemampuan dan keahlian.</p>
+      <button onclick="showNotice('Skills')">Kelola Skills</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">📩</div>
+      <h3>Kontak</h3>
+      <p>Perbarui email, LinkedIn, dan GitHub.</p>
+      <button onclick="showNotice('Kontak')">Kelola Kontak</button>
+    </div>
+
+  </section>
+
+  <section class="notice" id="notice">
+    <strong>Informasi Dashboard</strong>
+    <p>
+      Dashboard awal berhasil dibuat. Fitur pengelolaan
+      akan kita hubungkan dengan database Supabase secara
+      bertahap.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 M. Fais Maulana | FAIS Admin Dashboard
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+const client = window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_ANON_KEY
+);
+
+async function checkLogin() {
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user ||
+      data.user.id !== "229cf001-7609-4788-8f38-958e7180fd57") {
+    await client.auth.signOut();
+    window.location.href = "admin.html";
+  }
+}
+
+function showNotice(name) {
+  document.getElementById("notice").innerHTML =
+    "<strong>" + name + "</strong><p>Fitur ini akan kita aktifkan pada tahap berikutnya.</p>";
+}
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+  await client.auth.signOut();
+  window.location.href = "admin.html";
+});
+
+checkLogin();
+</script>
+
+</body>
+</html>
