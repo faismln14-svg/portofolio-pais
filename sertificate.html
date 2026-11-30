@@ -5,260 +5,426 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Certificates | FAIS.</title>
+    <meta name="description" content="Sertifikat dan lisensi profesional M. Fais Maulana.">
+
+    <title>Certificates | M. Fais Maulana</title>
 
     <link rel="stylesheet" href="style.css">
 
     <style>
+        :root {
+            --cert-green: #15803d;
+            --cert-dark: #14532d;
+            --cert-light: #dcfce7;
+            --cert-bg: #f0fdf4;
+            --cert-card: #ffffff;
+            --cert-text: #183b27;
+            --cert-muted: #647568;
+            --cert-border: #dce8df;
+        }
+
+        :root[data-theme="dark"] {
+            --cert-green: #86efac;
+            --cert-dark: #bbf7d0;
+            --cert-light: #1a3b29;
+            --cert-bg: #102016;
+            --cert-card: #1a3022;
+            --cert-text: #ecfdf0;
+            --cert-muted: #a3b8a8;
+            --cert-border: #304a37;
+        }
+
         * {
             box-sizing: border-box;
         }
 
-        .certificate-section {
-            padding: 75px 0;
+        html {
+            scroll-behavior: smooth;
         }
 
-        .certificate-intro {
-            max-width: 750px;
-            margin: 0 auto 45px;
-            text-align: center;
-        }
-
-        .certificate-intro .eyebrow {
-            color: #15803d;
-            font-weight: 700;
-            letter-spacing: 2px;
-            font-size: 12px;
-        }
-
-        .certificate-intro h1 {
-            font-size: clamp(32px, 5vw, 46px);
-            margin: 12px 0;
-        }
-
-        .certificate-intro .lead {
-            line-height: 1.8;
-            color: var(--muted, #64748b);
-        }
-
-        .certificate-wrapper {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .certificate-card {
-            background: var(--card, #ffffff);
-            border: 1px solid #dce8df;
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: 0 15px 45px rgba(21, 128, 61, 0.09);
-        }
-
-        .certificate-top {
-            padding: 32px;
-            text-align: center;
-            background: linear-gradient(
-                135deg,
-                #e8f7ec,
-                #f5fff7
-            );
-            border-bottom: 1px solid #dce8df;
-        }
-
-        .google-icon {
-            width: 55px;
-            height: 55px;
-            margin: 0 auto 15px;
-            border-radius: 16px;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        .certificate-top h2 {
-            color: #176b3a;
-            font-size: 25px;
-            margin-bottom: 8px;
-        }
-
-        .certificate-top p {
-            color: #52745d;
-            font-size: 14px;
-        }
-
-        .certificate-details {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            padding: 25px 30px;
-            background: var(--card, #ffffff);
-        }
-
-        .detail-item {
-            text-align: center;
-            padding: 15px 10px;
-            background: #f0fdf4;
-            border-radius: 12px;
-        }
-
-        .detail-item span {
-            display: block;
-            color: #647568;
-            font-size: 12px;
-            margin-bottom: 8px;
-        }
-
-        .detail-item strong {
-            display: block;
-            color: #176b3a;
-            font-size: 14px;
-        }
-
-        .certificate-viewer-title {
-            padding: 25px 30px 15px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .certificate-viewer-title h3 {
-            font-size: 18px;
-        }
-
-        .verified-label {
-            color: #15803d;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .certificate-document {
-            width: calc(100% - 60px);
-            height: 650px;
-            margin: 0 30px;
-            border: 1px solid #dce8df;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #f0fdf4;
-        }
-
-        .certificate-document iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        .certificate-content {
-            padding: 30px;
-        }
-
-        .certificate-content h3 {
-            font-size: 22px;
-            margin-bottom: 12px;
-        }
-
-        .certificate-description {
-            color: var(--muted, #64748b);
-            line-height: 1.8;
-            margin-bottom: 22px;
-        }
-
-        .certificate-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        .certificate-tags span {
-            padding: 9px 15px;
-            border-radius: 30px;
-            background: #e8f7ec;
-            color: #176b3a;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .certificate-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .certificate-button {
-            display: inline-block;
-            padding: 13px 22px;
-            background: #15803d;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 9px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.25s;
-        }
-
-        .certificate-button:hover {
-            background: #166534;
-            transform: translateY(-3px);
-        }
-
-        .certificate-button.secondary {
-            background: transparent;
-            border: 1px solid #15803d;
-            color: #15803d;
-        }
-
-        .certificate-button.secondary:hover {
-            background: #e8f7ec;
-        }
-
-        .certificate-footer-note {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #dce8df;
-            color: var(--muted, #64748b);
-            font-size: 12px;
+        body {
+            margin: 0;
+            background: var(--cert-bg);
+            color: var(--cert-text);
+            font-family: "Segoe UI", Arial, sans-serif;
             line-height: 1.7;
         }
 
-        @media (max-width: 650px) {
-            .certificate-section {
-                padding: 45px 0;
-            }
+        a {
+            text-decoration: none;
+        }
 
-            .certificate-top {
-                padding: 25px 15px;
-            }
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
 
-            .certificate-details {
+        /* NAVIGATION */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--cert-card);
+            border-bottom: 1px solid var(--cert-border);
+        }
+
+        .nav-wrap {
+            width: min(1160px, 90%);
+            min-height: 72px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 850;
+            color: var(--cert-dark);
+        }
+
+        .logo span {
+            color: var(--cert-green);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-menu a {
+            color: var(--cert-muted);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 25px;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--cert-green);
+            background: var(--cert-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 39px;
+            height: 39px;
+            border: 1px solid var(--cert-border);
+            border-radius: 9px;
+            background: var(--cert-card);
+            color: var(--cert-text);
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #menuBtn {
+            display: none;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 85px 0 55px;
+        }
+
+        .eyebrow {
+            color: var(--cert-green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin: 0 0 18px;
+        }
+
+        .hero h1 span {
+            color: var(--cert-green);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--cert-muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 65px;
+        }
+
+        .summary-card {
+            padding: 22px;
+            text-align: center;
+            background: var(--cert-card);
+            border: 1px solid var(--cert-border);
+            border-radius: 15px;
+        }
+
+        .summary-card strong {
+            display: block;
+            color: var(--cert-green);
+            font-size: 29px;
+        }
+
+        .summary-card span {
+            color: var(--cert-muted);
+            font-size: 12px;
+        }
+
+        /* SECTION */
+
+        .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(26px, 4vw, 36px);
+            margin: 0 0 10px;
+            line-height: 1.25;
+        }
+
+        .section-heading p {
+            color: var(--cert-muted);
+            font-size: 14px;
+        }
+
+        /* CERTIFICATE GRID */
+
+        .certificates {
+            padding-bottom: 85px;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .cert-card {
+            overflow: hidden;
+            background: var(--cert-card);
+            border: 1px solid var(--cert-border);
+            border-radius: 17px;
+            transition: .25s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(21, 128, 61, .09);
+        }
+
+        .cert-preview {
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--cert-light);
+            color: var(--cert-dark);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .cert-icon {
+            font-size: 48px;
+        }
+
+        .cert-preview strong {
+            font-size: 14px;
+        }
+
+        .cert-body {
+            padding: 23px;
+        }
+
+        .cert-category {
+            display: inline-block;
+            background: var(--cert-light);
+            color: var(--cert-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cert-body h3 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 0 0 10px;
+        }
+
+        .cert-body p {
+            color: var(--cert-muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 0 12px;
+        }
+
+        .cert-info {
+            border-top: 1px solid var(--cert-border);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        .cert-info p {
+            margin: 4px 0;
+            font-size: 12px;
+        }
+
+        .cert-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+        }
+
+        .cert-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: var(--cert-green);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .cert-btn:hover {
+            opacity: .85;
+            transform: translateY(-2px);
+        }
+
+        .cert-btn.secondary {
+            background: transparent;
+            border: 1px solid var(--cert-border);
+            color: var(--cert-dark);
+        }
+
+        /* CAREER VALUE */
+
+        .career-box {
+            padding: 40px;
+            margin-bottom: 75px;
+            background: linear-gradient(135deg, #14532d, #15803d);
+            color: white;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .career-box h2 {
+            font-size: 30px;
+            margin: 0 0 12px;
+        }
+
+        .career-box p {
+            max-width: 650px;
+            margin: auto;
+            color: #dcfce7;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 24px 0;
+            border-top: 1px solid var(--cert-border);
+            text-align: center;
+            color: var(--cert-muted);
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .cert-grid {
                 grid-template-columns: 1fr;
-                padding: 20px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-wrap {
+                min-height: 65px;
             }
 
-            .certificate-viewer-title {
-                padding: 20px;
+            #menuBtn {
+                display: block;
             }
 
-            .certificate-document {
-                width: calc(100% - 30px);
-                height: 430px;
-                margin: 0 15px;
-            }
-
-            .certificate-content {
-                padding: 22px;
-            }
-
-            .certificate-actions {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: -5.5%;
+                right: -5.5%;
+                padding: 15px 5%;
+                background: var(--cert-card);
+                border-bottom: 1px solid var(--cert-border);
                 flex-direction: column;
+                align-items: stretch;
             }
 
-            .certificate-button {
-                text-align: center;
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .nav-menu a {
+                padding: 11px;
+            }
+
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 45px;
+            }
+
+            .summary-card {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+            }
+
+            .certificates {
+                padding-bottom: 55px;
+            }
+
+            .career-box {
+                padding: 30px 20px;
+                margin-bottom: 50px;
+            }
+
+            .career-box h2 {
+                font-size: 25px;
             }
         }
     </style>
@@ -266,152 +432,317 @@
 
 <body>
 
-<header>
-    <div class="container">
-        <nav>
-            <a href="home.html" class="logo">FAIS.</a>
+<!-- NAVIGATION -->
 
-            <div class="nav-links">
-                <a href="home.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="project.html">Projects</a>
-                <a href="sertificate.html" class="active">Certificates</a>
-                <a href="contact.html">Contact</a>
-            </div>
+<header class="navbar">
+    <div class="nav-wrap">
+
+        <a href="home.html" class="logo">FAIS<span>.</span></a>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="project.html">Projects</a>
+            <a href="certificate.html" class="active">Certificates</a>
+            <a href="contact.html">Contact</a>
         </nav>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeBtn"
+                aria-label="Ganti tema">◐</button>
+
+            <button class="icon-btn" id="menuBtn"
+                aria-label="Buka menu">☰</button>
+        </div>
+
     </div>
 </header>
 
-<main class="container certificate-section">
+<main>
 
-    <div class="certificate-intro">
+    <!-- HERO -->
+
+    <section class="container hero">
+
         <p class="eyebrow">MY ACHIEVEMENTS</p>
 
-        <h1>Certificates & Achievements</h1>
+        <h1>Certificates <span>& Licenses.</span></h1>
 
-        <p class="lead">
-            Dokumentasi perjalanan pembelajaran, pengembangan
-            keterampilan, dan pencapaian saya dalam bidang
-            teknologi informasi.
+        <p>
+            Kumpulan sertifikat, lisensi profesional,
+            dan bukti pengembangan kompetensi yang saya
+            peroleh melalui pengalaman kerja, pendidikan,
+            dan pembelajaran.
         </p>
-    </div>
 
-    <div class="certificate-wrapper">
+    </section>
 
-        <section class="certificate-card">
 
-            <div class="certificate-top">
+    <!-- SUMMARY -->
 
-                <div class="google-icon">🏅</div>
+    <section class="container summary">
 
-                <h2>Google Gemini</h2>
+        <div class="summary-card">
+            <strong>4</strong>
+            <span>Certificates & Licenses</span>
+        </div>
 
-                <p>Google for Education</p>
+        <div class="summary-card">
+            <strong>2</strong>
+            <span>K3 & Forklift Qualifications</span>
+        </div>
 
-            </div>
+        <div class="summary-card">
+            <strong>1</strong>
+            <span>Educational Certificate</span>
+        </div>
 
-            <div class="certificate-details">
+    </section>
 
-                <div class="detail-item">
-                    <span>Certificate Holder</span>
-                    <strong>Muhammad Fais Maulana</strong>
+
+    <!-- CERTIFICATES -->
+
+    <section class="container certificates">
+
+        <div class="section-heading">
+            <p class="eyebrow">CERTIFICATION COLLECTION</p>
+            <h2>My Certificates & Licenses</h2>
+            <p>
+                Sertifikasi dan lisensi yang mendukung
+                pengalaman profesional serta pengembangan diri saya.
+            </p>
+        </div>
+
+        <div class="cert-grid">
+
+
+            <!-- FORKLIFT LICENSE -->
+
+            <article class="cert-card">
+
+                <div class="cert-preview">
+                    <div class="cert-icon">🏗️</div>
+                    <strong>Forklift Operator License</strong>
                 </div>
 
-                <div class="detail-item">
-                    <span>Issue Date</span>
-                    <strong>27 November 2026</strong>
-                </div>
+                <div class="cert-body">
 
-                <div class="detail-item">
-                    <span>Valid Until</span>
-                    <strong>27 November 2029</strong>
-                </div>
+                    <span class="cert-category">
+                        K3 · PROFESSIONAL LICENSE
+                    </span>
 
-            </div>
+                    <h3>Lisensi K3 Operator Forklift Kelas 2</h3>
 
-            <div class="certificate-viewer-title">
+                    <p>
+                        Lisensi operator forklift kelas 2
+                        yang diterbitkan oleh Kementerian
+                        Ketenagakerjaan Republik Indonesia.
+                    </p>
 
-                <h3>Certificate Preview</h3>
+                    <div class="cert-info">
+                        <p><strong>Penerbit:</strong> Kementerian Ketenagakerjaan RI</p>
+                        <p><strong>Nomor:</strong> 0333060824/A-OFK2/35/VIII/2024</p>
+                        <p><strong>Diterbitkan:</strong> 6 Agustus 2024</p>
+                        <p><strong>Berlaku sampai:</strong> 6 Agustus 2029</p>
+                    </div>
 
-                <span class="verified-label">
-                    ● PDF Document
-                </span>
+                    <div class="cert-actions">
+                        <a class="cert-btn"
+                           href="Sertifikat%20K3%20Dan%20Lisensi%20K3%20Bidabg%20pesawat%20angkat%20dan%20angkut.pdf#page=1"
+                           target="_blank" rel="noopener noreferrer">
+                            View License ↗
+                        </a>
 
-            </div>
-
-            <div class="certificate-document">
-
-                <iframe
-                    src="sertifikat-google-gemini.pdf#toolbar=1&navpanes=0"
-                    title="Google Gemini Certificate">
-                </iframe>
-
-            </div>
-
-            <div class="certificate-content">
-
-                <p class="certificate-label">
-                    AI & TECHNOLOGY
-                </p>
-
-                <h3>Google Gemini Certificate</h3>
-
-                <p class="certificate-description">
-                    Sertifikat Siswa Tersertifikasi Gemini yang
-                    diberikan oleh Google for Education kepada
-                    Muhammad Fais Maulana atas pengetahuan,
-                    keterampilan, dan kompetensi dasar yang
-                    diperlukan untuk menggunakan AI Google
-                    di lingkungan pendidikan.
-                </p>
-
-                <div class="certificate-tags">
-
-                    <span>Google Gemini</span>
-                    <span>Artificial Intelligence</span>
-                    <span>AI Literacy</span>
-                    <span>Google for Education</span>
+                        <a class="cert-btn secondary"
+                           href="Sertifikat%20K3%20Dan%20Lisensi%20K3%20Bidabg%20pesawat%20angkat%20dan%20angkut.pdf"
+                           download>
+                            Download PDF ↓
+                        </a>
+                    </div>
 
                 </div>
+            </article>
 
-                <div class="certificate-actions">
 
-                    <a
-                        href="sertifikat-google-gemini.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="certificate-button">
-                        ↗ Lihat Sertifikat
-                    </a>
+            <!-- K3 TRAINING CERTIFICATE -->
 
-                    <a
-                        href="sertifikat-google-gemini.pdf"
-                        download
-                        class="certificate-button secondary">
-                        ↓ Download Sertifikat
-                    </a>
+            <article class="cert-card">
 
+                <div class="cert-preview">
+                    <div class="cert-icon">🦺</div>
+                    <strong>Occupational Safety & Health</strong>
                 </div>
 
-                <p class="certificate-footer-note">
-                    Sertifikat ini merupakan bagian dari perjalanan
-                    pengembangan kompetensi digital dan pemahaman
-                    teknologi Artificial Intelligence.
-                </p>
+                <div class="cert-body">
 
-            </div>
+                    <span class="cert-category">
+                        K3 · TRAINING CERTIFICATE
+                    </span>
 
-        </section>
+                    <h3>
+                        Sertifikat Pembinaan Teknis K3
+                        Pesawat Angkat dan Pesawat Angkut
+                    </h3>
 
-    </div>
+                    <p>
+                        Sertifikat pembinaan teknis keselamatan
+                        dan kesehatan kerja bidang pesawat
+                        angkat dan pesawat angkut.
+                    </p>
+
+                    <div class="cert-info">
+                        <p><strong>Penerbit pelatihan:</strong> PT Esa Solusi Mandiri</p>
+                        <p><strong>Bidang:</strong> K3 Pesawat Angkat dan Pesawat Angkut</p>
+                        <p><strong>Program:</strong> Operator K3 Forklift Kelas 2</p>
+                        <p><strong>Pelatihan:</strong> 8–10 Juli 2024</p>
+                        <p><strong>Surat keterangan:</strong> 6 Agustus 2024</p>
+                    </div>
+
+                    <div class="cert-actions">
+                        <a class="cert-btn"
+                           href="Sertifikat%20K3%20Dan%20Lisensi%20K3%20Bidabg%20pesawat%20angkat%20dan%20angkut.pdf#page=2"
+                           target="_blank" rel="noopener noreferrer">
+                            View Certificate ↗
+                        </a>
+
+                        <a class="cert-btn secondary"
+                           href="Sertifikat%20K3%20Dan%20Lisensi%20K3%20Bidabg%20pesawat%20angkat%20dan%20angkut.pdf"
+                           download>
+                            Download PDF ↓
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- GOOGLE GEMINI -->
+
+            <article class="cert-card">
+
+                <div class="cert-preview">
+                    <div class="cert-icon">🤖</div>
+                    <strong>Google Gemini</strong>
+                </div>
+
+                <div class="cert-body">
+
+                    <span class="cert-category">
+                        TECHNOLOGY · AI LEARNING
+                    </span>
+
+                    <h3>Google Gemini Certificate</h3>
+
+                    <p>
+                        Sertifikat pembelajaran terkait
+                        pemanfaatan kecerdasan buatan
+                        menggunakan Google Gemini.
+                    </p>
+
+                    <div class="cert-info">
+                        <p><strong>Bidang:</strong> Artificial Intelligence</p>
+                        <p><strong>Platform:</strong> Google Gemini</p>
+                        <p><strong>Dokumen:</strong> Sertifikat pembelajaran</p>
+                    </div>
+
+                    <div class="cert-actions">
+                        <a class="cert-btn"
+                           href="sertifikat-google-gemini.pdf"
+                           target="_blank" rel="noopener noreferrer">
+                            View Certificate ↗
+                        </a>
+
+                        <a class="cert-btn secondary"
+                           href="sertifikat-google-gemini.pdf"
+                           download>
+                            Download PDF ↓
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- LIBRARY CERTIFICATE -->
+
+            <article class="cert-card">
+
+                <div class="cert-preview">
+                    <div class="cert-icon">📚</div>
+                    <strong>Library Education</strong>
+                </div>
+
+                <div class="cert-body">
+
+                    <span class="cert-category">
+                        EDUCATION · UHAMKA
+                    </span>
+
+                    <h3>Pendidikan Pemakai Perpustakaan</h3>
+
+                    <p>
+                        Sertifikat sebagai peserta Pendidikan
+                        Pemakai Perpustakaan Universitas
+                        Muhammadiyah Prof. Dr. Hamka.
+                    </p>
+
+                    <div class="cert-info">
+                        <p><strong>Penerbit:</strong> UHAMKA</p>
+                        <p><strong>Nomor:</strong> 1611/R/STF/2026</p>
+                        <p><strong>Tanggal:</strong> 18 Agustus 2026</p>
+                        <p><strong>Periode:</strong> 2026–2027</p>
+                    </div>
+
+                    <div class="cert-actions">
+                        <a class="cert-btn"
+                           href="E-Sertificate%20P3%20UHAMKA%202026.pdf"
+                           target="_blank" rel="noopener noreferrer">
+                            View Certificate ↗
+                        </a>
+
+                        <a class="cert-btn secondary"
+                           href="E-Sertificate%20P3%20UHAMKA%202026.pdf"
+                           download>
+                            Download PDF ↓
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAREER VALUE -->
+
+    <section class="container career-box">
+
+        <p class="eyebrow">CONTINUOUS DEVELOPMENT</p>
+
+        <h2>Learn, Grow & Develop.</h2>
+
+        <p>
+            Setiap sertifikat dan pengalaman merupakan bagian
+            dari perjalanan saya untuk terus meningkatkan
+            kompetensi profesional, memahami keselamatan kerja,
+            dan mengembangkan kemampuan di bidang teknologi informasi.
+        </p>
+
+    </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
     <div class="container">
-        <p>© 2026 M. Fais Maulana. All Rights Reserved.</p>
+        © 2026 M. Fais Maulana. All Rights Reserved.
     </div>
 </footer>
+
 
 <script src="script.js"></script>
 
