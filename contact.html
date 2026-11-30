@@ -1,27 +1,411 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Hubungi M. Fais Maulana, Warehouse Administrator dan calon IT Support.">
-
+    <meta name="description" content="Hubungi M. Fais Maulana melalui email, LinkedIn, dan GitHub.">
     <title>Contact | M. Fais Maulana</title>
-
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --ct-green: #15803d;
+            --ct-dark: #14532d;
+            --ct-light: #e8f7ec;
+            --ct-soft: #f0fdf4;
+            --ct-muted: #647568;
+            --ct-border: #dce8df;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg, #f8fcf9);
+            color: var(--ink, #14251a);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .ct-wrap {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--ct-border);
+        }
+
+        header .wrap {
+            min-height: 76px;
+            width: min(1160px, 90%);
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--ct-dark);
+            font-size: 27px;
+            font-weight: 850;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #86efac;
+        }
+
+        header nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        header nav a {
+            color: #526356;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        header nav a:hover,
+        header nav a.active {
+            color: var(--ct-green);
+        }
+
+        .icon-btn {
+            border: 1px solid var(--ct-border);
+            background: white;
+            color: var(--ct-dark);
+            border-radius: 9px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+        }
+
+        /* INTRO */
+
+        .contact-intro {
+            padding: 90px 0 55px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--ct-green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .contact-intro h1 {
+            font-size: clamp(40px, 6vw, 64px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin: 0 0 18px;
+        }
+
+        .contact-intro h1 span {
+            color: var(--ct-green);
+        }
+
+        .contact-intro > p:last-child {
+            max-width: 650px;
+            margin: auto;
+            color: var(--ct-muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* CONTACT LAYOUT */
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 20px 0 85px;
+            align-items: stretch;
+        }
+
+        .contact-info {
+            padding: 35px;
+            color: white;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #14532d, #15803d 70%, #22c55e);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            right: -120px;
+            bottom: -120px;
+            box-shadow: 0 0 0 35px #ffffff08;
+        }
+
+        .contact-info h2 {
+            font-size: 29px;
+            margin: 0 0 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info > p {
+            color: #dcfce7;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px;
+            border: 1px solid #ffffff35;
+            background: #ffffff10;
+            border-radius: 12px;
+            color: white;
+            transition: .2s;
+            min-width: 0;
+        }
+
+        .contact-item:hover {
+            background: #ffffff20;
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: grid;
+            place-items: center;
+            background: #ffffff20;
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .contact-item small {
+            display: block;
+            color: #bbf7d0;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-form-card {
+            background: var(--card, white);
+            border: 1px solid var(--ct-border);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .contact-form-card h2 {
+            font-size: 25px;
+            margin: 0 0 10px;
+        }
+
+        .contact-form-card > p {
+            color: var(--ct-muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 17px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            border: 1px solid var(--ct-border);
+            background: var(--bg, #fff);
+            color: var(--ink, #14251a);
+            border-radius: 9px;
+            padding: 13px;
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--ct-green);
+            box-shadow: 0 0 0 3px #15803d18;
+        }
+
+        .field textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .send-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            background: var(--ct-green);
+            color: white;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .send-btn:hover {
+            background: var(--ct-dark);
+            transform: translateY(-2px);
+        }
+
+        .form-note {
+            color: var(--ct-muted);
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 13px;
+        }
+
+        /* AVAILABILITY */
+
+        .availability-section {
+            padding: 65px 0;
+            background: var(--ct-soft);
+            text-align: center;
+        }
+
+        .availability-section h2 {
+            font-size: 28px;
+            margin: 0 0 13px;
+        }
+
+        .availability-section p {
+            max-width: 600px;
+            margin: auto;
+            color: var(--ct-muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .availability-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            border: 1px solid var(--ct-border);
+            border-radius: 30px;
+            padding: 10px 16px;
+            color: var(--ct-dark);
+            font-size: 11px;
+            font-weight: 750;
+            margin-bottom: 22px;
+        }
+
+        .availability-dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--ct-border);
+            padding: 25px 0;
+            color: var(--ct-muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header .wrap {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            header nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                overflow-x: auto;
+                padding: 8px 0;
+            }
+
+            header nav a {
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+            .contact-intro {
+                padding: 60px 0 35px;
+            }
+
+            .contact-info,
+            .contact-form-card {
+                padding: 24px;
+            }
+
+            .availability-section {
+                padding: 50px 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <div class="wrap">
-
-        <a href="home.html" class="logo">
-            FAIS<span>.</span>
-        </a>
+        <a href="home.html" class="logo">FAIS<span>.</span></a>
 
         <nav>
             <a href="home.html">Home</a>
@@ -31,151 +415,190 @@
             <a href="contact.html" class="active">Contact</a>
         </nav>
 
-        <button class="icon-btn" id="themeBtn"
-            aria-label="Ganti tema">◐</button>
-
-        <button class="icon-btn" id="menuBtn"
-            aria-label="Menu">☰</button>
-
+        <div>
+            <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button>
+            <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        </div>
     </div>
 </header>
 
 <main>
 
-    <section class="wrap">
+    <!-- INTRO -->
 
-        <p class="eyebrow">GET IN TOUCH</p>
+    <section class="ct-wrap contact-intro">
+
+        <p class="eyebrow">LET'S CONNECT</p>
 
         <h1>
-            Let's Start a
-            <span style="color:var(--accent)">
-                Conversation.
-            </span>
+            Get In <span>Touch.</span>
         </h1>
 
-        <p class="lead">
-            Terima kasih telah mengunjungi portofolio saya.
+        <p>
+            Terima kasih telah mengunjungi portfolio saya.
             Jangan ragu untuk menghubungi saya untuk berdiskusi,
-            berbagi pengalaman, maupun membangun koneksi profesional.
+            berbagi pengalaman, atau membangun koneksi profesional.
         </p>
 
-        <div class="two" style="margin-top:50px">
+    </section>
 
-            <!-- CONTACT INFORMATION -->
-            <div class="info">
 
-                <h2>Contact Information</h2>
+    <!-- CONTACT CONTENT -->
 
-                <p class="sub">
-                    Kamu dapat menghubungi saya melalui beberapa
-                    platform berikut.
-                </p>
+    <section class="ct-wrap contact-layout">
 
-                <div class="card">
+        <!-- CONTACT INFORMATION -->
 
-                    <h3>✉️ Email</h3>
+        <div class="contact-info">
 
-                    <p>
-                        Silakan kirim pesan melalui email.
-                    </p>
+            <p class="eyebrow" style="color:#bbf7d0;">
+                CONTACT INFORMATION
+            </p>
 
-                    <a href="mailto:faismln14@gmail.com">
-                        faismln14@gmail.com ↗
-                    </a>
+            <h2>Let's Talk!</h2>
 
-                </div>
+            <p>
+                Saya terbuka untuk kesempatan belajar,
+                diskusi teknologi informasi, kolaborasi proyek,
+                dan koneksi profesional.
+            </p>
 
-                <div class="card">
+            <div class="contact-list">
 
-                    <h3>💼 LinkedIn</h3>
+                <a
+                    href="mailto:faismln14@gmail.com"
+                    class="contact-item">
 
-                    <p>
-                        Terhubung dengan saya secara profesional.
-                    </p>
+                    <div class="contact-icon">✉️</div>
 
-                    <a
-                        href="https://www.linkedin.com/in/muhammad-fais-maulana"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Visit My LinkedIn ↗
-                    </a>
+                    <div>
+                        <small>EMAIL ADDRESS</small>
+                        <strong>faismln14@gmail.com</strong>
+                    </div>
 
-                </div>
+                </a>
 
-                <div class="card">
+                <a
+                    href="https://www.linkedin.com/in/muhammad-fais-maulana"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
 
-                    <h3>💻 GitHub</h3>
+                    <div class="contact-icon">💼</div>
 
-                    <p>
-                        Lihat proyek dan perkembangan kemampuan
-                        pemrograman saya.
-                    </p>
+                    <div>
+                        <small>LINKEDIN</small>
+                        <strong>Muhammad Fais Maulana</strong>
+                    </div>
 
-                    <a
-                        href="https://github.com/faismln14-svg/portofolio-pais"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Visit My GitHub ↗
-                    </a>
+                </a>
 
-                </div>
+                <a
+                    href="https://github.com/faismln14-svg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
 
-            </div>
+                    <div class="contact-icon">💻</div>
 
-            <!-- PROFILE INFORMATION -->
-            <div class="card" style="padding:30px">
+                    <div>
+                        <small>GITHUB</small>
+                        <strong>faismln14-svg</strong>
+                    </div>
 
-                <p class="eyebrow">ABOUT ME</p>
-
-                <h2>M. Fais Maulana</h2>
-
-                <p class="lead">
-                    Warehouse Administrator
-                    & Aspiring IT Support
-                </p>
-
-                <div class="profile-divider"
-                    style="border-top:1px solid var(--line);
-                    margin:25px 0">
-                </div>
-
-                <h3>Professional Background</h3>
-
-                <p>
-                    Saat ini saya bekerja sebagai Warehouse
-                    Administrator dengan pengalaman menggunakan
-                    sistem SAP ERP untuk mendukung kegiatan
-                    administrasi dan operasional gudang.
-                </p>
-
-                <br>
-
-                <h3>Education</h3>
-
-                <p>
-                    Mahasiswa S1 Teknik Informatika yang terus
-                    mengembangkan pengetahuan di bidang teknologi
-                    informasi.
-                </p>
-
-                <br>
-
-                <h3>Career Interest</h3>
-
-                <p>
-                    Saya memiliki ketertarikan untuk berkarier
-                    sebagai IT Support, khususnya dalam bidang
-                    troubleshooting, hardware, software,
-                    dan computer networking.
-                </p>
-
-                <br>
-
-                <a href="mailto:faismln14@gmail.com" class="btn">
-                    Send Me an Email ↗
                 </a>
 
             </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-form-card">
+
+            <p class="eyebrow">SEND A MESSAGE</p>
+
+            <h2>Drop Me a Message.</h2>
+
+            <p>
+                Isi formulir berikut untuk membuat pesan
+                yang dapat dikirim melalui aplikasi email.
+            </p>
+
+            <form id="contactForm">
+
+                <div class="field">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Masukkan nama Anda"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Your Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="nama@email.com"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="subject">Subject</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Topik pesan"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        placeholder="Tuliskan pesan Anda..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">
+                    Send Message ↗
+                </button>
+
+            </form>
+
+            <p class="form-note">
+                Tombol ini akan membuka aplikasi email pada perangkat
+                Anda dengan isi pesan yang sudah disiapkan.
+                Pesan tidak dikirim otomatis dari website.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- AVAILABILITY -->
+
+    <section class="availability-section">
+
+        <div class="ct-wrap">
+
+            <div class="availability-pill">
+                <span class="availability-dot"></span>
+                OPEN TO CONNECT
+            </div>
+
+            <h2>Thank You for Visiting!</h2>
+
+            <p>
+                Saya percaya bahwa setiap koneksi dan kesempatan
+                belajar merupakan bagian dari proses berkembang.
+                Mari saling berbagi pengetahuan dan pengalaman
+                dalam dunia teknologi informasi.
+            </p>
 
         </div>
 
@@ -184,13 +607,37 @@
 </main>
 
 <footer>
-    <div class="wrap">
-        © 2026 M. Fais Maulana.
-        Built with passion and purpose.
+    <div class="ct-wrap">
+        © 2026 M. Fais Maulana. Built with passion and purpose.
     </div>
 </footer>
 
 <script src="script.js"></script>
+
+<script>
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        const body =
+            "Nama: " + name + "\n" +
+            "Email: " + email + "\n\n" +
+            "Pesan:\n" + message;
+
+        const mailto =
+            "mailto:faismln14@gmail.com" +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+
+        window.location.href = mailto;
+    });
+</script>
 
 </body>
 </html>
