@@ -1,73 +1,248 @@
-/* FAIS. Portfolio interactions */
-(() => {
-    const root = document.documentElement;
-    const themeBtn = document.getElementById("themeBtn");
-    const menuBtn = document.getElementById("menuBtn");
-    const nav = document.querySelector("header nav");
-    const year = document.getElementById("currentYear");
 
-    // Theme preference
-    const getSavedTheme = () => {
-        try { return localStorage.getItem("fais-theme"); }
-        catch (error) { return null; }
-    };
+// ========================================
+// PERSONAL PORTFOLIO - M. FAIS MAULANA
+// ========================================
 
-    const saveTheme = (theme) => {
-        try { localStorage.setItem("fais-theme", theme); }
-        catch (error) { /* Theme still works for this page session. */ }
-    };
+// Identitas pemilik portfolio
+const NAME = "M. Fais Maulana";
 
-    const updateThemeButton = () => {
-        if (!themeBtn) return;
-        const dark = root.dataset.theme === "dark";
-        themeBtn.textContent = dark ? "☀" : "☾";
-        themeBtn.setAttribute("aria-label", dark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
-        themeBtn.setAttribute("title", dark ? "Tema terang" : "Tema gelap");
-    };
+// ========================================
+// MOBILE NAVIGATION
+// ========================================
 
-    const savedTheme = getSavedTheme();
-    if (savedTheme === "dark" || savedTheme === "light") {
-        root.dataset.theme = savedTheme;
-    } else {
-        root.dataset.theme = "light";
-    }
-    updateThemeButton();
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.querySelector("header nav");
 
-    if (themeBtn) {
-        themeBtn.addEventListener("click", () => {
-            const next = root.dataset.theme === "dark" ? "light" : "dark";
-            root.dataset.theme = next;
-            saveTheme(next);
-            updateThemeButton();
+if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+        nav.classList.toggle("open");
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            nav.classList.remove("open");
         });
-    }
+    });
+}
 
-    // Mobile navigation
-    if (menuBtn && nav) {
-        menuBtn.addEventListener("click", () => {
-            const isOpen = nav.classList.toggle("open");
-            menuBtn.setAttribute("aria-expanded", String(isOpen));
-            menuBtn.setAttribute("aria-label", isOpen ? "Tutup menu" : "Buka menu");
-            menuBtn.textContent = isOpen ? "×" : "☰";
-        });
+// ========================================
+// DARK MODE / LIGHT MODE
+// ========================================
 
-        nav.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => {
-                nav.classList.remove("open");
-                menuBtn.setAttribute("aria-expanded", "false");
-                menuBtn.setAttribute("aria-label", "Buka menu");
-                menuBtn.textContent = "☰";
-            });
-        });
+const themeBtn = document.getElementById("themeBtn");
+const root = document.documentElement;
 
-        document.addEventListener("click", (event) => {
-            if (!nav.contains(event.target) && !menuBtn.contains(event.target)) {
-                nav.classList.remove("open");
-                menuBtn.setAttribute("aria-expanded", "false");
-                menuBtn.textContent = "☰";
+let savedTheme = null;
+
+try {
+    savedTheme = localStorage.getItem("theme");
+} catch (error) {
+    savedTheme = null;
+}
+
+if (savedTheme) {
+    root.dataset.theme = savedTheme;
+}
+
+function updateThemeIcon() {
+    if (!themeBtn) return;
+
+    themeBtn.textContent =
+        root.dataset.theme === "dark" ? "☀" : "☾";
+}
+
+updateThemeIcon();
+
+if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+
+        const currentTheme =
+            root.dataset.theme ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        root.dataset.theme = newTheme;
+
+        try {
+            localStorage.setItem("theme", newTheme);
+        } catch (error) {
+            // Tema tetap berfungsi tanpa penyimpanan.
+        }
+
+        updateThemeIcon();
+    });
+}
+
+// ========================================
+// TYPING ANIMATION
+// ========================================
+
+const roleElement = document.getElementById("role");
+
+if (roleElement) {
+
+    const roles = [
+        "Warehouse Administrator",
+        "SAP ERP User",
+        "Informatics Engineering Student",
+        "Aspiring IT Support",
+        "Problem Solver"
+    ];
+
+    let roleIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    function typingEffect() {
+
+        const currentText = roles[roleIndex];
+
+        if (!deleting) {
+
+            roleElement.textContent =
+                currentText.substring(0, characterIndex + 1);
+
+            characterIndex++;
+
+            if (characterIndex === currentText.length) {
+                deleting = true;
+                setTimeout(typingEffect, 1500);
+                return;
             }
-        });
+
+        } else {
+
+            roleElement.textContent =
+                currentText.substring(0, characterIndex - 1);
+
+            characterIndex--;
+
+            if (characterIndex === 0) {
+                deleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+        }
+
+        setTimeout(typingEffect, deleting ? 45 : 85);
     }
 
-    if (year) year.textContent = new Date().getFullYear();
-})();
+    typingEffect();
+}
+
+// ========================================
+// PROJECT FILTER
+// ========================================
+
+const filterButtons = document.querySelectorAll(".filters button");
+const projectCards = document.querySelectorAll(".grid .card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(item => item.classList.remove("on"));
+
+        button.classList.add("on");
+
+        const category = button.dataset.filter;
+
+        projectCards.forEach(card => {
+
+            const cardCategory = card.dataset.category;
+
+            card.style.display =
+                category === "all" || category === cardCategory
+                    ? ""
+                    : "none";
+        });
+    });
+});
+
+// ========================================
+// CONTACT FORM
+// ========================================
+
+const contactForm = document.querySelector("form");
+const statusElement = document.getElementById("status");
+
+if (contactForm && statusElement) {
+
+    contactForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const formData = new FormData(contactForm);
+
+        const name = formData.get("name") || "";
+        const email = formData.get("email") || "";
+        const message = formData.get("message") || "";
+
+        if (!name.trim() || !email.trim() || !message.trim()) {
+            statusElement.textContent =
+                "Mohon lengkapi semua kolom.";
+            return;
+        }
+
+        const subject = encodeURIComponent(
+            "Portfolio Contact - " + name
+        );
+
+        const body = encodeURIComponent(
+            "Nama: " + name +
+            "\nEmail: " + email +
+            "\n\nPesan:\n" + message
+        );
+
+        statusElement.textContent = "Membuka aplikasi email...";
+
+        window.location.href =
+            "mailto:faismln14@gmail.com?subject=" +
+            subject + "&body=" + body;
+    });
+}
+
+// ========================================
+// CERTIFICATE DIALOG
+// ========================================
+
+const certificateButtons = document.querySelectorAll(".cert");
+const certificateDialog = document.querySelector("dialog");
+
+certificateButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (certificateDialog) {
+            const title = certificateDialog.querySelector("h3");
+            const description = certificateDialog.querySelector("p");
+
+            if (title) {
+                title.textContent =
+                    button.dataset.title || "Certificate";
+            }
+
+            if (description) {
+                description.textContent =
+                    button.dataset.description || "";
+            }
+
+            certificateDialog.showModal();
+        }
+    });
+});
+
+// ========================================
+// CURRENT YEAR
+// ========================================
+
+const yearElement = document.getElementById("currentYear");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+console.log("Portfolio loaded successfully: " + NAME);

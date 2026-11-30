@@ -2,103 +2,454 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Proyek M. Fais Maulana, termasuk simulasi Sistem Informasi Manajemen Pergudangan dengan fitur pengelolaan barang, transaksi, stok, dan laporan.">
-    <meta name="theme-color" content="#f7faf7">
     <title>Projects | FAIS.</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .project-section {
+            padding: 65px 0;
+        }
+
+        .project-intro {
+            max-width: 700px;
+            margin-bottom: 35px;
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            background: #f1f6f2;
+            border: 1px solid #c9ddce;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 25px 0 35px;
+            color: #183b28;
+        }
+
+        .dashboard-top {
+            background: #174d31;
+            color: white;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-top h3 {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .dashboard-top p {
+            color: #cce4d3;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .demo-label {
+            background: #d6f5df;
+            color: #176b3a;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .dashboard-body {
+            padding: 22px;
+        }
+
+        .dashboard-heading {
+            font-size: 19px;
+            margin-bottom: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e0e9e2;
+            border-radius: 11px;
+            padding: 16px;
+        }
+
+        .stat-card p {
+            color: #6b7c70;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: #176b3a;
+        }
+
+        .dashboard-lower {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 17px;
+        }
+
+        .dashboard-box {
+            background: white;
+            border: 1px solid #e0e9e2;
+            border-radius: 11px;
+            padding: 17px;
+        }
+
+        .dashboard-box h4 {
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .stock-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin: 12px 0 7px;
+            gap: 10px;
+        }
+
+        .stock-bar {
+            height: 7px;
+            background: #e2ece4;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .stock-fill {
+            height: 100%;
+            background: #25834b;
+            border-radius: 20px;
+        }
+
+        .demo-caption {
+            text-align: center;
+            font-size: 11px;
+            color: #6c7d70;
+            margin-top: 16px;
+        }
+
+        /* Project Content */
+        .project-featured {
+            border: 1px solid #dce8df;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--card, #fff);
+        }
+
+        .project-content {
+            padding: 28px;
+        }
+
+        .project-content h2 {
+            margin-bottom: 12px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 20px 0 28px;
+        }
+
+        .project-tags span {
+            background: #e4f2e8;
+            color: #176b3a;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            border: 1px solid #dce8df;
+            border-radius: 11px;
+            padding: 17px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted, #64748b);
+        }
+
+        .project-note {
+            margin-top: 25px;
+            padding: 16px;
+            background: #fff8e5;
+            border-left: 4px solid #d9a441;
+            border-radius: 7px;
+            color: #765b22;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .project-links {
+            margin-top: 23px;
+        }
+
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard-lower {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-content {
+                padding: 19px;
+            }
+
+            .dashboard-body {
+                padding: 14px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header>
-    <div class="wrap">
-        <a href="home.html" class="logo" aria-label="FAIS - Home">FAIS<span>.</span></a>
-        <nav aria-label="Navigasi utama">
-            <a href="home.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="project.html" class="active" aria-current="page">Projects</a>
-            <a href="sertificate.html">Certificates</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-        <div class="header-actions">
-            <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
-            <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
-        </div>
-    </div>
-</header>
-<main class="wrap project-section">
-    <section class="project-intro">
-        <p class="eyebrow">MY WORK</p>
-        <h1>Projects</h1>
-        <p class="lead">Beberapa proyek yang saya kembangkan untuk menghubungkan pengalaman operasional dengan pembelajaran teknologi informasi.</p>
-    </section>
 
-    <section class="project-featured">
-        <div class="project-content">
-            <p class="eyebrow">FEATURED PROJECT · PERSONAL PROJECT</p>
-            <h2>Sistem Informasi Manajemen Pergudangan</h2>
-            <p>Mengembangkan simulasi sistem informasi manajemen pergudangan untuk membantu proses pengelolaan data barang, pencatatan transaksi persediaan, pemantauan stok, dan penyusunan laporan operasional gudang.</p>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="home.html" class="logo">FAIS.</a>
 
-            <div class="project-tags">
-                <span>Warehouse Management</span><span>Inventory Control</span>
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                <span>Hermes AI Agent</span>
-            </div>
-
-            <div class="dashboard-preview">
-                <div class="dashboard-top">
-                    <div><h3>SIM PERGUDANGAN</h3><p>Warehouse Management Dashboard</p></div>
-                    <span class="demo-label">SIMULATION PREVIEW</span>
+                <div class="nav-links">
+                    <a href="home.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="project.html" class="active">Projects</a>
+                    <a href="sertificate.html">Certificates</a>
+                    <a href="contact.html">Contact</a>
                 </div>
-                <div class="dashboard-body">
-                    <h3 class="dashboard-heading">Ringkasan Persediaan</h3>
-                    <div class="stats-grid">
-                        <div class="stat-card"><p>Jenis Barang</p><h3>8</h3></div>
-                        <div class="stat-card"><p>Total Stok</p><h3>983</h3></div>
-                        <div class="stat-card"><p>Transaksi Masuk</p><h3>6</h3></div>
-                        <div class="stat-card"><p>Transaksi Keluar</p><h3>5</h3></div>
-                    </div>
-                    <div class="dashboard-lower">
-                        <div class="dashboard-box">
-                            <h4>Ringkasan Produk</h4>
-                            <div class="stock-row"><span>Mulia Keramik</span><strong>718 unit</strong></div>
-                            <div class="stock-bar"><div class="stock-fill" style="width:73%"></div></div>
-                            <div class="stock-row"><span>Mulia Granite</span><strong>265 unit</strong></div>
-                            <div class="stock-bar"><div class="stock-fill" style="width:27%"></div></div>
-                        </div>
-                        <div class="dashboard-box">
-                            <h4>Informasi Stok</h4>
-                            <div class="stock-row"><span>SKU aktif</span><strong>8 barang</strong></div>
-                            <div class="stock-row"><span>Stok minimum</span><strong>2 barang</strong></div>
-                            <div class="stock-row"><span>Status sistem</span><strong>Simulasi lokal</strong></div>
-                        </div>
-                    </div>
-                    <p class="demo-caption">Ilustrasi dashboard menggunakan data contoh dari deskripsi sistem, bukan screenshot atau tampilan interaktif aplikasi asli.</p>
-                </div>
-            </div>
-
-            <h3>Fitur yang sudah berfungsi</h3>
-            <div class="feature-grid">
-                <article class="feature-card"><h3>01. Data Barang</h3><p>Mengelola data barang dan informasi produk dalam katalog persediaan.</p></article>
-                <article class="feature-card"><h3>02. Barang Masuk</h3><p>Mencatat transaksi penerimaan barang beserta jumlah dan asal barang.</p></article>
-                <article class="feature-card"><h3>03. Barang Keluar</h3><p>Mencatat transaksi pengeluaran barang beserta jumlah dan tujuan pengiriman.</p></article>
-                <article class="feature-card"><h3>04. Stok &amp; Opname</h3><p>Memantau persediaan dan mendukung proses pemeriksaan stok barang.</p></article>
-                <article class="feature-card"><h3>05. Laporan</h3><p>Menyediakan informasi laporan terkait persediaan dan transaksi pergudangan.</p></article>
-                <article class="feature-card"><h3>06. Lokasi Gudang</h3><p>Mengelola informasi lokasi penyimpanan barang di dalam gudang.</p></article>
-                <article class="feature-card"><h3>07. Pengguna &amp; Pengaturan</h3><p>Menyediakan pengelolaan pengguna dan pengaturan sistem.</p></article>
-            </div>
-
-            <div class="project-note">
-                <strong>Informasi proyek:</strong> Proyek ini merupakan simulasi pembelajaran yang dikembangkan dengan bantuan Hermes AI Agent. Data disimpan secara lokal di browser dan bukan merupakan sistem internal PT Mulia Industrindo. Nama perusahaan digunakan sebagai konteks simulasi, bukan klaim bahwa proyek ini dibuat atau digunakan oleh perusahaan tersebut.
-            </div>
-            <div class="project-links"><a href="contact.html" class="btn">Hubungi Saya ↗</a></div>
+            </nav>
         </div>
-    </section>
-</main>
-<footer>
-    <div class="wrap">
-        <p>© <span id="currentYear">2026</span> M. Fais Maulana. Built with passion and purpose.</p>
-    </div>
-</footer>
-<script src="script.js"></script>
+    </header>
+
+    <main class="container project-section">
+
+        <div class="project-intro">
+            <p class="eyebrow">MY WORK</p>
+            <h1>Projects</h1>
+            <p class="lead">
+                Beberapa proyek yang saya kembangkan untuk meningkatkan
+                kemampuan di bidang teknologi informasi dan manajemen sistem.
+            </p>
+        </div>
+
+        <section class="project-featured">
+
+            <div class="project-content">
+
+                <p class="eyebrow">FEATURED PROJECT</p>
+
+                <h2>Sistem Informasi Manajemen Pergudangan</h2>
+
+                <p>
+                    Mengembangkan simulasi sistem informasi manajemen
+                    pergudangan untuk membantu proses pengelolaan data barang,
+                    pencatatan transaksi persediaan, pemantauan stok, dan
+                    penyusunan laporan operasional gudang.
+                </p>
+
+                <div class="project-tags">
+                    <span>Warehouse Management</span>
+                    <span>Inventory Control</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>Hermes AI Agent</span>
+                </div>
+
+                <!-- Dashboard Preview -->
+                <div class="dashboard-preview">
+
+                    <div class="dashboard-top">
+                        <div>
+                            <h3>SIM PERGUDANGAN</h3>
+                            <p>Warehouse Management Dashboard</p>
+                        </div>
+                        <span class="demo-label">DEMO</span>
+                    </div>
+
+                    <div class="dashboard-body">
+
+                        <h3 class="dashboard-heading">Ringkasan Persediaan</h3>
+
+                        <div class="stats-grid">
+
+                            <div class="stat-card">
+                                <p>Jenis Barang</p>
+                                <h3>8</h3>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Total Stok</p>
+                                <h3>983</h3>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Transaksi Masuk</p>
+                                <h3>6</h3>
+                            </div>
+
+                            <div class="stat-card">
+                                <p>Transaksi Keluar</p>
+                                <h3>5</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-lower">
+
+                            <div class="dashboard-box">
+                                <h4>Ringkasan Produk</h4>
+
+                                <div class="stock-row">
+                                    <span>Mulia Keramik</span>
+                                    <strong>718 unit</strong>
+                                </div>
+
+                                <div class="stock-bar">
+                                    <div class="stock-fill" style="width:73%"></div>
+                                </div>
+
+                                <div class="stock-row">
+                                    <span>Mulia Granite</span>
+                                    <strong>265 unit</strong>
+                                </div>
+
+                                <div class="stock-bar">
+                                    <div class="stock-fill" style="width:27%"></div>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-box">
+                                <h4>Informasi Stok</h4>
+
+                                <div class="stock-row">
+                                    <span>SKU aktif</span>
+                                    <strong>8 barang</strong>
+                                </div>
+
+                                <div class="stock-row">
+                                    <span>Stok minimum</span>
+                                    <strong>2 barang</strong>
+                                </div>
+
+                                <div class="stock-row">
+                                    <span>Status sistem</span>
+                                    <strong>Simulasi</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <p class="demo-caption">
+                            Ilustrasi dashboard berdasarkan data contoh SIM Pergudangan.
+                            Bukan screenshot sistem asli.
+                        </p>
+
+                    </div>
+                </div>
+
+                <h3>Fitur Sistem</h3>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <h3>01. Data Barang</h3>
+                        <p>Mengelola data barang dan informasi produk dalam katalog persediaan.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>02. Barang Masuk</h3>
+                        <p>Mencatat transaksi penerimaan barang beserta jumlah dan asal barang.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>03. Barang Keluar</h3>
+                        <p>Mencatat transaksi pengeluaran barang beserta jumlah dan tujuan pengiriman.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>04. Stok & Opname</h3>
+                        <p>Memantau persediaan dan mendukung proses pemeriksaan stok barang.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>05. Laporan</h3>
+                        <p>Menyediakan informasi laporan terkait persediaan dan transaksi pergudangan.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>06. Lokasi Gudang</h3>
+                        <p>Mengelola informasi lokasi penyimpanan barang di dalam gudang.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>07. Pengguna & Pengaturan</h3>
+                        <p>Menyediakan pengelolaan pengguna dan pengaturan sistem.</p>
+                    </div>
+
+                </div>
+
+                <div class="project-note">
+                    <strong>Informasi proyek:</strong>
+                    Proyek ini merupakan simulasi pembelajaran yang
+                    dikembangkan dengan bantuan Hermes AI Agent.
+                    Data disimpan secara lokal di browser dan bukan
+                    merupakan sistem internal PT Mulia Industrindo.
+                </div>
+
+                <div class="project-links">
+                    <a href="contact.html" class="btn">Hubungi Saya</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 M. Fais Maulana. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
+```
