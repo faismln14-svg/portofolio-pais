@@ -3,7 +3,6 @@
 // PERSONAL PORTFOLIO - M. FAIS MAULANA
 // ========================================
 
-// Identitas pemilik portfolio
 const NAME = "M. Fais Maulana";
 
 // ========================================
@@ -55,7 +54,6 @@ updateThemeIcon();
 
 if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-
         const currentTheme =
             root.dataset.theme ||
             (window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -69,9 +67,7 @@ if (themeBtn) {
 
         try {
             localStorage.setItem("theme", newTheme);
-        } catch (error) {
-            // Tema tetap berfungsi tanpa penyimpanan.
-        }
+        } catch (error) {}
 
         updateThemeIcon();
     });
@@ -84,7 +80,6 @@ if (themeBtn) {
 const roleElement = document.getElementById("role");
 
 if (roleElement) {
-
     const roles = [
         "Warehouse Administrator",
         "SAP ERP User",
@@ -98,11 +93,9 @@ if (roleElement) {
     let deleting = false;
 
     function typingEffect() {
-
         const currentText = roles[roleIndex];
 
         if (!deleting) {
-
             roleElement.textContent =
                 currentText.substring(0, characterIndex + 1);
 
@@ -113,9 +106,7 @@ if (roleElement) {
                 setTimeout(typingEffect, 1500);
                 return;
             }
-
         } else {
-
             roleElement.textContent =
                 currentText.substring(0, characterIndex - 1);
 
@@ -141,9 +132,7 @@ const filterButtons = document.querySelectorAll(".filters button");
 const projectCards = document.querySelectorAll(".grid .card");
 
 filterButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
         filterButtons.forEach(item => item.classList.remove("on"));
 
         button.classList.add("on");
@@ -151,7 +140,6 @@ filterButtons.forEach(button => {
         const category = button.dataset.filter;
 
         projectCards.forEach(card => {
-
             const cardCategory = card.dataset.category;
 
             card.style.display =
@@ -163,45 +151,111 @@ filterButtons.forEach(button => {
 });
 
 // ========================================
-// CONTACT FORM
+// CONTACT FORM - SUPABASE + RESEND
 // ========================================
 
-const contactForm = document.querySelector("form");
+const contactForm =
+    document.getElementById("contactForm") ||
+    document.querySelector("form");
+
 const statusElement = document.getElementById("status");
 
 if (contactForm && statusElement) {
 
-    contactForm.addEventListener("submit", event => {
-
+    contactForm.addEventListener("submit", async event => {
         event.preventDefault();
 
         const formData = new FormData(contactForm);
 
-        const name = formData.get("name") || "";
-        const email = formData.get("email") || "";
-        const message = formData.get("message") || "";
+        const name = String(formData.get("name") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const subject = String(
+            formData.get("subject") || "Pesan dari portofolio FAIS"
+        ).trim();
+        const message = String(formData.get("message") || "").trim();
+        const website = String(formData.get("website") || "").trim();
 
-        if (!name.trim() || !email.trim() || !message.trim()) {
+        if (!name || !email || !message) {
             statusElement.textContent =
-                "Mohon lengkapi semua kolom.";
+                "Mohon lengkapi nama, email, dan pesan.";
             return;
         }
 
-        const subject = encodeURIComponent(
-            "Portfolio Contact - " + name
-        );
+        // Konfigurasi dari supabase-config.js
+        const supabaseUrl = window.SUPABASE_URL;
+        const supabaseKey = window.SUPABASE_ANON_KEY;
 
-        const body = encodeURIComponent(
-            "Nama: " + name +
-            "\nEmail: " + email +
-            "\n\nPesan:\n" + message
-        );
+        if (!supabaseUrl || !supabaseKey) {
+            statusElement.textContent =
+                "Konfigurasi Supabase belum ditemukan. Silakan hubungi pemilik website.";
+            console.error("SUPABASE_URL atau SUPABASE_ANON_KEY tidak ditemukan.");
+            return;
+        }
 
-        statusElement.textContent = "Membuka aplikasi email...";
+        const submitButton =
+            contactForm.querySelector('[type="submit"]');
 
-        window.location.href =
-            "mailto:faismln14@gmail.com?subject=" +
-            subject + "&body=" + body;
+        const originalButtonText = submitButton
+            ? submitButton.textContent
+            : "";
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Mengirim...";
+        }
+
+        statusElement.textContent = "Sedang mengirim pesan...";
+
+        try {
+            const response = await fetch(
+                `${supabaseUrl.replace(/\/+$/, "")}/functions/v1/contact-message`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": supabaseKey
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        subject,
+                        message,
+                        website
+                    })
+                }
+            );
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.error || "Pesan gagal dikirim. Silakan coba lagi."
+                );
+            }
+
+            contactForm.reset();
+
+            if (result.notificationSent) {
+                statusElement.textContent =
+                    "Pesan berhasil dikirim! Terima kasih telah menghubungi saya. 💚";
+            } else {
+                statusElement.textContent =
+                    "Pesan berhasil disimpan, tetapi notifikasi email belum terkirim.";
+            }
+
+        } catch (error) {
+            console.error("Contact form error:", error);
+
+            statusElement.textContent =
+                error.message ||
+                "Terjadi kesalahan. Silakan coba beberapa saat lagi.";
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        }
     });
 }
 
@@ -213,9 +267,7 @@ const certificateButtons = document.querySelectorAll(".cert");
 const certificateDialog = document.querySelector("dialog");
 
 certificateButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
         if (certificateDialog) {
             const title = certificateDialog.querySelector("h3");
             const description = certificateDialog.querySelector("p");
