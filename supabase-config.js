@@ -3,4 +3,4 @@ window.SUPABASE_URL =
     "https://hwrhozeuzpfquknbmtmq.supabase.co";
 
 window.SUPABASE_ANON_KEY =
-    "MASUKKAN_SUPABASE_PUBLISHABLE_KEY_KAMU";
+    "sb_publishable_5b6eEdOtkKrQdv1nxjaNuA_zSGCaKeg";
