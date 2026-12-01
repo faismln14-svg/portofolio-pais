@@ -1,11 +1,6 @@
 
-// ========================================
-// SUPABASE CONFIGURATION
-// PERSONAL PORTFOLIO - M. FAIS MAULANA
-// ========================================
-
-const SUPABASE_URL =
+window.SUPABASE_URL =
     "https://hwrhozeuzpfquknbmtmq.supabase.co";
 
-const SUPABASE_ANON_KEY =
-    "GANTI_DENGAN_ANON_PUBLIC_KEY_SUPABASE";
+window.SUPABASE_ANON_KEY =
+    "MASUKKAN_SUPABASE_PUBLISHABLE_KEY_KAMU";
