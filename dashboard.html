@@ -76,7 +76,7 @@ a{color:#15803d;overflow-wrap:anywhere}
 <div class="card"><div class="icon">💻</div><h3>Projects</h3><p>Kelola proyek portfolio.</p><button class="primary" onclick="openProjects()">Kelola Projects</button></div>
 <div class="card"><div class="icon">💼</div><h3>Pengalaman</h3><p>Kelola pengalaman kerja.</p><button class="primary" onclick="openExperiences()">Kelola Pengalaman</button></div>
 <div class="card"><div class="icon">⚙️</div><h3>Skills</h3><p>Kelola kemampuan dan keahlian.</p><button class="primary" onclick="openSkills()">Kelola Skills</button></div>
-<div class="card"><div class="icon">📩</div><h3>Kontak</h3><p>Kelola email, LinkedIn, dan GitHub.</p><button class="primary" onclick="openProfile()">Kelola Kontak</button></div>
+<div class="card"><div class="icon">📩</div><h3>Pesan Masuk</h3><p>Lihat pesan yang dikirim pengunjung melalui formulir kontak.</p><button class="primary" onclick="openContacts()">Kelola Pesan</button></div>
 </section>
 
 <!-- PROFIL -->
@@ -223,6 +223,20 @@ a{color:#15803d;overflow-wrap:anywhere}
 <div id="certificateList"></div>
 <p class="status" id="certificateStatus"></p>
 <div class="actions"><button class="back" onclick="closePanel()">Tutup</button></div>
+</section>
+
+<!-- PESAN KONTAK -->
+<section class="panel" id="contactsPanel">
+  <h2>Pesan Masuk</h2>
+  <p class="help">Pesan dari formulir kontak website yang tersimpan di tabel contact_messages.</p>
+  <div class="actions">
+    <button class="primary" type="button" id="refreshContactsButton" onclick="loadContactMessages()">Muat Ulang Pesan</button>
+    <button class="back" type="button" onclick="closePanel()">Tutup</button>
+  </div>
+  <div id="contactMessagesList" style="margin-top:20px">
+    <div class="empty">Klik Muat Ulang Pesan untuk melihat pesan.</div>
+  </div>
+  <p class="status" id="contactMessagesStatus"></p>
 </section>
 
 <section class="panel active" id="infoPanel">
@@ -591,6 +605,62 @@ async function deleteCertificate(id){
   else setStatus("certificateStatus","Sertifikat dan file berhasil dihapus.","success");
  }else setStatus("certificateStatus","Sertifikat berhasil dihapus.","success");
  await loadCertificates();
+}
+
+/* PESAN KONTAK */
+async function openContacts(){
+  hideAllPanels();
+  document.getElementById("contactsPanel").classList.add("active");
+  await loadContactMessages();
+  document.getElementById("contactsPanel").scrollIntoView({behavior:"smooth"});
+}
+
+async function loadContactMessages(){
+  const list = document.getElementById("contactMessagesList");
+  const button = document.getElementById("refreshContactsButton");
+  list.innerHTML = '<p class="help">Memuat pesan...</p>';
+  if(button){ button.disabled = true; button.textContent = "Memuat..."; }
+
+  try {
+    // Tidak mengasumsikan nama kolom selain membaca seluruh data tabel.
+    const {data, error} = await client.from("contact_messages").select("*");
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      list.innerHTML = '<div class="empty">Belum ada pesan yang masuk.</div>';
+      setStatus("contactMessagesStatus", "Tidak ada pesan baru.", "success");
+      return;
+    }
+
+    const rows = [...data].sort((a,b) => {
+      const da = new Date(a.created_at || a.createdAt || a.inserted_at || 0).getTime();
+      const db = new Date(b.created_at || b.createdAt || b.inserted_at || 0).getTime();
+      return db - da;
+    });
+
+    list.innerHTML = rows.map((row, index) => {
+      const fields = Object.entries(row).filter(([key]) => key.toLowerCase() !== "id");
+      const details = fields.map(([key, value]) => {
+        let displayValue = value;
+        if(value === null || value === undefined || value === "") displayValue = "-";
+        else if(typeof value === "object") displayValue = JSON.stringify(value);
+        const label = key.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        return `<p><strong>${escapeHTML(label)}:</strong> ${escapeHTML(displayValue)}</p>`;
+      }).join("");
+
+      return `<article class="item">
+        <h3>Pesan #${index + 1}</h3>
+        ${details || '<p>Data pesan kosong.</p>'}
+      </article>`;
+    }).join("");
+
+    setStatus("contactMessagesStatus", rows.length + " pesan berhasil dimuat.", "success");
+  } catch(error) {
+    list.innerHTML = '<div class="empty">Pesan belum dapat ditampilkan. Periksa izin SELECT pada tabel contact_messages.</div>';
+    setStatus("contactMessagesStatus", error.message || "Gagal memuat pesan.", "error");
+  } finally {
+    if(button){ button.disabled = false; button.textContent = "Muat Ulang Pesan"; }
+  }
 }
 
 /* EVENT */
