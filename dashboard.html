@@ -7,259 +7,58 @@
 <title>FAIS Admin Dashboard</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #f0fdf4;
-  color: #183b27;
-}
-
-header {
-  background: #166534;
-  color: white;
-  padding: 20px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-header h2 { font-size: 23px; }
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 17px;
-  font-weight: bold;
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.logout {
-  background: transparent;
-  color: white;
-  border: 1px solid white;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 35px auto;
-  padding: 0 20px;
-}
-
-.welcome { margin-bottom: 25px; }
-.welcome h1 { margin-bottom: 8px; }
-.welcome p { color: #718076; line-height: 1.6; }
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 23px;
-  border-radius: 14px;
-  border: 1px solid #d5e5d9;
-}
-
-.card .icon {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.card h3 { margin-bottom: 8px; }
-
-.card p {
-  color: #718076;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.primary {
-  margin-top: 16px;
-  background: #15803d;
-  color: white;
-}
-
-.primary:hover { background: #166534; }
-
-.panel {
-  display: none;
-  margin-top: 25px;
-  padding: 25px;
-  background: white;
-  border: 1px solid #d5e5d9;
-  border-radius: 14px;
-}
-
-.panel.active { display: block; }
-
-.panel h2 { margin-bottom: 10px; }
-
-.help {
-  color: #718076;
-  font-size: 13px;
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.field { margin-bottom: 15px; }
-.field.full { grid-column: 1 / -1; }
-
-label {
-  display: block;
-  font-weight: bold;
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d5e5d9;
-  border-radius: 8px;
-  font-size: 14px;
-  color: #183b27;
-  background: white;
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-input:focus, textarea:focus, select:focus {
-  outline: 2px solid #86efac;
-  border-color: #15803d;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.back {
-  background: #e5f8e9;
-  color: #166534;
-}
-
-.danger {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.status {
-  margin-top: 15px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.success { color: #15803d; }
-.error { color: #b91c1c; }
-
-.profile-preview {
-  width: 90px;
-  height: 90px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin: 5px 0 15px;
-  display: none;
-}
-
-.experience-item {
-  border: 1px solid #d5e5d9;
-  border-radius: 10px;
-  padding: 18px;
-  margin-bottom: 14px;
-  background: #fbfffc;
-}
-
-.experience-item h3 {
-  margin-bottom: 7px;
-}
-
-.experience-item p {
-  color: #647568;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-top: 5px;
-  overflow-wrap: anywhere;
-}
-
-.experience-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
-.experience-actions button {
-  padding: 9px 13px;
-}
-
-.badge {
-  display: inline-block;
-  background: #dcfce7;
-  color: #166534;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.empty {
-  padding: 20px;
-  border: 1px dashed #a7c9b0;
-  border-radius: 10px;
-  color: #718076;
-  text-align: center;
-}
-
-.checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 10px 0 16px;
-}
-
-.checkbox-row input {
-  width: auto;
-}
-
-.checkbox-row label {
-  margin: 0;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #718076;
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  header { padding: 18px 20px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .field.full { grid-column: auto; }
-  .panel { padding: 18px; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f0fdf4;color:#183b27}
+header{background:#166534;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+header h2{font-size:23px}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 17px;font-weight:bold}
+button:disabled{opacity:.6;cursor:not-allowed}
+.logout{background:transparent;color:white;border:1px solid white}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.welcome{margin-bottom:25px}
+.welcome h1{margin-bottom:8px}
+.welcome p,.help{color:#718076;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:23px;border-radius:14px;border:1px solid #d5e5d9}
+.card .icon{font-size:30px;margin-bottom:12px}
+.card h3{margin-bottom:8px}
+.card p{color:#718076;font-size:13px;line-height:1.5}
+.primary{margin-top:16px;background:#15803d;color:white}
+.primary:hover{background:#166534}
+.panel{display:none;margin-top:25px;padding:25px;background:white;border:1px solid #d5e5d9;border-radius:14px}
+.panel.active{display:block}
+.panel h2{margin-bottom:10px}
+.help{font-size:13px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:15px}
+.field.full{grid-column:1/-1}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d5e5d9;border-radius:8px;font-size:14px;color:#183b27;background:white}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #86efac;border-color:#15803d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.back{background:#e5f8e9;color:#166534}
+.danger{background:#fee2e2;color:#991b1b}
+.status{margin-top:15px;font-size:14px;line-height:1.5}
+.success{color:#15803d}
+.error{color:#b91c1c}
+.profile-preview{width:90px;height:90px;object-fit:cover;border-radius:50%;margin:5px 0 15px;display:none}
+.item{border:1px solid #d5e5d9;border-radius:10px;padding:18px;margin-bottom:14px;background:#fbfffc}
+.item h3{margin-bottom:7px}
+.item p{color:#647568;font-size:14px;line-height:1.6;margin-top:5px;overflow-wrap:anywhere}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item-actions button{padding:9px 13px}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:8px}
+.empty{padding:20px;border:1px dashed #a7c9b0;border-radius:10px;color:#718076;text-align:center}
+.checkbox-row{display:flex;align-items:center;gap:9px;margin:10px 0 16px}
+.checkbox-row input{width:auto}
+footer{text-align:center;padding:30px;color:#718076;font-size:12px}
+hr{border:0;border-top:1px solid #d5e5d9;margin:25px 0}
+@media(max-width:600px){
+ header{padding:18px 20px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .panel{padding:18px}
 }
 </style>
 </head>
@@ -273,243 +72,302 @@ footer {
 
 <main class="container">
 
-  <section class="welcome">
-    <h1>Selamat Datang, Fais! 👋</h1>
-    <p>Pusat pengelolaan website portfolio M. Fais Maulana.</p>
-  </section>
+<section class="welcome">
+  <h1>Selamat Datang, Fais! 👋</h1>
+  <p>Pusat pengelolaan website portfolio M. Fais Maulana.</p>
+</section>
 
-  <section class="cards">
+<section class="cards">
 
-    <div class="card">
-      <div class="icon">👤</div>
-      <h3>Profil Saya</h3>
-      <p>Kelola nama, biodata, foto, dan informasi pribadi.</p>
-      <button class="primary" onclick="openProfile()">Kelola Profil</button>
+  <div class="card">
+    <div class="icon">👤</div>
+    <h3>Profil Saya</h3>
+    <p>Kelola nama, biodata, foto, dan informasi pribadi.</p>
+    <button class="primary" onclick="openProfile()">Kelola Profil</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">🏆</div>
+    <h3>Sertifikat</h3>
+    <p>Kelola sertifikat pelatihan dan lisensi.</p>
+    <button class="primary" onclick="comingSoon('Sertifikat')">Kelola Sertifikat</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">💻</div>
+    <h3>Projects</h3>
+    <p>Kelola proyek portfolio kamu.</p>
+    <button class="primary" onclick="openProjects()">Kelola Projects</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">💼</div>
+    <h3>Pengalaman</h3>
+    <p>Kelola pengalaman kerja dan pendidikan.</p>
+    <button class="primary" onclick="openExperiences()">Kelola Pengalaman</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">⚙️</div>
+    <h3>Skills</h3>
+    <p>Kelola kemampuan dan keahlian.</p>
+    <button class="primary" onclick="comingSoon('Skills')">Kelola Skills</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">📩</div>
+    <h3>Kontak</h3>
+    <p>Kelola email, LinkedIn, dan GitHub.</p>
+    <button class="primary" onclick="openProfile()">Kelola Kontak</button>
+  </div>
+
+</section>
+
+<!-- PANEL PROFIL -->
+
+<section class="panel" id="profilePanel">
+  <h2>Kelola Profil Saya</h2>
+  <p class="help">Data akan disimpan ke tabel profiles di Supabase.</p>
+
+  <form id="profileForm">
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Nama Lengkap</label>
+        <input id="full_name" value="M. Fais Maulana" required>
+      </div>
+
+      <div class="field">
+        <label>Jabatan / Profesi</label>
+        <input id="headline" value="Warehouse Administrator & Aspiring IT Support">
+      </div>
+
+      <div class="field">
+        <label>Domisili</label>
+        <input id="location" value="Bandung, Indonesia">
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input id="email" type="email" value="faismln14@gmail.com">
+      </div>
+
+      <div class="field">
+        <label>Nomor Telepon</label>
+        <input id="phone" value="085716271774">
+      </div>
+
+      <div class="field">
+        <label>Link LinkedIn</label>
+        <input id="linkedin_url" value="https://www.linkedin.com/in/muhammad-fais-maulana">
+      </div>
+
+      <div class="field full">
+        <label>Link GitHub</label>
+        <input id="github_url" value="https://github.com/faismln14-svg">
+      </div>
+
+      <div class="field full">
+        <label>Link Portfolio</label>
+        <input id="portfolio_url" value="https://portofolio-pais.vercel.app/">
+      </div>
+
+      <div class="field full">
+        <label>Deskripsi Diri</label>
+        <textarea id="bio">Saya bekerja sebagai Warehouse Administrator dengan pengalaman menggunakan sistem SAP ERP. Saat ini saya sedang menempuh pendidikan S1 Teknik Informatika di Universitas Muhammadiyah Prof. Dr. Hamka (UHAMKA) dan mengembangkan kemampuan untuk berkarier di bidang IT Support.</textarea>
+      </div>
+
+      <div class="field full">
+        <label>Alamat Foto Profil</label>
+        <input id="photo_path" placeholder="Masukkan URL foto jika tersedia">
+        <p class="help">Boleh dikosongkan jika tidak ingin mengubah foto.</p>
+        <img id="photoPreview" class="profile-preview" alt="Preview foto profil">
+      </div>
+
     </div>
 
-    <div class="card">
-      <div class="icon">🏆</div>
-      <h3>Sertifikat</h3>
-      <p>Kelola sertifikat pelatihan dan lisensi.</p>
-      <button class="primary" onclick="comingSoon('Sertifikat')">Kelola Sertifikat</button>
+    <div class="actions">
+      <button type="submit" class="primary" id="saveButton">Simpan Profil</button>
+      <button type="button" class="back" onclick="closePanel()">Tutup</button>
     </div>
+    <p class="status" id="profileStatus"></p>
+  </form>
+</section>
 
-    <div class="card">
-      <div class="icon">💻</div>
-      <h3>Projects</h3>
-      <p>Kelola proyek portfolio kamu.</p>
-      <button class="primary" onclick="comingSoon('Projects')">Kelola Projects</button>
-    </div>
+<!-- PANEL PENGALAMAN -->
 
-    <div class="card">
-      <div class="icon">💼</div>
-      <h3>Pengalaman</h3>
-      <p>Kelola pengalaman kerja dan pendidikan.</p>
-      <button class="primary" onclick="openExperiences()">Kelola Pengalaman</button>
-    </div>
+<section class="panel" id="experiencePanel">
+  <h2>Kelola Pengalaman Kerja</h2>
+  <p class="help">Tambah, edit, dan hapus pengalaman kerja melalui Supabase.</p>
 
-    <div class="card">
-      <div class="icon">⚙️</div>
-      <h3>Skills</h3>
-      <p>Kelola kemampuan dan keahlian.</p>
-      <button class="primary" onclick="comingSoon('Skills')">Kelola Skills</button>
-    </div>
+  <button class="primary" type="button" onclick="showExperienceForm()">+ Tambah Pengalaman</button>
 
-    <div class="card">
-      <div class="icon">📩</div>
-      <h3>Kontak</h3>
-      <p>Kelola email, LinkedIn, dan GitHub.</p>
-      <button class="primary" onclick="openProfile()">Kelola Kontak</button>
-    </div>
+  <div id="experienceFormArea" style="display:none;margin-top:25px">
+    <h3 id="experienceFormTitle">Tambah Pengalaman</h3>
 
-  </section>
+    <form id="experienceForm">
+      <input type="hidden" id="experienceId">
 
-  <!-- PANEL PROFIL -->
-
-  <section class="panel" id="profilePanel">
-
-    <h2>Kelola Profil Saya</h2>
-    <p class="help">
-      Isi informasi berikut. Data akan disimpan ke tabel profiles di Supabase.
-      Kolom yang tidak diperlukan boleh dikosongkan.
-    </p>
-
-    <form id="profileForm">
-
-      <div class="form-grid">
-
+      <div class="form-grid" style="margin-top:18px">
         <div class="field">
-          <label>Nama Lengkap</label>
-          <input id="full_name" value="M. Fais Maulana" required>
+          <label>Jabatan / Posisi</label>
+          <input id="exp_title" required>
         </div>
 
         <div class="field">
-          <label>Jabatan / Profesi</label>
-          <input id="headline" value="Warehouse Administrator & Aspiring IT Support">
+          <label>Perusahaan / Institusi</label>
+          <input id="exp_organization" required>
         </div>
 
         <div class="field">
-          <label>Domisili</label>
-          <input id="location" value="Bandung, Indonesia">
+          <label>Jenis Pengalaman</label>
+          <input id="exp_type" value="Work Experience" required>
         </div>
 
         <div class="field">
-          <label>Email</label>
-          <input id="email" type="email" value="faismln14@gmail.com">
+          <label>Urutan Tampilan</label>
+          <input id="exp_sort_order" type="number" value="1">
         </div>
 
         <div class="field">
-          <label>Nomor Telepon</label>
-          <input id="phone" value="085716271774">
+          <label>Tanggal Mulai</label>
+          <input id="exp_start_date" type="date" required>
         </div>
 
         <div class="field">
-          <label>Link LinkedIn</label>
-          <input id="linkedin_url" value="https://www.linkedin.com/in/muhammad-fais-maulana">
+          <label>Tanggal Selesai</label>
+          <input id="exp_end_date" type="date">
         </div>
 
         <div class="field full">
-          <label>Link GitHub</label>
-          <input id="github_url" value="https://github.com/faismln14-svg">
+          <label>Deskripsi</label>
+          <textarea id="exp_description"></textarea>
         </div>
+      </div>
 
-        <div class="field full">
-          <label>Link Portfolio</label>
-          <input id="portfolio_url" value="https://portofolio-pais.vercel.app/">
-        </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="exp_is_current">
+        <label for="exp_is_current">Masih bekerja di posisi ini</label>
+      </div>
 
-        <div class="field full">
-          <label>Deskripsi Diri</label>
-          <textarea id="bio">Saya bekerja sebagai Warehouse Administrator dengan pengalaman menggunakan sistem SAP ERP. Saat ini saya sedang menempuh pendidikan S1 Teknik Informatika di Universitas Muhammadiyah Prof. Dr. Hamka (UHAMKA) dan mengembangkan kemampuan untuk berkarier di bidang IT Support.</textarea>
-        </div>
-
-        <div class="field full">
-          <label>Alamat Foto Profil</label>
-          <input id="photo_path" placeholder="Masukkan URL foto jika tersedia">
-          <p class="help">Boleh dikosongkan jika tidak ingin mengubah foto.</p>
-          <img id="photoPreview" class="profile-preview" alt="Preview foto profil">
-        </div>
-
+      <div class="checkbox-row">
+        <input type="checkbox" id="exp_is_published" checked>
+        <label for="exp_is_published">Tampilkan pengalaman ini</label>
       </div>
 
       <div class="actions">
-        <button type="submit" class="primary" id="saveButton">Simpan Profil</button>
-        <button type="button" class="back" onclick="closeProfile()">Tutup</button>
+        <button type="submit" class="primary" id="expSaveButton">Simpan Pengalaman</button>
+        <button type="button" class="back" onclick="cancelExperienceForm()">Batal</button>
+      </div>
+      <p class="status" id="experienceFormStatus"></p>
+    </form>
+  </div>
+
+  <hr>
+  <h3 style="margin-bottom:15px">Daftar Pengalaman</h3>
+  <div id="experienceList"></div>
+  <p class="status" id="experienceStatus"></p>
+
+  <div class="actions">
+    <button class="back" onclick="closePanel()">Tutup</button>
+  </div>
+</section>
+
+<!-- PANEL PROJECTS -->
+
+<section class="panel" id="projectsPanel">
+  <h2>Kelola Projects</h2>
+  <p class="help">
+    Kelola proyek portfolio yang tersimpan pada tabel projects di Supabase.
+  </p>
+
+  <button class="primary" type="button" onclick="showProjectForm()">+ Tambah Project</button>
+
+  <div id="projectFormArea" style="display:none;margin-top:25px">
+    <h3 id="projectFormTitle">Tambah Project</h3>
+
+    <form id="projectForm">
+      <input type="hidden" id="projectId">
+
+      <div class="form-grid" style="margin-top:18px">
+
+        <div class="field">
+          <label>Nama Project</label>
+          <input id="project_title" required placeholder="Contoh: SIM Pergudangan">
+        </div>
+
+        <div class="field">
+          <label>Subtitle</label>
+          <input id="project_subtitle" placeholder="Nama atau kategori proyek">
+        </div>
+
+        <div class="field full">
+          <label>Deskripsi Project</label>
+          <textarea id="project_description" placeholder="Jelaskan proyek kamu..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Link Live Demo</label>
+          <input id="project_demo_url" type="url" placeholder="https://...">
+        </div>
+
+        <div class="field">
+          <label>Link Source Code</label>
+          <input id="project_source_url" type="url" placeholder="https://github.com/...">
+        </div>
+
+        <div class="field full">
+          <label>Alamat Gambar Project</label>
+          <input id="project_image_path" type="url" placeholder="URL gambar (boleh kosong)">
+        </div>
+
+        <div class="field full">
+          <label>Teknologi yang Digunakan</label>
+          <input id="project_tech_stack" placeholder="HTML, CSS, JavaScript, LocalStorage">
+          <p class="help">Pisahkan setiap teknologi dengan tanda koma.</p>
+        </div>
+
+        <div class="field">
+          <label>Urutan Tampilan</label>
+          <input id="project_sort_order" type="number" min="0" value="1">
+        </div>
+
       </div>
 
-      <p class="status" id="profileStatus" role="status"></p>
+      <div class="checkbox-row">
+        <input type="checkbox" id="project_is_published" checked>
+        <label for="project_is_published">Tampilkan project di website</label>
+      </div>
 
+      <div class="actions">
+        <button type="submit" class="primary" id="projectSaveButton">Simpan Project</button>
+        <button type="button" class="back" onclick="cancelProjectForm()">Batal</button>
+      </div>
+
+      <p class="status" id="projectFormStatus"></p>
     </form>
-  </section>
+  </div>
 
-  <!-- PANEL PENGALAMAN -->
+  <hr>
+  <h3 style="margin-bottom:15px">Daftar Projects</h3>
+  <div id="projectList">
+    <p class="help">Memuat data proyek...</p>
+  </div>
+  <p class="status" id="projectStatus"></p>
 
-  <section class="panel" id="experiencePanel">
+  <div class="actions">
+    <button class="back" onclick="closePanel()">Tutup</button>
+  </div>
+</section>
 
-    <h2>Kelola Pengalaman Kerja</h2>
-    <p class="help">
-      Tambahkan, edit, atau hapus pengalaman kerja yang tersimpan di Supabase.
-    </p>
-
-    <button class="primary" type="button" onclick="showExperienceForm()">
-      + Tambah Pengalaman
-    </button>
-
-    <div id="experienceFormArea" style="display:none; margin-top:25px;">
-
-      <h3 id="experienceFormTitle">Tambah Pengalaman</h3>
-
-      <form id="experienceForm">
-
-        <input type="hidden" id="experienceId">
-
-        <div class="form-grid" style="margin-top:18px;">
-
-          <div class="field">
-            <label>Jabatan / Posisi</label>
-            <input id="exp_title" required placeholder="Contoh: Warehouse Administrator">
-          </div>
-
-          <div class="field">
-            <label>Nama Perusahaan / Institusi</label>
-            <input id="exp_organization" required placeholder="Nama perusahaan">
-          </div>
-
-          <div class="field">
-            <label>Jenis Pengalaman</label>
-            <input id="exp_type" value="Work Experience" required>
-          </div>
-
-          <div class="field">
-            <label>Urutan Tampilan</label>
-            <input id="exp_sort_order" type="number" value="1" min="0">
-          </div>
-
-          <div class="field">
-            <label>Tanggal Mulai</label>
-            <input id="exp_start_date" type="date" required>
-          </div>
-
-          <div class="field">
-            <label>Tanggal Selesai</label>
-            <input id="exp_end_date" type="date">
-          </div>
-
-          <div class="field full">
-            <label>Deskripsi Pengalaman</label>
-            <textarea id="exp_description" placeholder="Jelaskan tanggung jawab atau pengalaman kerja..."></textarea>
-          </div>
-
-        </div>
-
-        <div class="checkbox-row">
-          <input type="checkbox" id="exp_is_current">
-          <label for="exp_is_current">Saya masih bekerja di posisi ini</label>
-        </div>
-
-        <div class="checkbox-row">
-          <input type="checkbox" id="exp_is_published" checked>
-          <label for="exp_is_published">Tampilkan pengalaman ini</label>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="primary" id="expSaveButton">Simpan Pengalaman</button>
-          <button type="button" class="back" onclick="cancelExperienceForm()">Batal</button>
-        </div>
-
-        <p class="status" id="experienceFormStatus" role="status"></p>
-
-      </form>
-    </div>
-
-    <hr style="border:0;border-top:1px solid #d5e5d9;margin:25px 0;">
-
-    <h3 style="margin-bottom:15px;">Daftar Pengalaman</h3>
-
-    <div id="experienceList">
-      <p class="help">Sedang mengambil data pengalaman...</p>
-    </div>
-
-    <p class="status" id="experienceStatus" role="status"></p>
-
-    <div class="actions">
-      <button type="button" class="back" onclick="closeExperiences()">Tutup</button>
-    </div>
-
-  </section>
-
-  <section class="panel active" id="infoPanel">
-    <strong>Informasi Dashboard</strong>
-    <p class="help" style="margin-top:8px">
-      Pilih menu yang ingin kamu kelola.
-    </p>
-  </section>
+<section class="panel active" id="infoPanel">
+  <strong>Informasi Dashboard</strong>
+  <p class="help" style="margin-top:8px">Pilih menu yang ingin kamu kelola.</p>
+</section>
 
 </main>
 
-<footer>
-  © 2026 M. Fais Maulana | FAIS Admin Dashboard
-</footer>
+<footer>© 2026 M. Fais Maulana | FAIS Admin Dashboard</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
@@ -525,15 +383,37 @@ const ADMIN_ID = "229cf001-7609-4788-8f38-958e7180fd57";
 let profileId = null;
 
 async function checkLogin() {
-  const { data, error } = await client.auth.getUser();
+  const {data,error} = await client.auth.getUser();
 
-  if (error || !data.user || data.user.id !== ADMIN_ID) {
+  if(error || !data.user || data.user.id !== ADMIN_ID) {
     await client.auth.signOut();
     window.location.href = "admin.html";
     return false;
   }
-
   return true;
+}
+
+function setStatus(id,message,type) {
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.className = "status " + (type || "");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function hideAllPanels() {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+}
+
+function closePanel() {
+  hideAllPanels();
+  document.getElementById("infoPanel").classList.add("active");
 }
 
 function comingSoon(name) {
@@ -545,97 +425,75 @@ function comingSoon(name) {
 async function openProfile() {
   hideAllPanels();
   document.getElementById("profilePanel").classList.add("active");
-
-  document.getElementById("profileStatus").textContent =
-    "Sedang mengambil data profil...";
-
+  setStatus("profileStatus","Sedang mengambil data profil...");
   await loadProfile();
-
-  document.getElementById("profilePanel").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function closeProfile() {
-  document.getElementById("profilePanel").classList.remove("active");
-  document.getElementById("infoPanel").classList.add("active");
+  document.getElementById("profilePanel").scrollIntoView({behavior:"smooth"});
 }
 
 async function loadProfile() {
-  const { data, error } = await client
-    .from("profiles")
+  const {data,error} = await client.from("profiles")
     .select("*")
-    .order("updated_at", { ascending: false })
+    .order("updated_at",{ascending:false})
     .limit(1)
     .maybeSingle();
 
-  if (error) {
-    setStatus("profileStatus", "Gagal mengambil data: " + error.message, "error");
+  if(error) {
+    setStatus("profileStatus","Gagal mengambil data: "+error.message,"error");
     return;
   }
 
-  if (!data) {
+  if(!data) {
     profileId = null;
-    setStatus("profileStatus", "Belum ada data profil tersimpan.", "");
+    setStatus("profileStatus","Belum ada data profil tersimpan.");
     return;
   }
 
   profileId = data.id;
 
-  const fields = [
-    "full_name", "headline", "bio", "location", "email",
-    "phone", "linkedin_url", "github_url", "portfolio_url", "photo_path"
-  ];
-
-  fields.forEach(function(field) {
+  [
+    "full_name","headline","bio","location","email","phone",
+    "linkedin_url","github_url","portfolio_url","photo_path"
+  ].forEach(field => {
     document.getElementById(field).value = data[field] || "";
   });
 
   updatePhotoPreview();
-  setStatus("profileStatus", "Data profil berhasil dimuat.", "success");
+  setStatus("profileStatus","Data profil berhasil dimuat.","success");
 }
 
 async function saveProfile(event) {
   event.preventDefault();
-
   const button = document.getElementById("saveButton");
   button.disabled = true;
   button.textContent = "Menyimpan...";
 
-  const profileData = {
-    full_name: document.getElementById("full_name").value.trim(),
-    headline: document.getElementById("headline").value.trim(),
-    bio: document.getElementById("bio").value.trim(),
-    location: document.getElementById("location").value.trim(),
-    email: document.getElementById("email").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    linkedin_url: document.getElementById("linkedin_url").value.trim(),
-    github_url: document.getElementById("github_url").value.trim(),
-    portfolio_url: document.getElementById("portfolio_url").value.trim(),
-    photo_path: document.getElementById("photo_path").value.trim(),
-    updated_at: new Date().toISOString()
+  const payload = {
+    full_name:document.getElementById("full_name").value.trim(),
+    headline:document.getElementById("headline").value.trim(),
+    bio:document.getElementById("bio").value.trim(),
+    location:document.getElementById("location").value.trim(),
+    email:document.getElementById("email").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    linkedin_url:document.getElementById("linkedin_url").value.trim(),
+    github_url:document.getElementById("github_url").value.trim(),
+    portfolio_url:document.getElementById("portfolio_url").value.trim(),
+    photo_path:document.getElementById("photo_path").value.trim(),
+    updated_at:new Date().toISOString()
   };
 
   let result;
 
-  if (profileId) {
-    result = await client
-      .from("profiles")
-      .update(profileData)
-      .eq("id", profileId);
+  if(profileId) {
+    result = await client.from("profiles").update(payload).eq("id",profileId);
   } else {
-    result = await client
-      .from("profiles")
-      .insert(profileData)
-      .select()
-      .single();
+    result = await client.from("profiles").insert(payload).select().single();
   }
 
-  if (result.error) {
-    setStatus("profileStatus", "Gagal menyimpan: " + result.error.message, "error");
+  if(result.error) {
+    setStatus("profileStatus","Gagal menyimpan: "+result.error.message,"error");
   } else {
-    if (!profileId && result.data) profileId = result.data.id;
-    setStatus("profileStatus", "Profil berhasil disimpan ke Supabase!", "success");
+    if(!profileId && result.data) profileId = result.data.id;
+    setStatus("profileStatus","Profil berhasil disimpan ke Supabase!","success");
   }
 
   button.disabled = false;
@@ -646,7 +504,7 @@ function updatePhotoPreview() {
   const url = document.getElementById("photo_path").value.trim();
   const preview = document.getElementById("photoPreview");
 
-  if (url) {
+  if(url) {
     preview.src = url;
     preview.style.display = "block";
   } else {
@@ -660,37 +518,15 @@ function updatePhotoPreview() {
 async function openExperiences() {
   hideAllPanels();
   document.getElementById("experiencePanel").classList.add("active");
-  document.getElementById("experienceList").innerHTML =
-    '<p class="help">Sedang mengambil data pengalaman...</p>';
-
   await loadExperiences();
-
-  document.getElementById("experiencePanel").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function closeExperiences() {
-  document.getElementById("experiencePanel").classList.remove("active");
-  document.getElementById("infoPanel").classList.add("active");
-  cancelExperienceForm();
+  document.getElementById("experiencePanel").scrollIntoView({behavior:"smooth"});
 }
 
 function showExperienceForm() {
   resetExperienceForm();
-
-  document.getElementById("experienceFormTitle").textContent =
-    "Tambah Pengalaman";
-
+  document.getElementById("experienceFormTitle").textContent = "Tambah Pengalaman";
   document.getElementById("experienceFormArea").style.display = "block";
-  document.getElementById("experienceFormArea").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function cancelExperienceForm() {
-  document.getElementById("experienceFormArea").style.display = "none";
-  resetExperienceForm();
+  document.getElementById("experienceFormArea").scrollIntoView({behavior:"smooth"});
 }
 
 function resetExperienceForm() {
@@ -704,112 +540,58 @@ function resetExperienceForm() {
   document.getElementById("experienceFormStatus").textContent = "";
 }
 
+function cancelExperienceForm() {
+  document.getElementById("experienceFormArea").style.display = "none";
+  resetExperienceForm();
+}
+
 async function loadExperiences() {
   const list = document.getElementById("experienceList");
+  list.innerHTML = '<p class="help">Memuat pengalaman...</p>';
 
-  const { data, error } = await client
-    .from("experiences")
+  const {data,error} = await client.from("experiences")
     .select("*")
-    .order("sort_order", { ascending: true })
-    .order("start_date", { ascending: false });
+    .order("sort_order",{ascending:true})
+    .order("start_date",{ascending:false});
 
-  if (error) {
-    list.innerHTML = '<div class="empty">Gagal mengambil data pengalaman.</div>';
-    setStatus("experienceStatus", error.message, "error");
+  if(error) {
+    list.innerHTML = '<div class="empty">Gagal memuat pengalaman.</div>';
+    setStatus("experienceStatus",error.message,"error");
     return;
   }
 
-  if (!data || data.length === 0) {
-    list.innerHTML = '<div class="empty">Belum ada pengalaman kerja tersimpan.</div>';
+  if(!data || !data.length) {
+    list.innerHTML = '<div class="empty">Belum ada pengalaman kerja.</div>';
     return;
   }
 
-  list.innerHTML = data.map(function(item) {
-    const start = formatYear(item.start_date);
-    const end = item.is_current ? "Sekarang" : formatYear(item.end_date);
-    const period = start + " - " + (end || "Tidak dicantumkan");
-    const description = escapeHTML(item.description || "Belum ada deskripsi.");
-    const status = item.is_published
-      ? '<span class="badge">Dipublikasikan</span>'
-      : '<span class="badge" style="background:#f3f4f6;color:#4b5563">Disembunyikan</span>';
+  list.innerHTML = data.map(item => {
+    const period = String(item.start_date || "").slice(0,4) +
+      " - " + (item.is_current ? "Sekarang" : (String(item.end_date || "").slice(0,4) || "Tidak dicantumkan"));
 
     return `
-      <article class="experience-item">
+      <article class="item">
         <h3>${escapeHTML(item.title)}</h3>
         <p><strong>${escapeHTML(item.organization)}</strong></p>
         <p>${escapeHTML(item.experience_type || "Pengalaman")} · ${period}</p>
-        <p>${description}</p>
-        ${status}
-        <div class="experience-actions">
-          <button type="button" class="primary"
-            onclick="editExperience('${item.id}')">Edit</button>
-          <button type="button" class="danger"
-            onclick="deleteExperience('${item.id}')">Hapus</button>
+        <p>${escapeHTML(item.description || "Belum ada deskripsi.")}</p>
+        <span class="badge">${item.is_published ? "Dipublikasikan" : "Disembunyikan"}</span>
+        <div class="item-actions">
+          <button class="primary" onclick="editExperience('${item.id}')">Edit</button>
+          <button class="danger" onclick="deleteExperience('${item.id}')">Hapus</button>
         </div>
-      </article>
-    `;
+      </article>`;
   }).join("");
 
-  setStatus("experienceStatus", data.length + " data pengalaman ditemukan.", "success");
-}
-
-async function saveExperience(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("expSaveButton");
-  button.disabled = true;
-  button.textContent = "Menyimpan...";
-
-  const isCurrent = document.getElementById("exp_is_current").checked;
-  const experienceId = document.getElementById("experienceId").value;
-
-  const experienceData = {
-    title: document.getElementById("exp_title").value.trim(),
-    organization: document.getElementById("exp_organization").value.trim(),
-    experience_type: document.getElementById("exp_type").value.trim(),
-    start_date: document.getElementById("exp_start_date").value,
-    end_date: isCurrent ? null : (document.getElementById("exp_end_date").value || null),
-    is_current: isCurrent,
-    description: document.getElementById("exp_description").value.trim(),
-    sort_order: Number(document.getElementById("exp_sort_order").value) || 0,
-    is_published: document.getElementById("exp_is_published").checked,
-    updated_at: new Date().toISOString()
-  };
-
-  let result;
-
-  if (experienceId) {
-    result = await client
-      .from("experiences")
-      .update(experienceData)
-      .eq("id", experienceId);
-  } else {
-    result = await client
-      .from("experiences")
-      .insert(experienceData);
-  }
-
-  if (result.error) {
-    setStatus("experienceFormStatus", "Gagal menyimpan: " + result.error.message, "error");
-    button.disabled = false;
-    button.textContent = "Simpan Pengalaman";
-    return;
-  }
-
-  setStatus("experienceFormStatus", "Pengalaman berhasil disimpan!", "success");
-  cancelExperienceForm();
-  await loadExperiences();
+  setStatus("experienceStatus",data.length+" data pengalaman ditemukan.","success");
 }
 
 async function editExperience(id) {
-  const { data, error } = await client
-    .from("experiences")
-    .select("*")
-    .eq("id", id)
-    .single();
+  const {data,error} = await client.from("experiences")
+    .select("*").eq("id",id).single();
 
-  if (error) {
-    setStatus("experienceStatus", "Gagal membuka data: " + error.message, "error");
+  if(error) {
+    setStatus("experienceStatus",error.message,"error");
     return;
   }
 
@@ -824,84 +606,248 @@ async function editExperience(id) {
   document.getElementById("exp_sort_order").value = data.sort_order ?? 0;
   document.getElementById("exp_is_published").checked = !!data.is_published;
 
+  document.getElementById("exp_end_date").disabled = !!data.is_current;
   document.getElementById("experienceFormTitle").textContent = "Edit Pengalaman";
   document.getElementById("expSaveButton").textContent = "Simpan Perubahan";
   document.getElementById("experienceFormArea").style.display = "block";
-
-  document.getElementById("experienceFormArea").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("experienceFormArea").scrollIntoView({behavior:"smooth"});
 }
 
-async function deleteExperience(id) {
-  const confirmed = confirm("Yakin ingin menghapus pengalaman ini?");
-  if (!confirmed) return;
+async function saveExperience(event) {
+  event.preventDefault();
 
-  const { error } = await client
-    .from("experiences")
-    .delete()
-    .eq("id", id);
+  const button = document.getElementById("expSaveButton");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
 
-  if (error) {
-    setStatus("experienceStatus", "Gagal menghapus: " + error.message, "error");
+  const isCurrent = document.getElementById("exp_is_current").checked;
+  const id = document.getElementById("experienceId").value;
+
+  const payload = {
+    title:document.getElementById("exp_title").value.trim(),
+    organization:document.getElementById("exp_organization").value.trim(),
+    experience_type:document.getElementById("exp_type").value.trim(),
+    start_date:document.getElementById("exp_start_date").value,
+    end_date:isCurrent ? null : (document.getElementById("exp_end_date").value || null),
+    is_current:isCurrent,
+    description:document.getElementById("exp_description").value.trim(),
+    sort_order:Number(document.getElementById("exp_sort_order").value) || 0,
+    is_published:document.getElementById("exp_is_published").checked,
+    updated_at:new Date().toISOString()
+  };
+
+  const result = id
+    ? await client.from("experiences").update(payload).eq("id",id)
+    : await client.from("experiences").insert(payload);
+
+  if(result.error) {
+    setStatus("experienceFormStatus",result.error.message,"error");
+    button.disabled = false;
+    button.textContent = "Simpan Pengalaman";
     return;
   }
 
-  setStatus("experienceStatus", "Pengalaman berhasil dihapus.", "success");
+  cancelExperienceForm();
+  setStatus("experienceStatus","Pengalaman berhasil disimpan.","success");
   await loadExperiences();
 }
 
-function formatYear(dateValue) {
-  if (!dateValue) return "";
-  return String(dateValue).slice(0, 4);
+async function deleteExperience(id) {
+  if(!confirm("Yakin ingin menghapus pengalaman ini?")) return;
+
+  const {error} = await client.from("experiences").delete().eq("id",id);
+
+  if(error) {
+    setStatus("experienceStatus",error.message,"error");
+    return;
+  }
+
+  setStatus("experienceStatus","Pengalaman berhasil dihapus.","success");
+  await loadExperiences();
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
+/* PROJECTS */
+
+async function openProjects() {
+  hideAllPanels();
+  document.getElementById("projectsPanel").classList.add("active");
+  await loadProjects();
+  document.getElementById("projectsPanel").scrollIntoView({behavior:"smooth"});
 }
 
-/* UTILITAS */
-
-function hideAllPanels() {
-  document.querySelectorAll(".panel").forEach(function(panel) {
-    panel.classList.remove("active");
-  });
+function showProjectForm() {
+  resetProjectForm();
+  document.getElementById("projectFormTitle").textContent = "Tambah Project";
+  document.getElementById("projectFormArea").style.display = "block";
+  document.getElementById("projectFormArea").scrollIntoView({behavior:"smooth"});
 }
 
-function setStatus(id, message, type) {
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.className = "status " + (type || "");
+function resetProjectForm() {
+  document.getElementById("projectForm").reset();
+  document.getElementById("projectId").value = "";
+  document.getElementById("project_sort_order").value = "1";
+  document.getElementById("project_is_published").checked = true;
+  document.getElementById("projectSaveButton").textContent = "Simpan Project";
+  document.getElementById("projectSaveButton").disabled = false;
+  document.getElementById("projectFormStatus").textContent = "";
+}
+
+function cancelProjectForm() {
+  document.getElementById("projectFormArea").style.display = "none";
+  resetProjectForm();
+}
+
+async function loadProjects() {
+  const list = document.getElementById("projectList");
+  list.innerHTML = '<p class="help">Memuat data proyek...</p>';
+
+  const {data,error} = await client.from("projects")
+    .select("*")
+    .order("sort_order",{ascending:true})
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    list.innerHTML = '<div class="empty">Gagal memuat proyek.</div>';
+    setStatus("projectStatus",error.message,"error");
+    return;
+  }
+
+  if(!data || !data.length) {
+    list.innerHTML = '<div class="empty">Belum ada proyek tersimpan.</div>';
+    return;
+  }
+
+  list.innerHTML = data.map(item => {
+    const technologies = Array.isArray(item.tech_stack)
+      ? item.tech_stack.join(", ")
+      : "";
+
+    return `
+      <article class="item">
+        <h3>${escapeHTML(item.title)}</h3>
+        <p><strong>${escapeHTML(item.subtitle || "Project Portfolio")}</strong></p>
+        <p>${escapeHTML(item.description || "Belum ada deskripsi.")}</p>
+        <p><strong>Teknologi:</strong> ${escapeHTML(technologies || "Belum dicantumkan")}</p>
+        <p><strong>Live Demo:</strong> ${escapeHTML(item.demo_url || "-")}</p>
+        <p><strong>Source Code:</strong> ${escapeHTML(item.source_url || "-")}</p>
+        <span class="badge">${item.is_published ? "Dipublikasikan" : "Disembunyikan"}</span>
+        <div class="item-actions">
+          <button class="primary" onclick="editProject('${item.id}')">Edit</button>
+          <button class="danger" onclick="deleteProject('${item.id}')">Hapus</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  setStatus("projectStatus",data.length+" proyek ditemukan.","success");
+}
+
+async function editProject(id) {
+  const {data,error} = await client.from("projects")
+    .select("*").eq("id",id).single();
+
+  if(error) {
+    setStatus("projectStatus",error.message,"error");
+    return;
+  }
+
+  document.getElementById("projectId").value = data.id;
+  document.getElementById("project_title").value = data.title || "";
+  document.getElementById("project_subtitle").value = data.subtitle || "";
+  document.getElementById("project_description").value = data.description || "";
+  document.getElementById("project_demo_url").value = data.demo_url || "";
+  document.getElementById("project_source_url").value = data.source_url || "";
+  document.getElementById("project_image_path").value = data.image_path || "";
+  document.getElementById("project_tech_stack").value =
+    Array.isArray(data.tech_stack) ? data.tech_stack.join(", ") : "";
+  document.getElementById("project_sort_order").value = data.sort_order ?? 0;
+  document.getElementById("project_is_published").checked = !!data.is_published;
+
+  document.getElementById("projectFormTitle").textContent = "Edit Project";
+  document.getElementById("projectSaveButton").textContent = "Simpan Perubahan";
+  document.getElementById("projectFormArea").style.display = "block";
+  document.getElementById("projectFormArea").scrollIntoView({behavior:"smooth"});
+}
+
+async function saveProject(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("projectSaveButton");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+
+  const id = document.getElementById("projectId").value;
+
+  const techStack = document.getElementById("project_tech_stack")
+    .value.split(",")
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const payload = {
+    title:document.getElementById("project_title").value.trim(),
+    subtitle:document.getElementById("project_subtitle").value.trim(),
+    description:document.getElementById("project_description").value.trim(),
+    demo_url:document.getElementById("project_demo_url").value.trim(),
+    source_url:document.getElementById("project_source_url").value.trim(),
+    image_path:document.getElementById("project_image_path").value.trim(),
+    tech_stack:techStack,
+    sort_order:Number(document.getElementById("project_sort_order").value) || 0,
+    is_published:document.getElementById("project_is_published").checked,
+    updated_at:new Date().toISOString()
+  };
+
+  const result = id
+    ? await client.from("projects").update(payload).eq("id",id)
+    : await client.from("projects").insert(payload);
+
+  if(result.error) {
+    setStatus("projectFormStatus","Gagal menyimpan: "+result.error.message,"error");
+    button.disabled = false;
+    button.textContent = "Simpan Project";
+    return;
+  }
+
+  cancelProjectForm();
+  setStatus("projectStatus","Project berhasil disimpan ke Supabase!","success");
+  await loadProjects();
+}
+
+async function deleteProject(id) {
+  if(!confirm("Yakin ingin menghapus project ini? Data yang dihapus tidak dapat dikembalikan.")) return;
+
+  const {error} = await client.from("projects").delete().eq("id",id);
+
+  if(error) {
+    setStatus("projectStatus","Gagal menghapus: "+error.message,"error");
+    return;
+  }
+
+  setStatus("projectStatus","Project berhasil dihapus.","success");
+  await loadProjects();
 }
 
 /* EVENT */
 
 document.getElementById("profileForm")
-  .addEventListener("submit", saveProfile);
+  .addEventListener("submit",saveProfile);
 
 document.getElementById("experienceForm")
-  .addEventListener("submit", saveExperience);
+  .addEventListener("submit",saveExperience);
+
+document.getElementById("projectForm")
+  .addEventListener("submit",saveProject);
 
 document.getElementById("photo_path")
-  .addEventListener("input", updatePhotoPreview);
+  .addEventListener("input",updatePhotoPreview);
 
 document.getElementById("exp_is_current")
-  .addEventListener("change", function() {
+  .addEventListener("change",function() {
     const endDate = document.getElementById("exp_end_date");
     endDate.disabled = this.checked;
-    if (this.checked) endDate.value = "";
+    if(this.checked) endDate.value = "";
   });
 
 document.getElementById("logoutButton")
-  .addEventListener("click", async function() {
+  .addEventListener("click",async function() {
     await client.auth.signOut();
     window.location.href = "admin.html";
   });
