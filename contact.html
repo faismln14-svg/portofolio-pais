@@ -4,174 +4,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hubungi M. Fais Maulana melalui formulir kontak, email, LinkedIn, dan GitHub.">
+    <meta name="description" content="Hubungi M. Fais Maulana melalui halaman kontak portfolio.">
     <title>Contact | M. Fais Maulana</title>
 
     <link rel="stylesheet" href="style.css">
 
     <style>
         .contact-page {
-            max-width: 1100px;
-            margin: auto;
-            padding: 70px 24px;
+            padding-top: 65px;
+            padding-bottom: 75px;
         }
 
         .contact-heading {
+            max-width: 720px;
+            margin: 0 auto 42px;
             text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .contact-heading .eyebrow {
-            color: #15803d;
-            font-weight: 700;
-            letter-spacing: 2px;
         }
 
         .contact-heading h1 {
-            font-size: clamp(2rem, 5vw, 3.3rem);
-            margin: 12px 0;
+            margin: 0 0 15px;
+            font-size: clamp(2.3rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
         }
 
-        .contact-heading p {
-            color: var(--muted, #647568);
-            max-width: 620px;
-            margin: auto;
-            line-height: 1.8;
+        .contact-heading h1 span {
+            color: var(--accent);
+        }
+
+        .contact-heading > p:last-child {
+            color: var(--muted);
+            line-height: 1.9;
         }
 
         .contact-layout {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 28px;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 25px;
+            align-items: start;
         }
 
-        .contact-card {
-            background: var(--card, #ffffff);
-            border: 1px solid var(--line, #d5e5d9);
+        .contact-card,
+        .contact-form-card {
+            padding: 28px;
+            border: 1px solid var(--line);
             border-radius: 18px;
-            padding: 30px;
+            background: var(--card);
+            box-shadow: var(--shadow);
         }
 
-        .contact-card h2 {
-            margin-top: 0;
-            margin-bottom: 15px;
+        .contact-card h2,
+        .contact-form-card h2 {
+            margin: 0 0 12px;
+            font-size: 1.4rem;
         }
 
-        .contact-card p {
-            color: var(--muted, #647568);
+        .contact-card > p,
+        .contact-form-card > p {
+            color: var(--muted);
+            font-size: .9rem;
             line-height: 1.8;
         }
 
-        .contact-list {
+        .contact-details {
             display: grid;
-            gap: 15px;
-            margin-top: 28px;
+            gap: 17px;
+            margin-top: 25px;
         }
 
-        .contact-item {
-            display: block;
-            padding: 16px;
-            border: 1px solid var(--line, #d5e5d9);
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 14px;
+            border: 1px solid var(--line);
             border-radius: 12px;
-            text-decoration: none;
-            color: var(--ink, #14251a);
-            transition: 0.2s;
+            background: var(--bg);
         }
 
-        .contact-item:hover {
-            border-color: #15803d;
-            transform: translateY(-2px);
+        .contact-detail-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--accent-light);
+            font-size: 1.15rem;
         }
 
-        .contact-item small {
+        .contact-detail strong {
             display: block;
-            color: var(--muted, #647568);
-            margin-bottom: 5px;
+            margin-bottom: 3px;
+            font-size: .85rem;
         }
 
-        .contact-item strong {
+        .contact-detail a,
+        .contact-detail span {
+            color: var(--muted);
+            font-size: .82rem;
             overflow-wrap: anywhere;
+        }
+
+        .contact-detail a:hover {
+            color: var(--accent);
         }
 
         .contact-form {
             display: grid;
             gap: 17px;
+            margin-top: 23px;
         }
 
         .form-group {
             display: grid;
-            gap: 8px;
+            gap: 7px;
         }
 
         .form-group label {
-            font-weight: 600;
+            font-size: .85rem;
+            font-weight: 700;
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            box-sizing: border-box;
-            padding: 13px 15px;
-            border: 1px solid var(--line, #d5e5d9);
+            padding: 13px 14px;
+            border: 1px solid var(--line);
             border-radius: 10px;
-            background: var(--bg, #f0fdf4);
-            color: var(--ink, #14251a);
-            font: inherit;
             outline: none;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: .9rem;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
-            border-color: #15803d;
-            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
         }
 
         .form-group textarea {
-            min-height: 150px;
+            min-height: 145px;
             resize: vertical;
         }
 
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--muted);
+            opacity: .8;
+        }
+
         .contact-submit {
-            border: none;
+            width: 100%;
+            min-height: 48px;
+            border: 0;
             border-radius: 10px;
-            padding: 14px 22px;
-            background: #15803d;
-            color: white;
-            font-size: 1rem;
-            font-weight: 700;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 750;
             cursor: pointer;
+            transition: .2s;
         }
 
         .contact-submit:hover {
-            background: #166534;
+            background: var(--accent-strong);
+            transform: translateY(-2px);
         }
 
         .contact-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+            opacity: .65;
+            cursor: wait;
+            transform: none;
         }
 
         #status {
-            min-height: 24px;
-            font-weight: 600;
+            display: none;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: .85rem;
             line-height: 1.6;
         }
 
-        .back-home {
-            display: inline-block;
-            margin-top: 30px;
-            color: #15803d;
-            text-decoration: none;
-            font-weight: 700;
+        #status.success,
+        #status.error,
+        #status.loading {
+            display: block;
         }
 
-        @media (max-width: 760px) {
+        #status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        #status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        #status.loading {
+            background: var(--accent-light);
+            color: var(--accent-strong);
+        }
+
+        .honeypot {
+            position: absolute !important;
+            left: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+        }
+
+        @media (max-width: 900px) {
             .contact-layout {
                 grid-template-columns: 1fr;
             }
+        }
 
+        @media (max-width: 540px) {
             .contact-page {
-                padding: 45px 18px;
+                padding-top: 45px;
+                padding-bottom: 50px;
+            }
+
+            .contact-card,
+            .contact-form-card {
+                padding: 21px;
             }
         }
     </style>
@@ -179,175 +239,201 @@
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header>
-        <a href="home.html" class="logo">FAIS.</a>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="wrap">
 
-        <nav>
-            <a href="home.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="project.html">Projects</a>
-            <a href="sertificate.html">Certificates</a>
-            <a href="contact.html" class="active">Contact</a>
-        </nav>
+            <a href="home.html" class="logo">FAIS<span>.</span></a>
 
-        <button id="themeBtn" type="button" aria-label="Ganti tema">☾</button>
-        <button id="menuBtn" type="button" aria-label="Buka menu">☰</button>
+            <nav id="navMenu">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="project.html">Projects</a>
+                <a href="sertificate.html">Certificates</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeBtn"
+                    type="button" aria-label="Ganti tema">◐</button>
+
+                <button class="icon-btn" id="menuBtn"
+                    type="button" aria-label="Buka menu">☰</button>
+            </div>
+
+        </div>
     </header>
 
-    <main class="contact-page">
+    <main>
 
-        <!-- HEADING -->
-        <section class="contact-heading">
-            <span class="eyebrow">GET IN TOUCH</span>
-            <h1>Hubungi Saya</h1>
-            <p>
-                Saya terbuka untuk kesempatan belajar, diskusi teknologi
-                informasi, kolaborasi proyek, dan koneksi profesional.
-                Silakan kirim pesan melalui formulir berikut.
-            </p>
-        </section>
+        <section class="wrap contact-page">
 
-        <section class="contact-layout">
+            <!-- HEADING -->
+            <div class="contact-heading">
+                <p class="eyebrow">GET IN TOUCH</p>
 
-            <!-- CONTACT INFORMATION -->
-            <div class="contact-card">
-                <h2>Let's Talk!</h2>
+                <h1>
+                    Let's <span>Connect.</span>
+                </h1>
 
                 <p>
-                    Terima kasih telah mengunjungi portofolio saya.
-                    Saya senang dapat terhubung dan berdiskusi dengan Anda.
+                    Terima kasih telah mengunjungi portfolio saya.
+                    Silakan hubungi saya untuk berdiskusi, berbagi pengalaman,
+                    menjalin koneksi profesional, atau peluang kolaborasi.
                 </p>
-
-                <div class="contact-list">
-
-                    <a href="mailto:faismln14@gmail.com"
-                       class="contact-item">
-                        <small>EMAIL ADDRESS</small>
-                        <strong>faismln14@gmail.com</strong>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/muhammad-fais-maulana"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="contact-item">
-                        <small>LINKEDIN</small>
-                        <strong>Muhammad Fais Maulana</strong>
-                    </a>
-
-                    <a href="https://github.com/faismln14-svg/portofolio-pais"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="contact-item">
-                        <small>GITHUB</small>
-                        <strong>faismln14-svg</strong>
-                    </a>
-
-                </div>
             </div>
 
-            <!-- CONTACT FORM -->
-            <div class="contact-card">
-                <h2>Kirim Pesan</h2>
+            <!-- CONTACT CONTENT -->
+            <div class="contact-layout">
 
-                <p>
-                    Isi formulir di bawah ini. Pesan akan dikirim
-                    dan disimpan melalui sistem Supabase.
-                </p>
+                <!-- CONTACT INFORMATION -->
+                <section class="contact-card">
 
-                <form id="contactForm" class="contact-form">
+                    <p class="eyebrow">CONTACT INFORMATION</p>
 
-                    <div class="form-group">
-                        <label for="name">Nama Lengkap</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Masukkan nama Anda"
-                            minlength="2"
-                            maxlength="100"
-                            required
-                        >
+                    <h2>Let's Talk</h2>
+
+                    <p>
+                        Kamu dapat menghubungi saya melalui informasi
+                        kontak berikut.
+                    </p>
+
+                    <div class="contact-details">
+
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">✉️</div>
+                            <div>
+                                <strong>Email</strong>
+                                <a href="mailto:faismln14@gmail.com">
+                                    faismln14@gmail.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">💼</div>
+                            <div>
+                                <strong>LinkedIn</strong>
+                                <a href="https://www.linkedin.com/in/muhammad-fais-maulana"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Muhammad Fais Maulana
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">💻</div>
+                            <div>
+                                <strong>GitHub</strong>
+                                <a href="https://github.com/faismln14-svg"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    github.com/faismln14-svg
+                                </a>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <div class="form-group">
-                        <label for="email">Alamat Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="nama@email.com"
-                            maxlength="254"
-                            required
-                        >
-                    </div>
+                </section>
 
-                    <div class="form-group">
-                        <label for="subject">Subjek</label>
-                        <input
-                            type="text"
-                            id="subject"
-                            name="subject"
-                            placeholder="Subjek pesan"
-                            minlength="2"
-                            maxlength="150"
-                            required
-                        >
-                    </div>
+                <!-- CONTACT FORM -->
+                <section class="contact-form-card">
 
-                    <div class="form-group">
-                        <label for="message">Pesan</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            placeholder="Tuliskan pesan Anda..."
-                            minlength="10"
-                            maxlength="5000"
-                            required
-                        ></textarea>
-                    </div>
+                    <p class="eyebrow">SEND A MESSAGE</p>
 
-                    <!-- Honeypot anti-spam -->
-                    <div style="position:absolute;left:-9999px;" aria-hidden="true">
-                        <label for="website">Website</label>
-                        <input
-                            type="text"
-                            id="website"
-                            name="website"
-                            tabindex="-1"
-                            autocomplete="off"
-                        >
-                    </div>
+                    <h2>Send Me a Message</h2>
 
-                    <button
-                        type="submit"
-                        class="contact-submit"
-                    >
-                        Kirim Pesan
-                    </button>
+                    <p>
+                        Isi formulir berikut untuk mengirimkan pesan.
+                        Saya akan menghubungi kamu kembali.
+                    </p>
 
-                    <p id="status" role="status" aria-live="polite"></p>
+                    <form id="contactForm" class="contact-form">
 
-                </form>
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Masukkan nama lengkap"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Alamat Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                autocomplete="email"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="Masukkan subjek pesan"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Tuliskan pesan kamu di sini..."
+                                required></textarea>
+                        </div>
+
+                        <!-- Honeypot anti-spam -->
+                        <div class="honeypot" aria-hidden="true">
+                            <label for="website">Jangan isi kolom ini</label>
+                            <input
+                                type="text"
+                                id="website"
+                                name="website"
+                                tabindex="-1"
+                                autocomplete="off">
+                        </div>
+
+                        <div id="status" aria-live="polite"></div>
+
+                        <button
+                            type="submit"
+                            class="contact-submit">
+                            Kirim Pesan →
+                        </button>
+
+                    </form>
+
+                </section>
+
             </div>
 
         </section>
-
-        <a href="home.html" class="back-home">
-            ← Kembali ke Home
-        </a>
 
     </main>
 
-    <footer>
-        <p>
-            © <span id="currentYear"></span>
-            M. Fais Maulana. All Rights Reserved.
-        </p>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="wrap">
+            <p>© 2026 M. Fais Maulana. All Rights Reserved.</p>
+            <p>Learn • Grow • Develop</p>
+        </div>
     </footer>
 
-    <!-- SUPABASE CONFIG HARUS DIPANGGIL SEBELUM SCRIPT.JS -->
+    <!-- SUPABASE CONFIGURATION -->
     <script src="supabase-config.js"></script>
+
+    <!-- WEBSITE SCRIPT -->
     <script src="script.js"></script>
 
 </body>
