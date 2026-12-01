@@ -67,7 +67,9 @@ if (themeBtn) {
 
         try {
             localStorage.setItem("theme", newTheme);
-        } catch (error) {}
+        } catch (error) {
+            // Tema tetap berfungsi tanpa penyimpanan.
+        }
 
         updateThemeIcon();
     });
@@ -151,7 +153,7 @@ filterButtons.forEach(button => {
 });
 
 // ========================================
-// CONTACT FORM - SUPABASE + RESEND
+// CONTACT FORM - SUPABASE EDGE FUNCTION
 // ========================================
 
 const contactForm =
@@ -161,99 +163,91 @@ const contactForm =
 const statusElement = document.getElementById("status");
 
 if (contactForm && statusElement) {
-
-    contactForm.addEventListener("submit", async event => {
+    contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const formData = new FormData(contactForm);
+        const name =
+            document.getElementById("name")?.value.trim() || "";
 
-        const name = String(formData.get("name") || "").trim();
-        const email = String(formData.get("email") || "").trim();
-        const subject = String(
-            formData.get("subject") || "Pesan dari portofolio FAIS"
-        ).trim();
-        const message = String(formData.get("message") || "").trim();
-        const website = String(formData.get("website") || "").trim();
+        const email =
+            document.getElementById("email")?.value.trim() || "";
 
-        if (!name || !email || !message) {
+        const subject =
+            document.getElementById("subject")?.value.trim() || "";
+
+        const message =
+            document.getElementById("message")?.value.trim() || "";
+
+        if (!name || !email || !subject || !message) {
             statusElement.textContent =
-                "Mohon lengkapi nama, email, dan pesan.";
+                "Mohon lengkapi semua kolom.";
             return;
         }
 
-        // Konfigurasi dari supabase-config.js
-        const supabaseUrl = window.SUPABASE_URL;
-        const supabaseKey = window.SUPABASE_ANON_KEY;
-
-        if (!supabaseUrl || !supabaseKey) {
+        if (
+            typeof SUPABASE_URL === "undefined" ||
+            typeof SUPABASE_ANON_KEY === "undefined" ||
+            !SUPABASE_ANON_KEY ||
+            SUPABASE_ANON_KEY === "GANTI_DENGAN_ANON_PUBLIC_KEY_SUPABASE"
+        ) {
             statusElement.textContent =
-                "Konfigurasi Supabase belum ditemukan. Silakan hubungi pemilik website.";
-            console.error("SUPABASE_URL atau SUPABASE_ANON_KEY tidak ditemukan.");
+                "Konfigurasi Supabase belum lengkap.";
             return;
         }
 
-        const submitButton =
-            contactForm.querySelector('[type="submit"]');
-
-        const originalButtonText = submitButton
-            ? submitButton.textContent
-            : "";
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
 
         if (submitButton) {
             submitButton.disabled = true;
-            submitButton.textContent = "Mengirim...";
         }
 
         statusElement.textContent = "Sedang mengirim pesan...";
 
         try {
             const response = await fetch(
-                `${supabaseUrl.replace(/\/+$/, "")}/functions/v1/contact-message`,
+                `${SUPABASE_URL}/functions/v1/contact-message`,
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
-                        "apikey": supabaseKey
+                        "apikey": SUPABASE_ANON_KEY,
+                        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
                     },
                     body: JSON.stringify({
-                        name,
-                        email,
-                        subject,
-                        message,
-                        website
+                        name: name,
+                        email: email,
+                        subject: subject,
+                        message: message,
+                        website: ""
                     })
                 }
             );
 
-            const result = await response.json().catch(() => ({}));
+            const result = await response.json();
 
             if (!response.ok || !result.success) {
                 throw new Error(
-                    result.error || "Pesan gagal dikirim. Silakan coba lagi."
+                    result.error || "Pesan gagal dikirim."
                 );
             }
 
+            statusElement.textContent =
+                "Pesan berhasil dikirim! Terima kasih telah menghubungi saya.";
+
             contactForm.reset();
 
-            if (result.notificationSent) {
-                statusElement.textContent =
-                    "Pesan berhasil dikirim! Terima kasih telah menghubungi saya. 💚";
-            } else {
-                statusElement.textContent =
-                    "Pesan berhasil disimpan, tetapi notifikasi email belum terkirim.";
-            }
-
         } catch (error) {
-            console.error("Contact form error:", error);
+            console.error("Contact Form Error:", error);
 
             statusElement.textContent =
                 error.message ||
-                "Terjadi kesalahan. Silakan coba beberapa saat lagi.";
+                "Terjadi kesalahan. Silakan coba kembali.";
 
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
-                submitButton.textContent = originalButtonText;
             }
         }
     });
@@ -269,8 +263,11 @@ const certificateDialog = document.querySelector("dialog");
 certificateButtons.forEach(button => {
     button.addEventListener("click", () => {
         if (certificateDialog) {
-            const title = certificateDialog.querySelector("h3");
-            const description = certificateDialog.querySelector("p");
+            const title =
+                certificateDialog.querySelector("h3");
+
+            const description =
+                certificateDialog.querySelector("p");
 
             if (title) {
                 title.textContent =
