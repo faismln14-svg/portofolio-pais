@@ -38,6 +38,11 @@ button {
   font-weight: bold;
 }
 
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
 .logout {
   background: transparent;
   color: white;
@@ -115,7 +120,6 @@ button {
 }
 
 .field { margin-bottom: 15px; }
-
 .field.full { grid-column: 1 / -1; }
 
 label {
@@ -125,13 +129,14 @@ label {
   margin-bottom: 7px;
 }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   padding: 12px;
   border: 1px solid #d5e5d9;
   border-radius: 8px;
   font-size: 14px;
   color: #183b27;
+  background: white;
 }
 
 textarea {
@@ -139,7 +144,7 @@ textarea {
   resize: vertical;
 }
 
-input:focus, textarea:focus {
+input:focus, textarea:focus, select:focus {
   outline: 2px solid #86efac;
   border-color: #15803d;
 }
@@ -154,6 +159,11 @@ input:focus, textarea:focus {
 .back {
   background: #e5f8e9;
   color: #166534;
+}
+
+.danger {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .status {
@@ -174,6 +184,70 @@ input:focus, textarea:focus {
   display: none;
 }
 
+.experience-item {
+  border: 1px solid #d5e5d9;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #fbfffc;
+}
+
+.experience-item h3 {
+  margin-bottom: 7px;
+}
+
+.experience-item p {
+  color: #647568;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.experience-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.experience-actions button {
+  padding: 9px 13px;
+}
+
+.badge {
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.empty {
+  padding: 20px;
+  border: 1px dashed #a7c9b0;
+  border-radius: 10px;
+  color: #718076;
+  text-align: center;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0 16px;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.checkbox-row label {
+  margin: 0;
+}
+
 footer {
   text-align: center;
   padding: 30px;
@@ -185,6 +259,7 @@ footer {
   header { padding: 18px 20px; }
   .form-grid { grid-template-columns: 1fr; }
   .field.full { grid-column: auto; }
+  .panel { padding: 18px; }
 }
 </style>
 </head>
@@ -230,7 +305,7 @@ footer {
       <div class="icon">💼</div>
       <h3>Pengalaman</h3>
       <p>Kelola pengalaman kerja dan pendidikan.</p>
-      <button class="primary" onclick="comingSoon('Pengalaman')">Kelola Pengalaman</button>
+      <button class="primary" onclick="openExperiences()">Kelola Pengalaman</button>
     </div>
 
     <div class="card">
@@ -248,6 +323,8 @@ footer {
     </div>
 
   </section>
+
+  <!-- PANEL PROFIL -->
 
   <section class="panel" id="profilePanel">
 
@@ -268,8 +345,7 @@ footer {
 
         <div class="field">
           <label>Jabatan / Profesi</label>
-          <input id="headline"
-            value="Warehouse Administrator & Aspiring IT Support">
+          <input id="headline" value="Warehouse Administrator & Aspiring IT Support">
         </div>
 
         <div class="field">
@@ -279,8 +355,7 @@ footer {
 
         <div class="field">
           <label>Email</label>
-          <input id="email" type="email"
-            value="faismln14@gmail.com">
+          <input id="email" type="email" value="faismln14@gmail.com">
         </div>
 
         <div class="field">
@@ -290,20 +365,17 @@ footer {
 
         <div class="field">
           <label>Link LinkedIn</label>
-          <input id="linkedin_url"
-            value="https://www.linkedin.com/in/muhammad-fais-maulana">
+          <input id="linkedin_url" value="https://www.linkedin.com/in/muhammad-fais-maulana">
         </div>
 
         <div class="field full">
           <label>Link GitHub</label>
-          <input id="github_url"
-            value="https://github.com/faismln14-svg">
+          <input id="github_url" value="https://github.com/faismln14-svg">
         </div>
 
         <div class="field full">
           <label>Link Portfolio</label>
-          <input id="portfolio_url"
-            value="https://portofolio-pais.vercel.app/">
+          <input id="portfolio_url" value="https://portofolio-pais.vercel.app/">
         </div>
 
         <div class="field full">
@@ -321,12 +393,8 @@ footer {
       </div>
 
       <div class="actions">
-        <button type="submit" class="primary" id="saveButton">
-          Simpan Profil
-        </button>
-        <button type="button" class="back" onclick="closeProfile()">
-          Tutup
-        </button>
+        <button type="submit" class="primary" id="saveButton">Simpan Profil</button>
+        <button type="button" class="back" onclick="closeProfile()">Tutup</button>
       </div>
 
       <p class="status" id="profileStatus" role="status"></p>
@@ -334,10 +402,106 @@ footer {
     </form>
   </section>
 
+  <!-- PANEL PENGALAMAN -->
+
+  <section class="panel" id="experiencePanel">
+
+    <h2>Kelola Pengalaman Kerja</h2>
+    <p class="help">
+      Tambahkan, edit, atau hapus pengalaman kerja yang tersimpan di Supabase.
+    </p>
+
+    <button class="primary" type="button" onclick="showExperienceForm()">
+      + Tambah Pengalaman
+    </button>
+
+    <div id="experienceFormArea" style="display:none; margin-top:25px;">
+
+      <h3 id="experienceFormTitle">Tambah Pengalaman</h3>
+
+      <form id="experienceForm">
+
+        <input type="hidden" id="experienceId">
+
+        <div class="form-grid" style="margin-top:18px;">
+
+          <div class="field">
+            <label>Jabatan / Posisi</label>
+            <input id="exp_title" required placeholder="Contoh: Warehouse Administrator">
+          </div>
+
+          <div class="field">
+            <label>Nama Perusahaan / Institusi</label>
+            <input id="exp_organization" required placeholder="Nama perusahaan">
+          </div>
+
+          <div class="field">
+            <label>Jenis Pengalaman</label>
+            <input id="exp_type" value="Work Experience" required>
+          </div>
+
+          <div class="field">
+            <label>Urutan Tampilan</label>
+            <input id="exp_sort_order" type="number" value="1" min="0">
+          </div>
+
+          <div class="field">
+            <label>Tanggal Mulai</label>
+            <input id="exp_start_date" type="date" required>
+          </div>
+
+          <div class="field">
+            <label>Tanggal Selesai</label>
+            <input id="exp_end_date" type="date">
+          </div>
+
+          <div class="field full">
+            <label>Deskripsi Pengalaman</label>
+            <textarea id="exp_description" placeholder="Jelaskan tanggung jawab atau pengalaman kerja..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="exp_is_current">
+          <label for="exp_is_current">Saya masih bekerja di posisi ini</label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="exp_is_published" checked>
+          <label for="exp_is_published">Tampilkan pengalaman ini</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="expSaveButton">Simpan Pengalaman</button>
+          <button type="button" class="back" onclick="cancelExperienceForm()">Batal</button>
+        </div>
+
+        <p class="status" id="experienceFormStatus" role="status"></p>
+
+      </form>
+    </div>
+
+    <hr style="border:0;border-top:1px solid #d5e5d9;margin:25px 0;">
+
+    <h3 style="margin-bottom:15px;">Daftar Pengalaman</h3>
+
+    <div id="experienceList">
+      <p class="help">Sedang mengambil data pengalaman...</p>
+    </div>
+
+    <p class="status" id="experienceStatus" role="status"></p>
+
+    <div class="actions">
+      <button type="button" class="back" onclick="closeExperiences()">Tutup</button>
+    </div>
+
+  </section>
+
   <section class="panel active" id="infoPanel">
     <strong>Informasi Dashboard</strong>
     <p class="help" style="margin-top:8px">
-      Pilih menu Profil Saya untuk mulai mengelola informasi portfolio.
+      Pilih menu yang ingin kamu kelola.
     </p>
   </section>
 
@@ -372,9 +536,15 @@ async function checkLogin() {
   return true;
 }
 
+function comingSoon(name) {
+  alert("Fitur " + name + " akan kita aktifkan pada tahap berikutnya.");
+}
+
+/* PROFIL */
+
 async function openProfile() {
+  hideAllPanels();
   document.getElementById("profilePanel").classList.add("active");
-  document.getElementById("infoPanel").classList.remove("active");
 
   document.getElementById("profileStatus").textContent =
     "Sedang mengambil data profil...";
@@ -391,10 +561,6 @@ function closeProfile() {
   document.getElementById("infoPanel").classList.add("active");
 }
 
-function comingSoon(name) {
-  alert("Fitur " + name + " akan kita aktifkan pada tahap berikutnya.");
-}
-
 async function loadProfile() {
   const { data, error } = await client
     .from("profiles")
@@ -404,17 +570,13 @@ async function loadProfile() {
     .maybeSingle();
 
   if (error) {
-    document.getElementById("profileStatus").textContent =
-      "Gagal mengambil data: " + error.message;
-    document.getElementById("profileStatus").className = "status error";
+    setStatus("profileStatus", "Gagal mengambil data: " + error.message, "error");
     return;
   }
 
   if (!data) {
     profileId = null;
-    document.getElementById("profileStatus").textContent =
-      "Belum ada data profil tersimpan. Silakan isi formulir lalu tekan Simpan Profil.";
-    document.getElementById("profileStatus").className = "status";
+    setStatus("profileStatus", "Belum ada data profil tersimpan.", "");
     return;
   }
 
@@ -430,21 +592,15 @@ async function loadProfile() {
   });
 
   updatePhotoPreview();
-
-  document.getElementById("profileStatus").textContent =
-    "Data profil berhasil dimuat.";
-  document.getElementById("profileStatus").className = "status success";
+  setStatus("profileStatus", "Data profil berhasil dimuat.", "success");
 }
 
 async function saveProfile(event) {
   event.preventDefault();
 
   const button = document.getElementById("saveButton");
-  const status = document.getElementById("profileStatus");
-
   button.disabled = true;
   button.textContent = "Menyimpan...";
-  status.textContent = "";
 
   const profileData = {
     full_name: document.getElementById("full_name").value.trim(),
@@ -476,15 +632,10 @@ async function saveProfile(event) {
   }
 
   if (result.error) {
-    status.textContent = "Gagal menyimpan: " + result.error.message;
-    status.className = "status error";
+    setStatus("profileStatus", "Gagal menyimpan: " + result.error.message, "error");
   } else {
-    if (!profileId && result.data) {
-      profileId = result.data.id;
-    }
-
-    status.textContent = "Profil berhasil disimpan ke Supabase!";
-    status.className = "status success";
+    if (!profileId && result.data) profileId = result.data.id;
+    setStatus("profileStatus", "Profil berhasil disimpan ke Supabase!", "success");
   }
 
   button.disabled = false;
@@ -504,11 +655,250 @@ function updatePhotoPreview() {
   }
 }
 
+/* PENGALAMAN */
+
+async function openExperiences() {
+  hideAllPanels();
+  document.getElementById("experiencePanel").classList.add("active");
+  document.getElementById("experienceList").innerHTML =
+    '<p class="help">Sedang mengambil data pengalaman...</p>';
+
+  await loadExperiences();
+
+  document.getElementById("experiencePanel").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function closeExperiences() {
+  document.getElementById("experiencePanel").classList.remove("active");
+  document.getElementById("infoPanel").classList.add("active");
+  cancelExperienceForm();
+}
+
+function showExperienceForm() {
+  resetExperienceForm();
+
+  document.getElementById("experienceFormTitle").textContent =
+    "Tambah Pengalaman";
+
+  document.getElementById("experienceFormArea").style.display = "block";
+  document.getElementById("experienceFormArea").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function cancelExperienceForm() {
+  document.getElementById("experienceFormArea").style.display = "none";
+  resetExperienceForm();
+}
+
+function resetExperienceForm() {
+  document.getElementById("experienceForm").reset();
+  document.getElementById("experienceId").value = "";
+  document.getElementById("exp_type").value = "Work Experience";
+  document.getElementById("exp_sort_order").value = "1";
+  document.getElementById("exp_is_published").checked = true;
+  document.getElementById("expSaveButton").textContent = "Simpan Pengalaman";
+  document.getElementById("expSaveButton").disabled = false;
+  document.getElementById("experienceFormStatus").textContent = "";
+}
+
+async function loadExperiences() {
+  const list = document.getElementById("experienceList");
+
+  const { data, error } = await client
+    .from("experiences")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("start_date", { ascending: false });
+
+  if (error) {
+    list.innerHTML = '<div class="empty">Gagal mengambil data pengalaman.</div>';
+    setStatus("experienceStatus", error.message, "error");
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = '<div class="empty">Belum ada pengalaman kerja tersimpan.</div>';
+    return;
+  }
+
+  list.innerHTML = data.map(function(item) {
+    const start = formatYear(item.start_date);
+    const end = item.is_current ? "Sekarang" : formatYear(item.end_date);
+    const period = start + " - " + (end || "Tidak dicantumkan");
+    const description = escapeHTML(item.description || "Belum ada deskripsi.");
+    const status = item.is_published
+      ? '<span class="badge">Dipublikasikan</span>'
+      : '<span class="badge" style="background:#f3f4f6;color:#4b5563">Disembunyikan</span>';
+
+    return `
+      <article class="experience-item">
+        <h3>${escapeHTML(item.title)}</h3>
+        <p><strong>${escapeHTML(item.organization)}</strong></p>
+        <p>${escapeHTML(item.experience_type || "Pengalaman")} · ${period}</p>
+        <p>${description}</p>
+        ${status}
+        <div class="experience-actions">
+          <button type="button" class="primary"
+            onclick="editExperience('${item.id}')">Edit</button>
+          <button type="button" class="danger"
+            onclick="deleteExperience('${item.id}')">Hapus</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  setStatus("experienceStatus", data.length + " data pengalaman ditemukan.", "success");
+}
+
+async function saveExperience(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("expSaveButton");
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+
+  const isCurrent = document.getElementById("exp_is_current").checked;
+  const experienceId = document.getElementById("experienceId").value;
+
+  const experienceData = {
+    title: document.getElementById("exp_title").value.trim(),
+    organization: document.getElementById("exp_organization").value.trim(),
+    experience_type: document.getElementById("exp_type").value.trim(),
+    start_date: document.getElementById("exp_start_date").value,
+    end_date: isCurrent ? null : (document.getElementById("exp_end_date").value || null),
+    is_current: isCurrent,
+    description: document.getElementById("exp_description").value.trim(),
+    sort_order: Number(document.getElementById("exp_sort_order").value) || 0,
+    is_published: document.getElementById("exp_is_published").checked,
+    updated_at: new Date().toISOString()
+  };
+
+  let result;
+
+  if (experienceId) {
+    result = await client
+      .from("experiences")
+      .update(experienceData)
+      .eq("id", experienceId);
+  } else {
+    result = await client
+      .from("experiences")
+      .insert(experienceData);
+  }
+
+  if (result.error) {
+    setStatus("experienceFormStatus", "Gagal menyimpan: " + result.error.message, "error");
+    button.disabled = false;
+    button.textContent = "Simpan Pengalaman";
+    return;
+  }
+
+  setStatus("experienceFormStatus", "Pengalaman berhasil disimpan!", "success");
+  cancelExperienceForm();
+  await loadExperiences();
+}
+
+async function editExperience(id) {
+  const { data, error } = await client
+    .from("experiences")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    setStatus("experienceStatus", "Gagal membuka data: " + error.message, "error");
+    return;
+  }
+
+  document.getElementById("experienceId").value = data.id;
+  document.getElementById("exp_title").value = data.title || "";
+  document.getElementById("exp_organization").value = data.organization || "";
+  document.getElementById("exp_type").value = data.experience_type || "Work Experience";
+  document.getElementById("exp_start_date").value = data.start_date || "";
+  document.getElementById("exp_end_date").value = data.end_date || "";
+  document.getElementById("exp_is_current").checked = !!data.is_current;
+  document.getElementById("exp_description").value = data.description || "";
+  document.getElementById("exp_sort_order").value = data.sort_order ?? 0;
+  document.getElementById("exp_is_published").checked = !!data.is_published;
+
+  document.getElementById("experienceFormTitle").textContent = "Edit Pengalaman";
+  document.getElementById("expSaveButton").textContent = "Simpan Perubahan";
+  document.getElementById("experienceFormArea").style.display = "block";
+
+  document.getElementById("experienceFormArea").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+async function deleteExperience(id) {
+  const confirmed = confirm("Yakin ingin menghapus pengalaman ini?");
+  if (!confirmed) return;
+
+  const { error } = await client
+    .from("experiences")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    setStatus("experienceStatus", "Gagal menghapus: " + error.message, "error");
+    return;
+  }
+
+  setStatus("experienceStatus", "Pengalaman berhasil dihapus.", "success");
+  await loadExperiences();
+}
+
+function formatYear(dateValue) {
+  if (!dateValue) return "";
+  return String(dateValue).slice(0, 4);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+/* UTILITAS */
+
+function hideAllPanels() {
+  document.querySelectorAll(".panel").forEach(function(panel) {
+    panel.classList.remove("active");
+  });
+}
+
+function setStatus(id, message, type) {
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.className = "status " + (type || "");
+}
+
+/* EVENT */
+
 document.getElementById("profileForm")
   .addEventListener("submit", saveProfile);
 
+document.getElementById("experienceForm")
+  .addEventListener("submit", saveExperience);
+
 document.getElementById("photo_path")
   .addEventListener("input", updatePhotoPreview);
+
+document.getElementById("exp_is_current")
+  .addEventListener("change", function() {
+    const endDate = document.getElementById("exp_end_date");
+    endDate.disabled = this.checked;
+    if (this.checked) endDate.value = "";
+  });
 
 document.getElementById("logoutButton")
   .addEventListener("click", async function() {
