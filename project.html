@@ -9,285 +9,155 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        :root {
-            --pg-green: #15803d;
-            --pg-dark: #14532d;
-            --pg-light: #e8f7ec;
-            --pg-soft: #f0fdf4;
-            --pg-muted: #647568;
-            --pg-border: #dce8df;
+        .project-page {
+            padding-bottom: 70px;
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg, #f8fcf9);
-            color: var(--ink, #14251a);
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        .pg-wrap {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
-
-        /* HEADER */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255,255,255,.97);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--pg-border);
-        }
-
-        header .wrap {
-            min-height: 76px;
-            width: min(1160px, 90%);
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .logo {
-            color: var(--pg-dark);
-            font-size: 27px;
-            font-weight: 850;
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: #86efac;
-        }
-
-        header nav {
-            display: flex;
-            align-items: center;
-            gap: 27px;
-        }
-
-        header nav a {
-            color: #526356;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        header nav a:hover,
-        header nav a.active {
-            color: var(--pg-green);
-        }
-
-        .icon-btn {
-            border: 1px solid var(--pg-border);
-            background: white;
-            color: var(--pg-dark);
-            border-radius: 9px;
-            width: 38px;
-            height: 38px;
-            cursor: pointer;
-        }
-
-        /* INTRO */
-
-        .page-intro {
-            padding: 85px 0 50px;
+        .project-intro {
+            padding: 75px 0 45px;
             text-align: center;
         }
 
-        .eyebrow {
-            color: var(--pg-green);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 14px;
-        }
-
-        .page-intro h1 {
-            font-size: clamp(40px, 6vw, 64px);
-            line-height: 1.1;
+        .project-intro h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin: 0 0 15px;
             letter-spacing: -2px;
-            margin: 0 0 18px;
         }
 
-        .page-intro h1 span {
-            color: var(--pg-green);
+        .project-intro h1 span {
+            color: var(--accent);
         }
 
-        .page-intro > p:last-child {
-            max-width: 670px;
+        .project-intro > p:last-child {
+            max-width: 680px;
             margin: auto;
-            color: var(--pg-muted);
-            font-size: 15px;
+            color: var(--muted);
             line-height: 1.9;
         }
 
-        /* FEATURED PROJECT */
-
-        .featured-section {
-            padding: 20px 0 65px;
-        }
-
-        .featured-card {
+        .project-featured {
             overflow: hidden;
-            background: var(--card, white);
-            border: 1px solid var(--pg-border);
+            border: 1px solid var(--line);
             border-radius: 22px;
-            box-shadow: 0 18px 45px rgba(21,128,61,.07);
+            background: var(--card);
+            box-shadow: var(--shadow);
         }
 
-        .featured-banner {
-            padding: 45px 25px;
+        .project-banner {
+            padding: 48px 25px;
             text-align: center;
             color: white;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(187,247,208,.2), transparent 30%),
-                linear-gradient(135deg, #14532d, #15803d 60%, #22c55e);
+            background: linear-gradient(135deg, #14532d, #15803d, #22c55e);
         }
 
-        .banner-label {
+        .project-banner .banner-label {
             display: inline-block;
             padding: 8px 14px;
-            border: 1px solid rgba(255,255,255,.4);
+            border: 1px solid rgba(255,255,255,.45);
             border-radius: 30px;
             font-size: 10px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
         }
 
-        .banner-icon {
-            font-size: 60px;
-            margin: 17px 0 8px;
+        .project-banner .banner-icon {
+            margin: 18px 0 8px;
+            font-size: 58px;
         }
 
-        .featured-banner h2 {
-            font-size: clamp(27px, 4vw, 42px);
+        .project-banner h2 {
             margin: 0 0 10px;
-            letter-spacing: -1px;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
         }
 
-        .featured-banner p {
-            color: #dcfce7;
-            font-size: 14px;
+        .project-banner p {
             margin: 0;
+            color: #dcfce7;
         }
 
-        .featured-body {
+        .project-body {
             padding: 32px;
         }
 
-        .featured-heading {
+        .project-title-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
             flex-wrap: wrap;
-            margin-bottom: 17px;
+            gap: 15px;
+            margin-bottom: 18px;
         }
 
-        .featured-heading h2 {
-            font-size: 23px;
+        .project-title-row h2 {
             margin: 0;
+            font-size: 1.4rem;
         }
 
-        .status-label {
-            background: var(--pg-light);
-            color: var(--pg-dark);
-            border-radius: 30px;
+        .project-status {
             padding: 8px 13px;
+            border-radius: 30px;
+            background: var(--accent-light);
+            color: var(--accent-strong);
             font-size: 10px;
             font-weight: 800;
         }
 
-        .description {
-            color: var(--pg-muted);
-            font-size: 14px;
+        .project-description {
+            color: var(--muted);
+            font-size: .92rem;
             line-height: 1.95;
-            margin-bottom: 22px;
         }
 
-        .tags {
+        .project-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 9px;
-            margin-bottom: 25px;
+            margin: 22px 0;
         }
 
-        .tags span {
+        .project-tags span {
             padding: 8px 13px;
-            background: var(--pg-light);
-            color: var(--pg-dark);
             border-radius: 30px;
+            background: var(--accent-light);
+            color: var(--accent-strong);
             font-size: 11px;
             font-weight: 700;
         }
 
-        .actions {
+        .project-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 20px;
-            border-radius: 10px;
-            background: var(--pg-green);
-            color: white;
-            font-size: 13px;
-            font-weight: 700;
-            transition: .2s;
+        .project-disclaimer {
+            margin-top: 25px;
+            padding: 17px;
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--muted);
+            font-size: .82rem;
+            line-height: 1.8;
         }
 
-        .btn:hover {
-            background: var(--pg-dark);
-            transform: translateY(-2px);
+        .project-demo-section {
+            margin-top: 70px;
+            padding: 65px 0;
+            background: var(--bg);
         }
 
-        .btn.ghost {
-            background: transparent;
-            color: var(--pg-dark);
-            border: 1px solid var(--pg-border);
+        .project-section-heading {
+            margin-bottom: 25px;
         }
 
-        .btn.ghost:hover {
-            background: var(--pg-light);
-        }
-
-        /* LIVE DEMO */
-
-        .demo-section {
-            padding: 65px 0 80px;
-            background: var(--pg-soft);
-        }
-
-        .section-heading {
-            margin-bottom: 28px;
-        }
-
-        .section-heading h2 {
-            font-size: clamp(27px, 4vw, 37px);
-            letter-spacing: -1px;
+        .project-section-heading h2 {
             margin: 0 0 12px;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
         }
 
-        .section-heading p {
-            color: var(--pg-muted);
-            font-size: 14px;
+        .project-section-heading > p:last-child {
+            color: var(--muted);
             line-height: 1.8;
         }
 
@@ -295,33 +165,31 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
             flex-wrap: wrap;
+            gap: 15px;
             margin-bottom: 17px;
-            padding: 17px 19px;
-            background: white;
-            border: 1px solid var(--pg-border);
+            padding: 18px;
+            border: 1px solid var(--line);
             border-radius: 13px;
+            background: var(--card);
         }
 
         .demo-info strong {
             display: block;
-            font-size: 14px;
             margin-bottom: 5px;
         }
 
         .demo-info small {
-            color: var(--pg-muted);
-            font-size: 11px;
+            color: var(--muted);
             line-height: 1.7;
         }
 
         .demo-frame {
-            background: white;
-            border: 1px solid var(--pg-border);
-            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(21,128,61,.08);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: var(--card);
+            box-shadow: var(--shadow);
         }
 
         .demo-frame iframe {
@@ -333,24 +201,21 @@
         }
 
         .demo-caption {
-            padding: 13px 17px;
-            background: white;
-            border-top: 1px solid var(--pg-border);
-            color: var(--pg-muted);
-            font-size: 11px;
+            padding: 14px 17px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .78rem;
             line-height: 1.7;
         }
 
-        /* FEATURES */
-
-        .features-section {
-            padding: 80px 0;
+        .project-features {
+            padding-top: 75px;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .feature-item {
@@ -358,161 +223,112 @@
             align-items: flex-start;
             gap: 14px;
             padding: 21px;
-            background: var(--card, white);
-            border: 1px solid var(--pg-border);
+            border: 1px solid var(--line);
             border-radius: 14px;
+            background: var(--card);
             transition: .2s;
         }
 
         .feature-item:hover {
-            border-color: #86efac;
+            border-color: var(--accent);
             transform: translateY(-3px);
         }
 
         .feature-icon {
-            width: 43px;
-            height: 43px;
-            min-width: 43px;
             display: grid;
             place-items: center;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
             border-radius: 12px;
-            background: var(--pg-light);
+            background: var(--accent-light);
             font-size: 20px;
         }
 
         .feature-item h3 {
-            font-size: 15px;
             margin: 2px 0 7px;
+            font-size: .98rem;
         }
 
         .feature-item p {
-            color: var(--pg-muted);
-            font-size: 12px;
-            line-height: 1.8;
             margin: 0;
+            color: var(--muted);
+            font-size: .82rem;
+            line-height: 1.8;
         }
 
-        /* TECHNOLOGY */
-
         .technology-section {
-            padding: 70px 0;
-            background: var(--pg-soft);
+            margin-top: 75px;
+            padding: 65px 0;
+            background: var(--bg);
         }
 
         .technology-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 15px;
         }
 
         .technology-card {
             padding: 23px 15px;
             text-align: center;
-            background: white;
-            border: 1px solid var(--pg-border);
+            border: 1px solid var(--line);
             border-radius: 14px;
+            background: var(--card);
         }
 
         .technology-card div {
-            font-size: 30px;
             margin-bottom: 12px;
+            font-size: 30px;
         }
 
         .technology-card h3 {
-            font-size: 13px;
             margin: 0;
+            font-size: .9rem;
         }
 
-        /* DISCLAIMER */
-
-        .disclaimer {
-            margin-top: 22px;
-            padding: 17px;
-            background: var(--pg-soft);
-            border-left: 3px solid var(--pg-green);
-            color: var(--pg-muted);
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        /* CONTACT */
-
-        .contact-cta {
-            margin: 75px auto;
-            padding: 55px 25px;
-            border-radius: 22px;
+        .project-cta {
+            margin-top: 75px;
+            padding: 50px 25px;
+            border-radius: 20px;
             text-align: center;
-            background: linear-gradient(135deg, #14532d, #15803d);
             color: white;
+            background: linear-gradient(135deg, #14532d, #15803d);
         }
 
-        .contact-cta .eyebrow {
+        .project-cta .eyebrow {
             color: #bbf7d0;
         }
 
-        .contact-cta h2 {
-            font-size: clamp(27px, 4vw, 39px);
+        .project-cta h2 {
             margin: 0 0 14px;
+            font-size: clamp(1.7rem, 4vw, 2.4rem);
         }
 
-        .contact-cta p {
-            max-width: 550px;
-            margin: 0 auto 24px;
+        .project-cta p {
+            max-width: 560px;
+            margin: 0 auto 23px;
             color: #dcfce7;
-            font-size: 14px;
             line-height: 1.8;
         }
 
-        .contact-cta .btn {
+        .project-cta .btn {
             background: white;
-            color: var(--pg-dark);
+            color: #14532d;
         }
-
-        footer {
-            border-top: 1px solid var(--pg-border);
-            padding: 25px 0;
-            color: var(--pg-muted);
-            font-size: 12px;
-            text-align: center;
-        }
-
-        /* RESPONSIVE */
 
         @media (max-width: 800px) {
             .technology-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
-            .demo-frame iframe {
-                height: 850px;
-            }
         }
 
         @media (max-width: 600px) {
-            header .wrap {
-                flex-wrap: wrap;
-                padding: 15px 0;
+            .project-intro {
+                padding: 55px 0 35px;
             }
 
-            header nav {
-                order: 3;
-                width: 100%;
-                justify-content: space-between;
-                gap: 8px;
-                overflow-x: auto;
-                padding: 8px 0;
-            }
-
-            header nav a {
-                font-size: 11px;
-                white-space: nowrap;
-            }
-
-            .page-intro {
-                padding: 60px 0 35px;
-            }
-
-            .featured-body {
+            .project-body {
                 padding: 22px;
             }
 
@@ -520,16 +336,12 @@
                 grid-template-columns: 1fr;
             }
 
-            .technology-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
             .demo-frame iframe {
                 height: 780px;
             }
 
-            .contact-cta {
-                padding: 42px 20px;
+            .project-cta {
+                padding: 40px 20px;
             }
         }
     </style>
@@ -537,11 +349,11 @@
 
 <body>
 
-<header>
+<header class="navbar">
     <div class="wrap">
         <a href="home.html" class="logo">FAIS<span>.</span></a>
 
-        <nav>
+        <nav id="navMenu">
             <a href="home.html">Home</a>
             <a href="about.html">About</a>
             <a href="project.html" class="active">Projects</a>
@@ -549,22 +361,19 @@
             <a href="contact.html">Contact</a>
         </nav>
 
-        <div>
-            <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button>
-            <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">◐</button>
+            <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu">☰</button>
         </div>
     </div>
 </header>
 
-<main>
+<main class="project-page">
 
     <!-- INTRO -->
-
-    <section class="pg-wrap page-intro">
+    <section class="wrap project-intro">
         <p class="eyebrow">WHAT I'VE BUILT</p>
-
         <h1>My <span>Projects.</span></h1>
-
         <p>
             Kumpulan proyek dan penerapan pembelajaran saya
             dalam bidang sistem informasi, pengelolaan data,
@@ -572,56 +381,41 @@
         </p>
     </section>
 
-
     <!-- FEATURED PROJECT -->
+    <section class="wrap">
+        <article class="project-featured">
 
-    <section class="pg-wrap featured-section">
-
-        <article class="featured-card">
-
-            <div class="featured-banner">
-                <span class="banner-label">
-                    FEATURED PROJECT · 2026
-                </span>
-
+            <div class="project-banner">
+                <span class="banner-label">FEATURED PROJECT · 2026</span>
                 <div class="banner-icon">📦</div>
-
                 <h2>SIM PERGUDANGAN</h2>
-
-                <p>
-                    Warehouse Management Information System
-                </p>
+                <p>Warehouse Management Information System</p>
             </div>
 
-            <div class="featured-body">
+            <div class="project-body">
 
-                <div class="featured-heading">
+                <div class="project-title-row">
                     <h2>Sistem Informasi Manajemen Pergudangan</h2>
-
-                    <span class="status-label">
-                        PERSONAL PROJECT · SIMULATION
-                    </span>
+                    <span class="project-status">PERSONAL PROJECT · SIMULATION</span>
                 </div>
 
-                <p class="description">
-                    SIM Pergudangan merupakan proyek simulasi
-                    sistem informasi berbasis web yang saya
-                    kembangkan untuk menggambarkan proses
-                    pengelolaan data barang, transaksi barang masuk
-                    dan keluar, pemantauan stok, lokasi gudang,
-                    serta pelaporan operasional.
+                <p class="project-description">
+                    SIM Pergudangan merupakan proyek simulasi sistem
+                    informasi berbasis web yang saya kembangkan untuk
+                    menggambarkan proses pengelolaan data barang,
+                    transaksi barang masuk dan keluar, pemantauan stok,
+                    lokasi gudang, serta pelaporan operasional.
 
                     <br><br>
 
-                    Proyek ini menggabungkan pemahaman proses
-                    administrasi pergudangan dengan pengembangan
-                    aplikasi web menggunakan HTML, CSS, dan
-                    JavaScript. Dalam proses pengembangannya,
-                    saya juga memanfaatkan Hermes AI Agent
+                    Proyek ini menggabungkan pemahaman proses administrasi
+                    pergudangan dengan pengembangan aplikasi web
+                    menggunakan HTML, CSS, dan JavaScript. Dalam proses
+                    pengembangannya, saya juga memanfaatkan Hermes AI Agent
                     sebagai alat bantu.
                 </p>
 
-                <div class="tags">
+                <div class="project-tags">
                     <span>Warehouse Management</span>
                     <span>Inventory Control</span>
                     <span>HTML</span>
@@ -630,29 +424,25 @@
                     <span>Hermes AI Agent</span>
                 </div>
 
-                <div class="actions">
-                    <a href="#live-demo" class="btn">
-                        Try Interactive Demo ↓
-                    </a>
+                <div class="project-actions">
+                    <a href="#live-demo" class="btn">Try Interactive Demo ↓</a>
 
-                    <a
-                        href="sim-pergudangan.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn ghost">
+                    <a href="sim-pergudangan.html"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn ghost">
                         Open Full Screen ↗
                     </a>
 
-                    <a
-                        href="https://github.com/faismln14-svg/sim-pergudangan"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn ghost">
+                    <a href="https://github.com/faismln14-svg/sim-pergudangan"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn ghost">
                         View Source Code ↗
                     </a>
                 </div>
 
-                <div class="disclaimer">
+                <div class="project-disclaimer">
                     <strong>Informasi proyek:</strong>
                     Aplikasi ini merupakan proyek simulasi pribadi,
                     bukan sistem internal perusahaan. Data percobaan
@@ -663,52 +453,41 @@
 
             </div>
         </article>
-
     </section>
 
+    <!-- LIVE DEMO -->
+    <section class="project-demo-section" id="live-demo">
+        <div class="wrap">
 
-    <!-- INTERACTIVE LIVE DEMO -->
-
-    <section class="demo-section" id="live-demo">
-
-        <div class="pg-wrap">
-
-            <div class="section-heading">
+            <div class="project-section-heading">
                 <p class="eyebrow">INTERACTIVE EXPERIENCE</p>
-
                 <h2>Coba SIM Pergudangan Secara Langsung.</h2>
-
                 <p>
-                    Pengunjung dapat mencoba aplikasi simulasi
-                    ini langsung dari halaman portfolio.
-                    Silakan masuk menggunakan akun demo yang tersedia
-                    di halaman login aplikasi.
+                    Pengunjung dapat mencoba aplikasi simulasi ini
+                    langsung dari halaman portfolio. Silakan masuk
+                    menggunakan akun demo yang tersedia di halaman
+                    login aplikasi.
                 </p>
             </div>
 
             <div class="demo-info">
-
                 <div>
                     <strong>🟢 Live Interactive Demo</strong>
-
                     <small>
                         Aplikasi berjalan langsung di dalam halaman ini.
                         Tidak perlu mengunduh aplikasi.
                     </small>
                 </div>
 
-                <a
-                    href="sim-pergudangan.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn">
+                <a href="sim-pergudangan.html"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
                     Buka di Tab Baru ↗
                 </a>
-
             </div>
 
             <div class="demo-frame">
-
                 <iframe
                     src="sim-pergudangan.html"
                     title="Demo Interaktif Sistem Informasi Manajemen Pergudangan"
@@ -721,23 +500,17 @@
                     M. Fais Maulana. Data percobaan disimpan
                     di browser pengunjung masing-masing.
                 </div>
-
             </div>
 
         </div>
-
     </section>
 
+    <!-- FEATURES -->
+    <section class="wrap project-features">
 
-    <!-- SYSTEM FEATURES -->
-
-    <section class="pg-wrap features-section">
-
-        <div class="section-heading">
+        <div class="project-section-heading">
             <p class="eyebrow">SYSTEM FEATURES</p>
-
             <h2>Fitur Utama Sistem</h2>
-
             <p>
                 Beberapa fitur yang tersedia dalam aplikasi
                 simulasi Sistem Informasi Manajemen Pergudangan.
@@ -750,10 +523,7 @@
                 <div class="feature-icon">📦</div>
                 <div>
                     <h3>Data Barang</h3>
-                    <p>
-                        Pengelolaan informasi produk dan data
-                        barang yang tersimpan dalam sistem.
-                    </p>
+                    <p>Pengelolaan informasi produk dan data barang yang tersimpan dalam sistem.</p>
                 </div>
             </article>
 
@@ -761,10 +531,7 @@
                 <div class="feature-icon">📥</div>
                 <div>
                     <h3>Barang Masuk</h3>
-                    <p>
-                        Pencatatan transaksi penerimaan barang
-                        dan penambahan jumlah persediaan.
-                    </p>
+                    <p>Pencatatan transaksi penerimaan barang dan penambahan jumlah persediaan.</p>
                 </div>
             </article>
 
@@ -772,10 +539,7 @@
                 <div class="feature-icon">📤</div>
                 <div>
                     <h3>Barang Keluar</h3>
-                    <p>
-                        Pencatatan transaksi pengeluaran barang
-                        dan perubahan jumlah stok.
-                    </p>
+                    <p>Pencatatan transaksi pengeluaran barang dan perubahan jumlah stok.</p>
                 </div>
             </article>
 
@@ -783,21 +547,15 @@
                 <div class="feature-icon">📍</div>
                 <div>
                     <h3>Lokasi Gudang</h3>
-                    <p>
-                        Pengelolaan informasi lokasi dan
-                        penempatan barang di area gudang.
-                    </p>
+                    <p>Pengelolaan informasi lokasi dan penempatan barang di area gudang.</p>
                 </div>
             </article>
 
             <article class="feature-item">
                 <div class="feature-icon">📋</div>
                 <div>
-                    <h3>Stok & Opname</h3>
-                    <p>
-                        Pemantauan jumlah stok dan pencatatan
-                        pemeriksaan persediaan.
-                    </p>
+                    <h3>Stok &amp; Opname</h3>
+                    <p>Pemantauan jumlah stok dan pencatatan pemeriksaan persediaan.</p>
                 </div>
             </article>
 
@@ -805,21 +563,15 @@
                 <div class="feature-icon">📈</div>
                 <div>
                     <h3>Laporan</h3>
-                    <p>
-                        Penyajian ringkasan dan informasi
-                        aktivitas pergudangan.
-                    </p>
+                    <p>Penyajian ringkasan dan informasi aktivitas pergudangan.</p>
                 </div>
             </article>
 
             <article class="feature-item">
                 <div class="feature-icon">👥</div>
                 <div>
-                    <h3>Pengguna & Pengaturan</h3>
-                    <p>
-                        Pengaturan pengguna dan pengelolaan
-                        fitur untuk kebutuhan simulasi.
-                    </p>
+                    <h3>Pengguna &amp; Pengaturan</h3>
+                    <p>Pengaturan pengguna dan pengelolaan fitur untuk kebutuhan simulasi.</p>
                 </div>
             </article>
 
@@ -827,29 +579,20 @@
                 <div class="feature-icon">📊</div>
                 <div>
                     <h3>Dashboard</h3>
-                    <p>
-                        Ringkasan informasi stok dan transaksi
-                        untuk memantau kondisi gudang.
-                    </p>
+                    <p>Ringkasan informasi stok dan transaksi untuk memantau kondisi gudang.</p>
                 </div>
             </article>
 
         </div>
-
     </section>
 
-
     <!-- TECHNOLOGY -->
-
     <section class="technology-section">
+        <div class="wrap">
 
-        <div class="pg-wrap">
-
-            <div class="section-heading">
+            <div class="project-section-heading">
                 <p class="eyebrow">TECHNOLOGY STACK</p>
-
-                <h2>Tools & Technologies</h2>
-
+                <h2>Tools &amp; Technologies</h2>
                 <p>
                     Teknologi dan alat bantu yang digunakan
                     dalam pengembangan proyek ini.
@@ -879,37 +622,26 @@
                 </article>
 
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- CONTACT -->
-
-    <section class="pg-wrap contact-cta">
-
+    <!-- CONTACT CTA -->
+    <section class="wrap project-cta">
         <p class="eyebrow">LET'S CONNECT</p>
-
         <h2>Interested in My Work?</h2>
-
         <p>
             Saya terbuka untuk berdiskusi, berbagi pengalaman,
             dan terus belajar mengenai pengembangan sistem
             informasi serta teknologi.
         </p>
-
-        <a href="contact.html" class="btn">
-            Contact Me ↗
-        </a>
-
+        <a href="contact.html" class="btn">Contact Me ↗</a>
     </section>
 
 </main>
 
-<footer>
-    <div class="pg-wrap">
-        © 2026 M. Fais Maulana. Built with passion and purpose.
+<footer class="footer">
+    <div class="wrap">
+        <p>© 2026 M. Fais Maulana. Built with passion and purpose.</p>
     </div>
 </footer>
 
