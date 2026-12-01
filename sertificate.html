@@ -10,258 +10,161 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        :root {
-            --green: #15803d;
-            --dark-green: #14532d;
-            --light-green: #dcfce7;
-            --background: #f0fdf4;
-            --card: #ffffff;
-            --text: #183b27;
-            --muted: #647568;
-            --border: #dce8df;
+        .certificate-page {
+            padding-bottom: 75px;
         }
 
-        :root[data-theme="dark"] {
-            --green: #86efac;
-            --dark-green: #bbf7d0;
-            --light-green: #1a3b29;
-            --background: #102016;
-            --card: #1a3022;
-            --text: #ecfdf0;
-            --muted: #a3b8a8;
-            --border: #304a37;
-        }
-
-        * { box-sizing: border-box; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: "Segoe UI", Arial, sans-serif;
-            line-height: 1.7;
-        }
-
-        a { text-decoration: none; }
-
-        .container {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
-
-        /* NAVIGATION */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--card);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-wrap {
-            width: min(1160px, 90%);
-            min-height: 72px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            position: relative;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: 850;
-            color: var(--dark-green);
-        }
-
-        .logo span { color: var(--green); }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .nav-menu a {
-            color: var(--muted);
-            font-size: 14px;
-            font-weight: 600;
-            padding: 9px 12px;
-            border-radius: 25px;
-        }
-
-        .nav-menu a:hover,
-        .nav-menu a.active {
-            color: var(--green);
-            background: var(--light-green);
-        }
-
-        .nav-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .icon-btn {
-            width: 39px;
-            height: 39px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            background: var(--card);
-            color: var(--text);
-            font-size: 17px;
-            cursor: pointer;
-        }
-
-        #menuBtn { display: none; }
-
-        /* HERO */
-        .hero {
+        .certificate-hero {
+            padding: 75px 0 45px;
             text-align: center;
-            padding: 85px 0 55px;
         }
 
-        .eyebrow {
-            color: var(--green);
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 6vw, 60px);
-            line-height: 1.15;
-            letter-spacing: -2px;
+        .certificate-hero h1 {
             margin: 0 0 18px;
+            font-size: clamp(2.3rem, 6vw, 3.8rem);
+            letter-spacing: -2px;
         }
 
-        .hero h1 span { color: var(--green); }
+        .certificate-hero h1 span {
+            color: var(--accent);
+        }
 
-        .hero p {
+        .certificate-hero > p:last-child {
             max-width: 680px;
             margin: auto;
             color: var(--muted);
-            font-size: 15px;
             line-height: 1.9;
         }
 
-        /* SUMMARY */
-        .summary {
+        .certificate-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            gap: 16px;
             margin-bottom: 65px;
         }
 
         .summary-card {
-            padding: 22px;
+            padding: 24px;
             text-align: center;
-            background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--line);
             border-radius: 15px;
+            background: var(--card);
+            box-shadow: var(--shadow);
         }
 
         .summary-card strong {
             display: block;
-            color: var(--green);
-            font-size: 29px;
+            margin-bottom: 5px;
+            color: var(--accent);
+            font-size: 2rem;
         }
 
         .summary-card span {
             color: var(--muted);
-            font-size: 12px;
+            font-size: .82rem;
         }
 
-        /* CERTIFICATES */
-        .certificates { padding-bottom: 85px; }
+        .certificate-section {
+            padding-bottom: 75px;
+        }
 
-        .section-heading { margin-bottom: 30px; }
+        .certificate-heading {
+            margin-bottom: 28px;
+        }
 
-        .section-heading h2 {
-            font-size: clamp(26px, 4vw, 36px);
+        .certificate-heading h2 {
             margin: 0 0 10px;
-            line-height: 1.25;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
         }
 
-        .section-heading p {
+        .certificate-heading > p:last-child {
             color: var(--muted);
-            font-size: 14px;
+            line-height: 1.8;
         }
 
         .cert-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 22px;
         }
 
         .cert-card {
             overflow: hidden;
-            background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--line);
             border-radius: 17px;
+            background: var(--card);
+            box-shadow: var(--shadow);
             transition: .25s;
         }
 
         .cert-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 35px rgba(21, 128, 61, .09);
+            transform: translateY(-4px);
         }
 
         .cert-preview {
-            min-height: 180px;
+            min-height: 185px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
             gap: 12px;
-            background: var(--light-green);
-            color: var(--dark-green);
-            text-align: center;
             padding: 25px;
+            background: var(--accent-light);
+            color: var(--accent-strong);
+            text-align: center;
         }
 
-        .cert-icon { font-size: 48px; }
+        .cert-icon {
+            font-size: 48px;
+        }
 
-        .cert-preview strong { font-size: 14px; }
+        .cert-preview strong {
+            font-size: .9rem;
+        }
 
-        .cert-body { padding: 23px; }
+        .cert-body {
+            padding: 23px;
+        }
 
         .cert-category {
             display: inline-block;
-            background: var(--light-green);
-            color: var(--dark-green);
-            padding: 5px 10px;
+            margin-bottom: 12px;
+            padding: 6px 11px;
             border-radius: 20px;
+            background: var(--accent-light);
+            color: var(--accent-strong);
             font-size: 10px;
             font-weight: 800;
-            margin-bottom: 12px;
         }
 
         .cert-body h3 {
-            font-size: 18px;
-            line-height: 1.4;
             margin: 0 0 10px;
+            font-size: 1.1rem;
+            line-height: 1.5;
         }
 
-        .cert-body p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
+        .cert-body > p {
             margin: 0 0 12px;
+            color: var(--muted);
+            font-size: .85rem;
+            line-height: 1.8;
         }
 
         .cert-info {
-            border-top: 1px solid var(--border);
+            margin-top: 14px;
             padding-top: 12px;
-            margin-top: 12px;
+            border-top: 1px solid var(--line);
         }
 
         .cert-info p {
-            margin: 4px 0;
-            font-size: 12px;
+            margin: 5px 0;
+            color: var(--muted);
+            font-size: .78rem;
+            overflow-wrap: anywhere;
+        }
+
+        .cert-info strong {
+            color: var(--ink);
         }
 
         .cert-actions {
@@ -273,102 +176,77 @@
 
         .cert-btn {
             display: inline-flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             padding: 10px 15px;
-            border-radius: 8px;
-            background: var(--green);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 700;
+            border: 1px solid var(--accent);
+            border-radius: 9px;
+            background: var(--accent);
+            color: white;
+            font-size: .78rem;
+            font-weight: 750;
             transition: .2s;
         }
 
         .cert-btn:hover {
-            opacity: .85;
             transform: translateY(-2px);
+            opacity: .85;
         }
 
         .cert-btn.secondary {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--dark-green);
+            color: var(--accent-strong);
         }
 
         .status-message {
             grid-column: 1 / -1;
             padding: 30px;
-            text-align: center;
-            color: var(--muted);
-            background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--line);
             border-radius: 15px;
+            background: var(--card);
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.8;
         }
 
-        /* CAREER VALUE */
         .career-box {
-            padding: 40px;
-            margin-bottom: 75px;
+            margin-bottom: 70px;
+            padding: 45px 25px;
+            border-radius: 20px;
             background: linear-gradient(135deg, #14532d, #15803d);
             color: white;
-            border-radius: 20px;
             text-align: center;
         }
 
-        .career-box .eyebrow { color: #bbf7d0; }
+        .career-box .eyebrow {
+            color: #bbf7d0;
+        }
 
         .career-box h2 {
-            font-size: 30px;
             margin: 0 0 12px;
+            font-size: clamp(1.7rem, 4vw, 2.2rem);
         }
 
         .career-box p {
             max-width: 650px;
             margin: auto;
             color: #dcfce7;
-            font-size: 14px;
+            font-size: .9rem;
             line-height: 1.9;
         }
 
-        /* FOOTER */
-        footer {
-            padding: 24px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        /* MOBILE */
         @media (max-width: 800px) {
-            .cert-grid { grid-template-columns: 1fr; }
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
-        @media (max-width: 720px) {
-            .nav-wrap { min-height: 65px; }
-
-            #menuBtn { display: block; }
-
-            .nav-menu {
-                display: none;
-                position: absolute;
-                top: 65px;
-                left: -5.5%;
-                right: -5.5%;
-                padding: 15px 5%;
-                background: var(--card);
-                border-bottom: 1px solid var(--border);
-                flex-direction: column;
-                align-items: stretch;
+        @media (max-width: 600px) {
+            .certificate-hero {
+                padding: 55px 0 35px;
             }
 
-            .nav-menu.open { display: flex; }
-
-            .nav-menu a { padding: 11px; }
-
-            .hero { padding: 60px 0 40px; }
-
-            .summary {
+            .certificate-summary {
                 grid-template-columns: 1fr;
                 gap: 10px;
                 margin-bottom: 45px;
@@ -376,19 +254,23 @@
 
             .summary-card {
                 display: flex;
-                justify-content: space-between;
                 align-items: center;
+                justify-content: space-between;
                 text-align: left;
             }
 
-            .certificates { padding-bottom: 55px; }
-
-            .career-box {
-                padding: 30px 20px;
-                margin-bottom: 50px;
+            .summary-card strong {
+                margin: 0;
             }
 
-            .career-box h2 { font-size: 25px; }
+            .certificate-section {
+                padding-bottom: 50px;
+            }
+
+            .career-box {
+                padding: 35px 20px;
+                margin-bottom: 50px;
+            }
         }
     </style>
 </head>
@@ -396,10 +278,10 @@
 <body>
 
 <header class="navbar">
-    <div class="nav-wrap">
+    <div class="wrap">
         <a href="home.html" class="logo">FAIS<span>.</span></a>
 
-        <nav class="nav-menu" id="navMenu">
+        <nav id="navMenu">
             <a href="home.html">Home</a>
             <a href="about.html">About</a>
             <a href="project.html">Projects</a>
@@ -408,17 +290,20 @@
         </nav>
 
         <div class="nav-actions">
-            <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button>
-            <button class="icon-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+            <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema">◐</button>
+            <button class="icon-btn" id="menuBtn" type="button" aria-label="Buka menu">☰</button>
         </div>
     </div>
 </header>
 
-<main>
+<main class="certificate-page">
 
-    <section class="container hero">
+    <!-- HERO -->
+    <section class="wrap certificate-hero">
         <p class="eyebrow">MY ACHIEVEMENTS</p>
-        <h1>Certificates <span>& Licenses.</span></h1>
+
+        <h1>Certificates <span>&amp; Licenses.</span></h1>
+
         <p>
             Kumpulan sertifikat, lisensi profesional, dan bukti
             pengembangan kompetensi yang saya peroleh melalui
@@ -426,42 +311,48 @@
         </p>
     </section>
 
-    <section class="container summary">
+    <!-- SUMMARY -->
+    <section class="wrap certificate-summary">
+
         <div class="summary-card">
             <strong id="totalCertificates">0</strong>
-            <span>Certificates & Licenses</span>
+            <span>Certificates &amp; Licenses</span>
         </div>
 
         <div class="summary-card">
             <strong id="k3Certificates">0</strong>
-            <span>K3 & Forklift Documents</span>
+            <span>K3 &amp; Forklift Documents</span>
         </div>
 
         <div class="summary-card">
             <strong id="otherCertificates">0</strong>
-            <span>Technology & Education</span>
+            <span>Technology &amp; Education</span>
         </div>
+
     </section>
 
-    <section class="container certificates">
-        <div class="section-heading">
+    <!-- CERTIFICATE COLLECTION -->
+    <section class="wrap certificate-section">
+
+        <div class="certificate-heading">
             <p class="eyebrow">CERTIFICATION COLLECTION</p>
-            <h2>My Certificates & Licenses</h2>
+            <h2>My Certificates &amp; Licenses</h2>
             <p>
                 Sertifikasi dan lisensi yang mendukung pengalaman
                 profesional serta pengembangan diri saya.
             </p>
         </div>
 
-        <!-- Sertifikat akan dimuat otomatis dari Supabase -->
         <div class="cert-grid" id="certGrid">
             <div class="status-message">Memuat sertifikat...</div>
         </div>
+
     </section>
 
-    <section class="container career-box">
+    <!-- CAREER VALUE -->
+    <section class="wrap career-box">
         <p class="eyebrow">CONTINUOUS DEVELOPMENT</p>
-        <h2>Learn, Grow & Develop.</h2>
+        <h2>Learn, Grow &amp; Develop.</h2>
         <p>
             Setiap sertifikat dan pengalaman merupakan bagian
             dari perjalanan saya untuk terus meningkatkan
@@ -472,19 +363,19 @@
 
 </main>
 
-<footer>
-    <div class="container">
-        © 2026 M. Fais Maulana. All Rights Reserved.
+<footer class="footer">
+    <div class="wrap">
+        <p>© 2026 M. Fais Maulana. All Rights Reserved.</p>
     </div>
 </footer>
 
-<!-- Konfigurasi Supabase milik website -->
+<!-- SUPABASE CONFIGURATION -->
 <script src="supabase-config.js"></script>
 
-<!-- Supabase JavaScript Library -->
+<!-- SUPABASE JAVASCRIPT LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Script navigasi dan tema website -->
+<!-- WEBSITE SCRIPT -->
 <script src="script.js"></script>
 
 <script>
@@ -554,7 +445,7 @@
     }
 
     function getPublicFileUrl(path) {
-        if (!path) return "";
+        if (!path || !window.portfolioSupabase) return "";
 
         const result = window.portfolioSupabase
             .storage
@@ -623,7 +514,6 @@
 
                 <div class="cert-body">
                     <span class="cert-category">${category}</span>
-
                     <h3>${title}</h3>
 
                     <p>${description || "Sertifikat sebagai bukti pengembangan kompetensi dan pembelajaran."}</p>
@@ -640,8 +530,14 @@
 
     async function loadCertificates() {
         try {
-            if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_ANON_KEY) {
-                throw new Error("Konfigurasi Supabase belum ditemukan. Periksa supabase-config.js.");
+            if (
+                !window.supabase ||
+                !window.SUPABASE_URL ||
+                !window.SUPABASE_ANON_KEY
+            ) {
+                throw new Error(
+                    "Konfigurasi Supabase belum ditemukan. Periksa supabase-config.js."
+                );
             }
 
             const client = window.supabase.createClient(
@@ -649,7 +545,6 @@
                 window.SUPABASE_ANON_KEY
             );
 
-            // Simpan client agar fungsi URL file dapat menggunakannya.
             window.portfolioSupabase = client;
 
             const { data, error } = await client
@@ -674,7 +569,8 @@
                 return text.includes("k3") || text.includes("forklift");
             }).length;
 
-            document.getElementById("k3Certificates").textContent = k3Count;
+            document.getElementById("k3Certificates").textContent =
+                k3Count;
 
             document.getElementById("otherCertificates").textContent =
                 certificates.length - k3Count;
@@ -698,7 +594,10 @@
             certGrid.innerHTML = `
                 <div class="status-message">
                     <strong>Sertifikat belum dapat dimuat.</strong>
-                    <p>Silakan periksa konfigurasi Supabase dan koneksi database.</p>
+                    <p>
+                        Silakan periksa konfigurasi Supabase
+                        dan koneksi database.
+                    </p>
                 </div>
             `;
         }
