@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAIS Admin Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0fdf4;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 38px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(20, 80, 40, 0.10);
+    }
+
+    .logo {
+      color: #15803d;
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #183b27;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #718076;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #183b27;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d5e5d9;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #15803d;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #15803d;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #166534;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.5;
+      color: #b91c1c;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #15803d;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #718076;
+      font-size: 12px;
+    }
+  
+/* Modern editorial login */
+:root{--login-ink:#183126;--login-muted:#718076;--login-green:#176b3b}
+*{box-sizing:border-box}
+body{position:relative;isolation:isolate;min-height:100vh;padding:22px;background:#f3f6f1;color:var(--login-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 20% 20%,rgba(34,197,94,.17),transparent 35%),radial-gradient(ellipse at 80% 75%,rgba(163,230,53,.13),transparent 32%);animation:loginGlow 16s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(22,101,52,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(22,101,52,.08) 1px,transparent 1px);background-size:44px 44px}
+@keyframes loginGlow{to{transform:translate3d(2%, -1%,0) scale(1.04)}}
+.login-card{position:relative;width:min(100%,440px);padding:clamp(28px,5vw,42px);border:1px solid rgba(220,232,221,.9);border-radius:23px;background:rgba(255,255,255,.92);box-shadow:0 25px 80px rgba(19,55,31,.12);backdrop-filter:blur(18px)}
+.logo{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 20px;border-radius:17px;background:#e6f5e9;color:#176b3b;font-size:1.35rem;font-weight:900;letter-spacing:-.06em}
+h1{text-align:center;color:#183126;font-size:1.55rem;letter-spacing:-.05em;margin-bottom:9px}
+.subtitle{text-align:center;color:#718076;font-size:.88rem;line-height:1.7;margin-bottom:28px}
+label{display:block;margin:0 0 7px;color:#294635;font-size:.8rem;font-weight:700}
+input{width:100%;padding:13px 14px;margin:0 0 18px;border:1px solid #dce6dc;border-radius:11px;background:#fbfdfb;color:#183126;font:inherit;font-size:.9rem;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus{border-color:#4b9b63;box-shadow:0 0 0 3px rgba(34,197,94,.13)}
+button{width:100%;padding:13px 16px;border:0;border-radius:11px;background:#176b3b;color:white;font-size:.9rem;font-weight:750;cursor:pointer;transition:transform .18s,background .18s}
+button:hover{background:#104d2b;transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+#message{min-height:20px;margin-top:14px;font-size:.8rem;text-align:center;line-height:1.5;color:#b42318}
+.back{display:block;text-align:center;margin-top:21px;color:#176b3b;text-decoration:none;font-size:.82rem;font-weight:650}
+.footer{text-align:center;margin-top:25px;color:#87948a;font-size:.72rem}
+@media(max-width:480px){body{padding:16px}.login-card{border-radius:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* =========================================================
+   FAIS. IT COMMAND CENTER — animated technology atmosphere
+   Decorative only: all controls and Supabase behavior remain unchanged.
+   ========================================================= */
+body{isolation:isolate;position:relative;overflow-x:hidden}
+body:before{
+  content:"";position:fixed;inset:-18%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(34,197,94,.17),transparent 30%),
+    radial-gradient(ellipse at 82% 72%,rgba(132,204,22,.13),transparent 29%),
+    radial-gradient(ellipse at 55% 8%,rgba(16,107,59,.08),transparent 34%);
+  background-size:140% 140%;animation:faisAdminGlow 24s ease-in-out infinite alternate;
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;
+  background-image:
+    linear-gradient(rgba(22,101,52,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,101,52,.075) 1px,transparent 1px),
+    radial-gradient(circle,rgba(34,197,94,.18) 1px,transparent 1.8px);
+  background-size:48px 48px,48px 48px,96px 96px;
+  animation:faisAdminGrid 32s linear infinite;
+}
+.fais-bg-particles{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.fais-bg-particles:before,.fais-bg-particles:after{
+  content:"";position:absolute;inset:-15%;border:1px solid rgba(34,197,94,.10);border-radius:42%;
+  transform:rotate(-17deg);animation:faisCircuitOrbit 42s linear infinite;
+}
+.fais-bg-particles:after{inset:12% -20%;border-color:rgba(132,204,22,.10);border-radius:38%;transform:rotate(21deg);animation-duration:56s;animation-direction:reverse}
+.fais-bg-particles span{position:absolute;display:block;width:5px;height:5px;border-radius:50%;
+  background:#22c55e;box-shadow:0 0 12px 3px rgba(34,197,94,.35);opacity:.5;
+  animation:faisAdminParticle 16s ease-in-out infinite;}
+.fais-bg-particles span:nth-child(1){left:7%;top:23%;animation-delay:-3s}
+.fais-bg-particles span:nth-child(2){left:19%;top:72%;width:4px;height:4px;animation-delay:-9s}
+.fais-bg-particles span:nth-child(3){left:36%;top:13%;animation-delay:-6s}
+.fais-bg-particles span:nth-child(4){left:58%;top:82%;width:6px;height:6px;animation-delay:-12s}
+.fais-bg-particles span:nth-child(5){left:76%;top:27%;animation-delay:-4s}
+.fais-bg-particles span:nth-child(6){left:91%;top:61%;width:4px;height:4px;animation-delay:-8s}
+.fais-bg-particles span:nth-child(7){left:12%;top:91%;animation-delay:-14s}
+.fais-bg-particles span:nth-child(8){left:49%;top:48%;width:3px;height:3px;animation-delay:-7s}
+.fais-bg-particles span:nth-child(9){left:86%;top:89%;animation-delay:-2s}
+header,.container,.login-card,footer{position:relative;z-index:1}
+header{box-shadow:0 8px 28px rgba(10,45,25,.13)}
+@keyframes faisAdminGlow{0%{transform:translate3d(-1.5%,-1%,0) scale(1)}100%{transform:translate3d(2%,1.5%,0) scale(1.07)}}
+@keyframes faisAdminGrid{from{background-position:0 0,0 0,0 0}to{background-position:48px 48px,-48px 48px,96px 96px}}
+@keyframes faisAdminParticle{0%,100%{transform:translate3d(0,0,0);opacity:.2}50%{transform:translate3d(15px,-28px,0);opacity:.75}}
+@keyframes faisCircuitOrbit{from{rotate:0deg}to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.fais-bg-particles:before,.fais-bg-particles:after,.fais-bg-particles span{animation:none!important}}
+
+</style>
+</head>
+
+<body>
+<div class="fais-bg-particles" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+</div>
+
+
+  <div class="login-card">
+
+    <div class="logo">FAIS.</div>
+
+    <h1>Admin Dashboard</h1>
+
+    <p class="subtitle">
+      Silakan masuk untuk mengelola portofolio kamu.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Masukkan email admin"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Masukkan password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Masuk ke Dashboard
+      </button>
+
+      <p id="message" role="status"></p>
+
+    </form>
+
+    <a href="home.html" class="back">
+      ← Kembali ke Website Portofolio
+    </a>
+
+    <p class="footer">
+      © 2026 M. Fais Maulana | FAIS Admin
+    </p>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      window.SUPABASE_URL,
+      window.SUPABASE_ANON_KEY
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Sedang masuk...";
+      message.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+      if (error) {
+        message.textContent = "Login gagal: " + error.message;
+        loginButton.disabled = false;
+        loginButton.textContent = "Masuk ke Dashboard";
+        return;
+      }
+
+      window.location.href = "dashboard.html";
+    });
+  </script>
+
+</body>
+</html>
